@@ -9,9 +9,16 @@
     "sync": "node --env-file-if-exists=.env.local scripts/sync.mjs",
     "sync:watch": "node --env-file-if-exists=.env.local scripts/watch.mjs",
     "test": "node --test scripts/*.test.mjs",
-    "video:source": "node scripts/set-playback-source.mjs"
+    "video:source": "node scripts/set-playback-source.mjs",
+    "media:sync": "node --env-file-if-exists=.env.local scripts/media-sync.mjs",
+    "youtube:sync": "node --env-file-if-exists=.env.local scripts/youtube.mjs"
   },
   "devDependencies": {
-    "vite": "^8.4.5"
+    "vite": "^8.4.5",
+    "wrangler": "^4.177.0"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1196.0",
+    "fast-xml-parser": "^5.12.1"
   }
 }

@@ -9,6 +9,13 @@ test('the live catalog contains real, uniquely sourced launch records',async()=>
   assert.equal(new Set(rows.map(v=>v.id)).size,rows.length)
   assert.equal(new Set(rows.map(v=>v.posterUrl)).size,rows.length)
   for(const v of rows){
+    if (v.source === 'youtube') {
+      assert(/^yt-[\w-]{11}$/.test(v.id))
+      assert(v.sourceUrl.endsWith('v=' + v.id.slice(3)))
+      assert(new URL(v.posterUrl).hostname === 'i.ytimg.com')
+      assert(v.title && v.author.name)
+      continue
+    }
     assert(/^x-\d+$/.test(v.id))
     assert(v.title&&v.description&&v.author.handle&&v.duration>0)
     assert(v.sourceUrl.endsWith('/status/'+v.id.slice(2)))

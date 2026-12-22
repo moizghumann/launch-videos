@@ -14,3 +14,7 @@ dist/
 
 public/media/
 .playback-sources.tmp
+media-inbox/
+playback-sources.json.tmp
+.media-sync.lock
+.wrangler/

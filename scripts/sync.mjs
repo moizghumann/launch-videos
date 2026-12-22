@@ -2,6 +2,8 @@ import { ACTORS, budget, startRun, waitForRun, dataset } from './apify.mjs'
 import { launchQueries } from './sources.mjs'
 import { normalize, loadCatalog, mergeCatalog } from './catalog.mjs'
 import { classifyBatch } from './classifier.mjs'
+import { syncMedia } from './media-sync.mjs'
+import { syncYouTube } from './youtube.mjs'
 import { open, unlink, readFile, writeFile, rename } from 'node:fs/promises'
 
 const lockPath = new URL('../.sync.lock', import.meta.url)
@@ -30,6 +32,8 @@ catch (error) {
 }
 await lock.writeFile(String(process.pid))
 try {
+  await syncYouTube().catch(error => console.error('YouTube sync deferred:', error.message))
+  await syncMedia().catch(error => console.error('Media sync deferred:', error.message))
   console.log('Free-credit usage before sync:', await budget())
   const since = new Date(Date.now()-7*86400000).toISOString().slice(0,10)
   const discovery = await startRun(ACTORS.lance,{searchQueries:launchQueries(since),sort:'latest',maxResults:19})

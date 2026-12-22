@@ -1,0 +1,27 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { mediaPlan } from './media-sync.mjs'
+import worker from '../workers/media.mjs'
+
+test('media sync needs an authorized source per catalog entry', () => {
+  const catalog = [{id:'x-1',duration:60},{id:'x-2',duration:30},{id:'x-3',duration:20}]
+  assert.deepEqual(mediaPlan(catalog,new Set(['x-2']),{'x-3':{url:'/media/example.mp4'}}), [
+    {id:'x-1',status:'awaiting-source',estimatedBytes:9_000_000},
+    {id:'x-2',status:'ready',estimatedBytes:4_500_000},
+    {id:'x-3',status:'connected',estimatedBytes:3_000_000},
+  ])
+})
+
+test('private media gateway supports bytes ranges and uses one R2 read', async () => {
+  let reads = 0
+  const env = {MEDIA: {async get(key, options) {
+    reads++
+    assert.equal(options.range.get('Range'),'bytes=2-4')
+    return {size:6, range:{offset:2,length:3}, body:new Uint8Array([2,3,4]), httpEtag:'"test"', writeHttpMetadata(){}}
+  }}}
+  const res = await worker.fetch(new Request('https://example.test/x-123-0123456789abcdef01234567.mp4',{headers:{Range:'bytes=2-4'}}),env)
+  assert.equal(res.status,206)
+  assert.equal(res.headers.get('Content-Range'),'bytes 2-4/6')
+  assert.deepEqual([...new Uint8Array(await res.arrayBuffer())],[2,3,4])
+  assert.equal(reads,1)
+})

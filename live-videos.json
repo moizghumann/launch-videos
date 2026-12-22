@@ -1,5 +1,28 @@
 [
   {
+    "id": "yt-3Zat8CbqKqw",
+    "source": "youtube",
+    "sourceUrl": "https://www.youtube.com/watch?v=3Zat8CbqKqw",
+    "title": "What's new in ChatGPT for Financial Services",
+    "description": "The next generation of ChatGPT for Financial Services is here, powered by GPT-6.3 Astra.\n\nWith stronger financial reasoning, more precise search, and expanded financial data, investment teams can discover opportunities, understand what’s driving performance, and bring their analysis into Excel and PowerPoint.\n\nLearn more at https://openai.com/index/chatgpt-financial-services-updates/",
+    "author": {
+      "name": "OpenAI",
+      "handle": "openai"
+    },
+    "posterUrl": "https://i.ytimg.com/vi/3Zat8CbqKqw/hqdefault.jpg",
+    "duration": null,
+    "width": 16,
+    "height": 9,
+    "brands": [],
+    "square": false,
+    "publishedAt": "2026-12-22T19:47:14.000Z",
+    "categories": [
+      "AI",
+      "Consumer"
+    ],
+    "classification": "rules"
+  },
+  {
     "id": "x-2135390209458184644",
     "source": "x",
     "sourceUrl": "https://x.com/framer/status/2135390209458184644",
@@ -25,6 +48,52 @@
     "classification": "reviewed"
   },
   {
+    "id": "yt-k6k-l4MAPCg",
+    "source": "youtube",
+    "sourceUrl": "https://www.youtube.com/watch?v=k6k-l4MAPCg",
+    "title": "Introducing OpenAI Voyager",
+    "description": "OpenAI introduces Voyager, a research partnership program that gives companies access to emerging AI capabilities, beginning with GPT-Ada.",
+    "categories": [
+      "AI",
+      "Developer"
+    ],
+    "brands": [],
+    "author": {
+      "name": "OpenAI",
+      "handle": "openai"
+    },
+    "posterUrl": "https://i.ytimg.com/vi/k6k-l4MAPCg/hqdefault.jpg",
+    "duration": null,
+    "width": 16,
+    "height": 9,
+    "square": false,
+    "publishedAt": "2026-12-21T00:00:00.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "yt-OA4coY6IbQ4",
+    "source": "youtube",
+    "sourceUrl": "https://www.youtube.com/watch?v=OA4coY6IbQ4",
+    "title": "Introducing Skydive",
+    "description": "Skydive lets you and ChatGPT work together on your computer in real time. ChatGPT can get started while you’re still talking, and you can change direction at any point.\n\nWatch Cova and Jason use Skydive to caption sign language, play games, and edit the video you’re watching.\n\n00:00 Choosing the opening take\n00:40 How Skydive works\n01:10 Captioning sign language\n01:45 Playing games\n01:56 Editing this video\n02:37 The 10-minute challenge",
+    "author": {
+      "name": "OpenAI",
+      "handle": "openai"
+    },
+    "posterUrl": "https://i.ytimg.com/vi/OA4coY6IbQ4/hqdefault.jpg",
+    "duration": null,
+    "width": 16,
+    "height": 9,
+    "brands": [],
+    "square": false,
+    "publishedAt": "2026-12-20T19:55:19.000Z",
+    "categories": [
+      "AI",
+      "Consumer"
+    ],
+    "classification": "rules"
+  },
+  {
     "id": "x-2133618005741645871",
     "source": "x",
     "sourceUrl": "https://x.com/perplexity_ai/status/2133618005741645871",
@@ -48,6 +117,28 @@
     "height": 1080,
     "square": false,
     "publishedAt": "2026-12-17T17:39:07.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "yt-1tyywaRhWck",
+    "source": "youtube",
+    "sourceUrl": "https://www.youtube.com/watch?v=1tyywaRhWck",
+    "title": "Introducing Claude Conjectures",
+    "description": "Anthropic introduces an open catalog of candidate molecular biology discoveries generated with Claude for scientists to investigate.",
+    "categories": [
+      "AI"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Anthropic",
+      "handle": "anthropicai"
+    },
+    "posterUrl": "https://i.ytimg.com/vi/1tyywaRhWck/hqdefault.jpg",
+    "duration": null,
+    "width": 16,
+    "height": 9,
+    "square": false,
+    "publishedAt": "2026-12-17T00:00:00.000Z",
     "classification": "reviewed"
   },
   {
@@ -922,6 +1013,28 @@
     "square": false,
     "publishedAt": "2026-09-01T18:06:26.000Z",
     "classification": "reviewed"
+  },
+  {
+    "id": "yt-ROF2Nv_KjOM",
+    "source": "youtube",
+    "sourceUrl": "https://www.youtube.com/watch?v=ROF2Nv_KjOM",
+    "title": "Introducing Claude Fable 5.1",
+    "description": "Claude Fable 5.1 is the latest upgrade to our most capable class of models. It excels at complex, long-running tasks, and its research capabilities offer an early glimpse of how AI will contribute to scientific progress.\n\nIt excels at complex, multi-step work, like a long mathematical proof or a contract with hundreds of cross-references. It avoids shortcuts and is smart enough to fix the root causes of software issues.\n\nAcross our benchmarks, Fable 5.1 sets a new standard, and at lower effort levels it can achieve similar or better results than Fable 5 at a much lower cost.\nClaude Fable 5.1 is available everywhere today.\n\nRead more: https://www.anthropic.com/claude-fable-and-mythos-5-1",
+    "author": {
+      "name": "Anthropic",
+      "handle": "anthropic"
+    },
+    "posterUrl": "https://i.ytimg.com/vi/ROF2Nv_KjOM/hqdefault.jpg",
+    "duration": null,
+    "width": 16,
+    "height": 9,
+    "brands": [],
+    "square": false,
+    "publishedAt": "2026-09-01T18:02:31.000Z",
+    "categories": [
+      "AI"
+    ],
+    "classification": "rules"
   },
   {
     "id": "x-2094803515264978953",

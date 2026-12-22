@@ -152,6 +152,22 @@ async function playXVideo(video) {
   }
 }
 
+function playYouTube(video) {
+  const embed = detail.querySelector('.x-embed')
+  const iframe = document.createElement('iframe')
+  iframe.src = 'https://www.youtube.com/embed/' + video.id.slice(3) + '?autoplay=1'
+  iframe.title = video.title + ' – YouTube video player'
+  iframe.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture'
+  iframe.allowFullscreen = true
+  embed.replaceChildren(iframe)
+  embed.classList.add('youtube-embed')
+  embed.hidden = false
+  detail.querySelector('video').hidden = true
+  detail.querySelector('.play-video').hidden = true
+  detail.querySelector('.playback-note').hidden = true
+  iframe.focus()
+}
+
 async function playVideo(video, sourceUrl = video.videoUrl) {
   const media = detail.querySelector('video')
   const button = detail.querySelector('.play-video')
@@ -214,6 +230,7 @@ function resetPlayer() {
   media.hidden = false
   const embed = detail.querySelector('.x-embed')
   embed.replaceChildren()
+  embed.classList.remove('youtube-embed')
   embed.hidden = true
   embed.closest('.detail-media').classList.remove('embedded')
   const button = detail.querySelector('.play-video')
@@ -239,20 +256,26 @@ function renderDetail(video) {
   const play = detail.querySelector('.play-video')
   const directSource = configuredPlaybackSource(video, playbackSources)
   const playableSource = directSource || video.videoUrl
-  play.hidden = !playableSource
+  const youtube = video.source === 'youtube' && /^yt-[\w-]{11}$/.test(video.id)
+  const canPlay = Boolean(playableSource || youtube)
+  play.hidden = !canPlay
   if (playableSource) play.onclick = () => playVideo(video, playableSource)
-  notice.hidden = Boolean(playableSource)
-  note.hidden = Boolean(playableSource)
+  else if (youtube) play.onclick = () => playYouTube(video)
+  notice.hidden = canPlay
+  note.hidden = canPlay
   metadata.hidden = !video.author
   source.hidden = !video.sourceUrl
   description.hidden = !video.description
   if (video.author) {
     const date = new Intl.DateTimeFormat(undefined, {dateStyle:'medium'}).format(new Date(video.publishedAt))
-    const minutes = Math.floor(video.duration / 60)
-    const seconds = String(video.duration % 60).padStart(2,'0')
-    metadata.textContent = [video.author.name, date, minutes + ':' + seconds].join(' · ')
+    const parts = [video.author.name, date]
+    if (Number.isFinite(video.duration) && video.duration > 0) parts.push(Math.floor(video.duration / 60) + ':' + String(video.duration % 60).padStart(2,'0'))
+    metadata.textContent = parts.join(' · ')
   }
-  if (video.sourceUrl) source.href = video.sourceUrl
+  if (video.sourceUrl) {
+    source.href = video.sourceUrl
+    source.firstChild.textContent = youtube ? 'Watch on YouTube ' : 'View original post on X '
+  }
   description.textContent = video.description?.replace(/https?:\/\/t\.co\/\S+/g,'').trim() || ''
   note.textContent = 'Playback will be available when the video source is connected.'
   renderBadges(video, detail.querySelector('.detail-brands'))

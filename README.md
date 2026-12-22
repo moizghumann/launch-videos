@@ -11,9 +11,9 @@ npm run build
 
 ## Live catalog
 
-`live-videos.json` is the normalized catalog, sorted newest first. It currently contains 100 human-reviewed X launch posts and additional results from a completed incremental sync. The earlier prototype records in `videos.json` remain available by their original routes.
+`live-videos.json` is the normalized catalog, sorted newest first. It currently contains 102 X launch posts and five YouTube launch videos. The earlier prototype records in `videos.json` remain available by their original routes.
 
-Each live record contains a canonical X post URL, source author, date, description, categories, thumbnail, video URL and duration. The detail page attempts playback from the source and uses X's official embed if native playback fails. The original post link remains available. Media files are streamed from their source.
+Each live record contains its original source URL, author, date, description, categories and thumbnail. X entries also include a direct video URL and duration. The detail page attempts playback from the source and uses X's official embed if native playback fails. The original post link remains available. Media files are streamed from their source.
 
 ## Free ingestion
 
@@ -51,3 +51,15 @@ npm run video:source -- x-2135390209458184644 /media/creator-video.mp4 "Creator-
 ```
 
 This source takes precedence over the X media URL. The source plays in the existing native player and the catalog's original attribution is retained. Local media files are excluded from Git; serve them from the local machine for free. For a public deployment, an authorized, publicly reachable video URL is required.
+
+## YouTube discovery
+
+The scheduled sync also polls the public YouTube Atom feeds for OpenAI, Figma, Anthropic and Google DeepMind. Set `YOUTUBE_CHANNEL_IDS` to a comma-separated list of official channel IDs in `.env.local` to customize the feed. `npm run youtube:sync` runs discovery independently. YouTube records use the official in-page player with their original source attribution. Atom feeds omit video duration, so this field is left blank. Feed failures leave the catalog intact. The initial notification endpoint returned generic feeds; the corrected public feed endpoint returned six launch candidates across four channels, five of which were retained after review.
+
+## Native media automation
+
+The same 12-hour sync checks the ignored `media-inbox/` folder before X discovery. For each creator-supplied or licensed file, place `<catalog-id>.mp4` and `<catalog-id>.json` in that folder. The JSON must contain `{"authorized":true,"attribution":"Creator-provided file"}`. FFmpeg (installed locally through Homebrew, or configure `FFMPEG_PATH`) compresses to H.264/AAC MP4 with a 720p bounding box and fast-start metadata. On successful storage, the file is connected to the native player automatically. The original catalog source link is preserved. The process is idempotent, and the storage check uses an 8 GB total cap. Run `npm run media:sync -- --audit` to review all catalog records without any uploads or API calls.
+
+Local storage is the default and incurs no cloud charges. R2 support is prepared, with S3-compatible upload and a streaming, byte-range Worker in `workers/media.mjs`. Live hosting requires an activated R2 subscription and a dedicated private Standard bucket named `launch-videos-media`, a bucket-scoped object read/write token, and the Worker deployed on the Workers Free plan using `wrangler.media.jsonc`. Keep bucket public access disabled so each playback request passes through the free Worker request ceiling. Only the sync machine should write to the bucket. Do not share quotas with another R2 workload without accounting for its usage.
+
+R2 settings go in `.env.local`: `MEDIA_STORAGE=r2`, `R2_ACCOUNT_ID`, `R2_BUCKET`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_PLAYER_URL` (the deployed `https://...workers.dev` root). R2 is metered above its free allowance, so the application cap and the Worker free request limit are intended to keep usage within the allowance, but Cloudflare does not provide an account-wide hard $0 ceiling for R2. No cloud subscription or bucket has been activated. The initial audit showed 102 catalog videos and zero authorized files supplied, with approximately 0.82 GB estimated compressed size. The synthetic FFmpeg MP4 played inside the native browser player, and the local Wrangler R2 runtime uploaded the encoded file and returned verified full and partial byte responses. Mobile YouTube detail checks also passed. Cloud upload and playback of the existing X videos remain unverified.

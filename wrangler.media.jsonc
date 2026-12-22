@@ -1,0 +1,9 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "launch-videos-media",
+  "main": "workers/media.mjs",
+  "compatibility_date": "2026-12-22",
+  "workers_dev": true,
+  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "launch-videos-media" }],
+  "observability": { "enabled": true, "traces": { "enabled": true } }
+}
