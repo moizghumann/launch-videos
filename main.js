@@ -1,4 +1,8 @@
-import videos from './videos.json'
+import fixtures from './videos.json'
+import liveVideos from './live-videos.json'
+
+const videos = liveVideos.length ? liveVideos : fixtures
+const routes = [...liveVideos, ...fixtures]
 
 const catalog = document.querySelector('#catalog')
 const detail = document.querySelector('#detail')
@@ -11,17 +15,27 @@ const template = document.querySelector('#preview')
 let category = 'All'
 let catalogScroll = 0
 let catalogFocus = null
+let embedRequest = 0
+let widgetPromise
 
 function videoPath(video) {
   return '/videos/' + video.id
 }
 
 function posterPath(video) {
-  return '/posters/' + video.id + '.webp'
+  return video.posterUrl || '/posters/' + video.id + '.webp'
 }
 
 function renderBadges(video, container) {
   container.replaceChildren()
+  if (video.author?.avatarUrl) {
+    const badge = new Image(28, 28)
+    badge.src = video.author.avatarUrl
+    badge.alt = ''
+    badge.loading = 'lazy'
+    container.append(badge)
+    return
+  }
   video.brands.forEach((id, index) => {
     const badge = new Image(28, 28)
     badge.src = '/brands/' + id + '.webp'
@@ -39,6 +53,8 @@ function preview(video) {
   const poster = card.querySelector('.poster')
   poster.src = posterPath(video)
   poster.alt = video.title
+  poster.loading = 'lazy'
+  poster.decoding = 'async'
   if (video.square) card.classList.add('square')
   renderBadges(video, card.querySelector('.brands'))
   return card
@@ -80,14 +96,151 @@ function relatedVideos(video) {
   return [...matches, ...remaining].slice(0, 4)
 }
 
+function loadXWidgets() {
+  if (window.twttr?.widgets) return Promise.resolve(window.twttr.widgets)
+  if (!widgetPromise) {
+    widgetPromise = new Promise((resolve, reject) => {
+      const script = document.createElement('script')
+      script.src = 'https://platform.twitter.com/widgets.js'
+      script.async = true
+      const timer = setTimeout(() => reject(new Error('Player request timed out')), 12000)
+      script.onload = () => {
+        clearTimeout(timer)
+        if (window.twttr?.widgets) resolve(window.twttr.widgets)
+        else reject(new Error('Player unavailable'))
+      }
+      script.onerror = () => { clearTimeout(timer); reject(new Error('Player unavailable')) }
+      document.head.append(script)
+    }).catch(error => { widgetPromise = undefined; throw error })
+  }
+  return widgetPromise
+}
+
+async function playXVideo(video) {
+  const request = ++embedRequest
+  const embed = detail.querySelector('.x-embed')
+  const button = detail.querySelector('.play-video')
+  const note = detail.querySelector('.playback-note')
+  const media = detail.querySelector('video')
+  button.disabled = true
+  note.hidden = false
+  note.textContent = 'Loading video…'
+  try {
+    const widgets = await loadXWidgets()
+    if (request !== embedRequest) return
+    embed.hidden = false
+    const tweet = await Promise.race([
+      widgets.createTweet(video.id.slice(2), embed, {theme:'light',conversation:'none',align:'center',dnt:true}),
+      new Promise((_,reject)=>setTimeout(()=>reject(new Error('Player request timed out')),12000)),
+    ])
+    if (request !== embedRequest) return
+    if (!tweet) throw new Error('Video unavailable')
+    media.hidden = true
+    button.hidden = true
+    note.hidden = true
+    embed.closest('.detail-media').classList.add('embedded')
+  } catch {
+    if (request !== embedRequest) return
+    embed.replaceChildren()
+    embed.hidden = true
+    button.disabled = false
+    button.hidden = false
+    note.hidden = false
+    note.textContent = 'The X player is unavailable. View the original post to watch the video.'
+  }
+}
+
+async function playVideo(video) {
+  const media = detail.querySelector('video')
+  const button = detail.querySelector('.play-video')
+  const note = detail.querySelector('.playback-note')
+  const request = ++embedRequest
+  button.disabled = true
+  note.hidden = false
+  note.textContent = 'Loading video…'
+  media.controls = true
+  media.src = video.videoUrl
+  let timer
+  try {
+    await Promise.race([
+      media.play(),
+      new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('Video request timed out')),8000)}),
+    ])
+    if (request !== embedRequest) return
+    button.hidden = true
+    note.hidden = true
+    media.onerror = () => {
+      if(request === embedRequest) {
+        media.pause()
+        media.removeAttribute('src')
+        media.load()
+        media.controls = false
+        playXVideo(video)
+      }
+    }
+  } catch {
+    if (request !== embedRequest) return
+    media.pause()
+    media.onerror = null
+    media.removeAttribute('src')
+    media.load()
+    media.controls = false
+    await playXVideo(video)
+  } finally {
+    clearTimeout(timer)
+  }
+}
+
+function resetPlayer() {
+  embedRequest++
+  const media = detail.querySelector('video')
+  media.pause()
+  media.onerror = null
+  media.removeAttribute('src')
+  media.load()
+  media.controls = false
+  media.hidden = false
+  const embed = detail.querySelector('.x-embed')
+  embed.replaceChildren()
+  embed.hidden = true
+  embed.closest('.detail-media').classList.remove('embedded')
+  const button = detail.querySelector('.play-video')
+  button.disabled = false
+  button.hidden = true
+  button.onclick = null
+}
+
 function renderDetail(video) {
   const title = detail.querySelector('h1')
   const media = detail.querySelector('video')
   title.textContent = video.title
-  media.pause()
+  resetPlayer()
+  media.controls = false
   media.poster = posterPath(video)
   media.setAttribute('aria-label', video.title)
   media.closest('.detail-media').classList.toggle('square-media', Boolean(video.square))
+  const notice = detail.querySelector('.preview-notice')
+  const note = detail.querySelector('.playback-note')
+  const metadata = detail.querySelector('.detail-metadata')
+  const source = detail.querySelector('.detail-source')
+  const description = detail.querySelector('.detail-description')
+  const play = detail.querySelector('.play-video')
+  play.hidden = !video.sourceUrl
+  if (video.sourceUrl) play.onclick = () => playVideo(video)
+  notice.hidden = Boolean(video.sourceUrl)
+  note.hidden = Boolean(video.videoUrl)
+  metadata.hidden = !video.author
+  source.hidden = !video.sourceUrl
+  description.hidden = !video.description
+  if (video.author) {
+    const date = new Intl.DateTimeFormat(undefined, {dateStyle:'medium'}).format(new Date(video.publishedAt))
+    const minutes = Math.floor(video.duration / 60)
+    const seconds = String(video.duration % 60).padStart(2,'0')
+    metadata.textContent = [video.author.name, date, minutes + ':' + seconds].join(' · ')
+  }
+  if (video.sourceUrl) source.href = video.sourceUrl
+  description.textContent = video.description?.replace(/https?:\/\/t\.co\/\S+/g,'').trim() || ''
+  note.textContent = 'Playback will be available when the video source is connected.'
   renderBadges(video, detail.querySelector('.detail-brands'))
   const categories = video.categories.map(category => {
     const tag = document.createElement('span')
@@ -101,7 +254,7 @@ function renderDetail(video) {
 }
 
 function showRoute({ focus = false } = {}) {
-  const video = videos.find(item => videoPath(item) === location.pathname)
+  const video = routes.find(item => videoPath(item) === location.pathname)
   catalog.hidden = Boolean(video)
   detail.hidden = !video
   document.title = video ? video.title + ' · Launch Videos' : 'Launch Videos'
@@ -111,6 +264,7 @@ function showRoute({ focus = false } = {}) {
     window.scrollTo(0, 0)
     if (focus) detail.querySelector('h1').focus({ preventScroll: true })
   } else {
+    resetPlayer()
     layout(list)
     window.scrollTo(0, catalogScroll)
     if (focus) {

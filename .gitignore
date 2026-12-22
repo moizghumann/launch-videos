@@ -2,3 +2,12 @@ node_modules/
 dist/
 .DS_Store
 .env*
+
+.sync.lock
+.live-videos.tmp
+
+.sync-agent.plist
+.sync.log
+
+.sync-seen.json
+.sync-seen.tmp

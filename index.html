@@ -39,6 +39,8 @@
         <section class="detail-feature" aria-labelledby="video-title">
           <div class="detail-media">
             <video class="detail-video" preload="none" playsinline aria-label="Launch video"></video>
+            <button class="play-video" type="button" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5l12 7-12 7Z" fill="currentColor" stroke="none"/></svg><span class="sr-only">Play video</span></button>
+            <div class="x-embed" hidden></div>
             <div class="preview-notice">
               <svg aria-hidden="true" viewBox="0 0 20 20"><path d="m7 5 8 5-8 5V5Z" fill="currentColor" stroke="none"/></svg>
               Video preview
@@ -47,8 +49,11 @@
           <div class="detail-info">
             <div class="detail-brands"></div>
             <h1 id="video-title" tabindex="-1"></h1>
+            <p class="detail-metadata" hidden></p>
+            <p class="detail-description" hidden></p>
             <p class="playback-note">Playback will be available when the video source is connected.</p>
             <div class="detail-categories"></div>
+            <a class="detail-source" target="_blank" rel="noopener noreferrer" hidden>View original post on X <span aria-hidden="true">↗</span></a>
           </div>
         </section>
         <section class="related" aria-labelledby="related-title">

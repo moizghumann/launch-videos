@@ -1,0 +1,33 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {normalize,classify,categories} from './catalog.mjs'
+import {readFile} from 'node:fs/promises'
+
+test('the live catalog contains real, uniquely sourced launch records',async()=>{
+  const rows=JSON.parse(await readFile(new URL('../live-videos.json',import.meta.url),'utf8'))
+  assert(rows.length>=100)
+  assert.equal(new Set(rows.map(v=>v.id)).size,rows.length)
+  assert.equal(new Set(rows.map(v=>v.posterUrl)).size,rows.length)
+  for(const v of rows){
+    assert(/^x-\d+$/.test(v.id))
+    assert(v.title&&v.description&&v.author.handle&&v.duration>0)
+    assert(v.sourceUrl.endsWith('/status/'+v.id.slice(2)))
+    assert(new URL(v.posterUrl).hostname==='pbs.twimg.com')
+    assert(new URL(v.videoUrl).hostname==='video.twimg.com')
+    assert(v.categories.length&&v.categories.every(tag=>categories.includes(tag)))
+  }
+})
+
+test('normalizer rejects unavailable metadata and non-X media hosts',()=>{
+  assert.equal(normalize({status:'NO_VIDEO'}),null)
+  assert.equal(normalize({status:'OK',id:'1234567890123',author:{handle:'example'},media:[{type:'video',imageUrl:'https://example.org/image.jpg',videoUrl:'https://example.org/video.mp4'}]}),null)
+})
+
+test('local classifier excludes interviews, URL-only launch keywords and timestamped media',()=>{
+  const author={name:'Example',handle:'example'}
+  assert.equal(classify({author,description:'See how this works: https://example.org/introducing-tool'}),null)
+  assert.equal(classify({author,description:'Meet the scientists. Introducing an episode of our podcast.'}),null)
+  assert.equal(classify({author,description:'What would you do?\n7:52 Introducing a topic'}),null)
+  assert.equal(classify({author,description:'Introducing a new AI model.'}).title,'a new AI model')
+  assert(classify({author,description:'Introducing our new design toolkit.'}).categories.includes('Design'))
+})

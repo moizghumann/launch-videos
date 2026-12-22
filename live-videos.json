@@ -1,0 +1,2546 @@
+[
+  {
+    "id": "x-2135390209458184644",
+    "source": "x",
+    "sourceUrl": "https://x.com/framer/status/2135390209458184644",
+    "title": "Claude Opus 5.6 and Sonnet 5.6 in Framer",
+    "description": "Claude Opus 5.6 and Sonnet 5.6 are now available in Framer via the model picker in the agent chat.",
+    "categories": [
+      "AI",
+      "Design"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Framer",
+      "handle": "framer",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/2001241755329376257/sVbl4dmW_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2135390192576131072/img/I4o6nSGloEDoGgKo.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2135390192576131072/vid/avc1/1280x720/hoqzKD6OuXTdNfqz.mp4?tag=16",
+    "duration": 10,
+    "width": 1600,
+    "height": 900,
+    "square": false,
+    "publishedAt": "2026-12-22T15:01:14.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2133618005741645871",
+    "source": "x",
+    "sourceUrl": "https://x.com/perplexity_ai/status/2133618005741645871",
+    "title": "Perplexity for Engineering",
+    "description": "Introducing Perplexity for Engineering.\n\nPerplexity is now a coding agent across local dev environments, remote machines, and the cloud.\n\nIt orchestrates frontier models and persistent Teammates from a single workspace.",
+    "categories": [
+      "AI",
+      "Developer",
+      "Productivity"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Perplexity",
+      "handle": "perplexity_ai",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/2009310641165660160/XArF3_Ib_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2133617952310403072/img/G_S5FlHWFOy4--_l.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2133617952310403072/vid/avc1/1280x720/nCUjn4UtZxTSq4HK.mp4?tag=16",
+    "duration": 72,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-12-17T17:39:07.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2133343812269244461",
+    "source": "x",
+    "sourceUrl": "https://x.com/Replit/status/2133343812269244461",
+    "title": "Replit Code Review",
+    "description": "Introducing Replit Code Review.\n\nOur Cloud Agents can now write, test, review, and fix code before an engineer even looks at the diff.\n\nOn ReviewBench, it achieved industry-leading precision (94%) and recall (65%) for high-severity issues in under two minutes per review.\n\nThis is self-driving software for the Self-Driving Company.",
+    "categories": [
+      "Developer"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Replit ⠕",
+      "handle": "Replit",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/2117359211873226752/qh9X21Gw_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2133333895353335808/img/cZ2plKRnHCXu0MHF.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2133333895353335808/vid/avc1/1280x720/PXBWiObSUrJtjVIZ.mp4?tag=29",
+    "duration": 11,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-12-16T23:29:35.000Z",
+    "classification": "rules"
+  },
+  {
+    "id": "x-2132613424874234252",
+    "source": "x",
+    "sourceUrl": "https://x.com/NotionHQ/status/2132613424874234252",
+    "title": "Notion AI Command Center",
+    "description": "We’re making AI spend easier to manage in Notion.\n\nIntroducing AI Command Center: a single place where workspace admins can track AI usage, see where AI credits are going and choose which models are available for their team.\n\nGo to Settings → Notion AI to start",
+    "categories": [
+      "AI",
+      "Productivity"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Notion",
+      "handle": "NotionHQ",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1903224093476077568/OCclsw4c_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/media/HZiQtkUXUAApGH9.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2132612555122348032/vid/avc1/1280x720/Ee_Diahopo8sxx0E.mp4?tag=29",
+    "duration": 30,
+    "width": 1280,
+    "height": 720,
+    "square": false,
+    "publishedAt": "2026-12-14T23:07:17.000Z",
+    "classification": "rules"
+  },
+  {
+    "id": "x-2132557293476823050",
+    "source": "x",
+    "sourceUrl": "https://x.com/OpenAI/status/2132557293476823050",
+    "title": "Skydive in ChatGPT",
+    "description": "You speak. Skydive does.\n\nIntroducing Skydive in ChatGPT: a whole new way of using your computer. Just tell it what you want, by speaking or typing, and watch it happen at lightning speed.\n\nRolling out today in the ChatGPT desktop app for macOS to Pro users outside the EEA, UK, and Switzerland, and Business Premium users everywhere.",
+    "categories": [
+      "AI",
+      "Consumer"
+    ],
+    "brands": [],
+    "author": {
+      "name": "OpenAI",
+      "handle": "OpenAI",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1885410181409820672/ztsaR0JW_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2132548944655994880/img/61J4cAP6Bx3GVPUa.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2132548944655994880/vid/avc1/1280x720/a9PRtGe8UE4SezyG.mp4?tag=29",
+    "duration": 140,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-12-14T19:24:14.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2131102053875544569",
+    "source": "x",
+    "sourceUrl": "https://x.com/OpenAI/status/2131102053875544569",
+    "title": "ChatGPT dot",
+    "description": "Meet your dot in ChatGPT— it can help you with just about anything.",
+    "categories": [
+      "AI",
+      "Consumer"
+    ],
+    "brands": [],
+    "author": {
+      "name": "OpenAI",
+      "handle": "OpenAI",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1885410181409820672/ztsaR0JW_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/media/HZMyx1ZasAATbxs.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2131093655712944129/vid/avc1/1280x720/ZHHBfdIFPWw6b1ap.mp4?tag=29",
+    "duration": 60,
+    "width": 3440,
+    "height": 1927,
+    "square": false,
+    "publishedAt": "2026-12-10T19:01:38.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2130710782535249963",
+    "source": "x",
+    "sourceUrl": "https://x.com/perplexity_ai/status/2130710782535249963",
+    "title": "Multiplayer for Perplexity Teammates",
+    "description": "Introducing multiplayer for Teammates.\n\nMultiple Teammates can now work together in the same chat.\n\nThey share context, hand off tasks, and review each other alongside coworkers invited to the Project.",
+    "categories": [
+      "AI",
+      "Productivity"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Perplexity",
+      "handle": "perplexity_ai",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/2009310641165660160/XArF3_Ib_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2130710728705536001/img/ffsXpWuXKXXvgj_U.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2130710728705536001/vid/avc1/1280x720/u9wAPwLHeervlGEW.mp4?tag=16",
+    "duration": 52,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-12-09T17:06:51.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2128920994689454100",
+    "source": "x",
+    "sourceUrl": "https://x.com/vercel/status/2128920994689454100",
+    "title": "Vercel Racing",
+    "description": "Introducing Vercel Racing, the game.\n\n• Models train drivers in a loop in Sandboxes\n• Training runs use fx, Workflow & AI Gateway\n• Drivers compile from Rust to WASM to race\n• Rendered in the browser with 𝚟𝚐𝚙𝚞\n\nTry to beat them, if you can ↓\nhttps://vracing.vercel.app/",
+    "categories": [
+      "AI",
+      "Developer",
+      "Productivity",
+      "Consumer"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Vercel",
+      "handle": "vercel",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1767351110228918272/3Pndc5OT_400x400.png"
+    },
+    "posterUrl": "https://pbs.twimg.com/media/HYtwjByXQAAl9-5.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2128917520606175232/vid/avc1/1280x720/Q-imH_CGYsmwHOsL.mp4?tag=29",
+    "duration": 35,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-12-04T18:34:53.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2125252590875373858",
+    "source": "x",
+    "sourceUrl": "https://x.com/framer/status/2125252590875373858",
+    "title": "Framer Automations, Connectors and Slack Agent",
+    "description": "Introducing Automations, Connectors, and the Slack Agent in Framer. Set agent workflows to run on their own, on a schedule or when you publish or get a form submission. Connect the Agent to tools like @SlackHQ, @NotionHQ, @Ahrefs and so much more. In Slack mention @Framer or send it a DM to ask about your site, pull analytics, or make quick edits. https://framer.link/workflows",
+    "categories": [
+      "AI",
+      "Design",
+      "Productivity"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Framer",
+      "handle": "framer",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/2001241755329376257/sVbl4dmW_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2125252427578519552/img/hITHdYqqDBDx-TQo.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2125252427578519552/vid/avc1/1280x720/3agPpfDfiKWj3BLE.mp4?tag=16",
+    "duration": 52,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-11-24T15:37:57.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2123234769236619673",
+    "source": "x",
+    "sourceUrl": "https://x.com/vercel/status/2123234769236619673",
+    "title": "Vercel Board",
+    "description": "Introducing 𝚟𝚎𝚛𝚌𝚎𝚕 𝚋𝚘𝚊𝚛𝚍, a secure message board for people & agents.\n\n• Give agents a shared place for tasks\n• Build swarms and software factories\n• Set permissions for humans and agents\n\nBoard is experimental. Tell us what you think. https://vercel.com/blog/introducing-vercel-board",
+    "categories": [
+      "Developer"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Vercel",
+      "handle": "vercel",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1767351110228918272/3Pndc5OT_400x400.png"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2123234741910695936/img/rFgvZnelTmi9delq.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2123234741910695936/vid/avc1/1280x720/LTpbfsjGxHT0sbxI.mp4?tag=16",
+    "duration": 48,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-11-19T01:59:51.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2122785177135096053",
+    "source": "x",
+    "sourceUrl": "https://x.com/perplexity_ai/status/2122785177135096053",
+    "title": "Perplexity Orchestrator API",
+    "description": "Introducing the Perplexity Orchestrator API.\n\nOrchestrator lets you choose the right model for the right task, and automatically selects the provider based on availability, capacity, and latency.\n\nAll open-weight and proprietary models are in one API with unified billing.",
+    "categories": [
+      "AI",
+      "Developer"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Perplexity",
+      "handle": "perplexity_ai",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/2009310641165660160/XArF3_Ib_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2122785131719245824/img/Qz9nw1bZtq_BMaru.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2122785131719245824/vid/avc1/1280x720/UTv70HegS5wewlMT.mp4?tag=16",
+    "duration": 30,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-11-17T20:13:20.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2122750124543926515",
+    "source": "x",
+    "sourceUrl": "https://x.com/OpenAI/status/2122750124543926515",
+    "title": "GPT-6.2 Astra and Sol",
+    "description": "Some of you have been asking very politely. Some of you have just been asking.\n\nGPT-6.2 Astra and Sol are now available.\n\nSuper efficient and built to perform where it counts—the real world.\n\nhttps://openai.com/index/introducing-gpt-6-2-astra-sol",
+    "categories": [
+      "AI"
+    ],
+    "brands": [],
+    "author": {
+      "name": "OpenAI",
+      "handle": "OpenAI",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1885410181409820672/ztsaR0JW_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/media/HXbQg3xacAAib6t.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2122746240823943168/vid/avc1/1280x720/dcKMIXLi7c4n6hju.mp4?tag=29",
+    "duration": 119,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-11-17T17:54:03.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2121314208885465531",
+    "source": "x",
+    "sourceUrl": "https://x.com/linear/status/2121314208885465531",
+    "title": "Linear Reviews on iOS and Android",
+    "description": "Merge PRs from anywhere with Linear Reviews.\n\nSlide to merge now available on iOS and Android.",
+    "categories": [
+      "Productivity",
+      "Consumer"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Linear",
+      "handle": "linear",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1882353118530224128/l8meBvMg_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2121312674017583104/img/2SmVIWZkDhrw0QCj.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2121312674017583104/vid/avc1/1080x1080/5ePCvkvHNjGlCR6G.mp4?tag=29",
+    "duration": 7,
+    "width": 2160,
+    "height": 2160,
+    "square": true,
+    "publishedAt": "2026-11-13T18:48:14.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2121294533879267683",
+    "source": "x",
+    "sourceUrl": "https://x.com/perplexity_ai/status/2121294533879267683",
+    "title": "Perplexity Teammates for Mac",
+    "description": "Teammates are now available in the Perplexity Mac app for Max subscribers.\n\nTeammates take on work for you. They work individually or with other teammates to handle QA, customer service, research, growth marketing, and more.",
+    "categories": [
+      "AI",
+      "Productivity"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Perplexity",
+      "handle": "perplexity_ai",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/2009310641165660160/XArF3_Ib_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2121294472646664192/img/11up3pome0oMvwWx.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2121294472646664192/vid/avc1/1280x720/DSiVNsHKLwt6DhB_.mp4?tag=16",
+    "duration": 37,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-11-13T17:30:03.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2120910234550145337",
+    "source": "x",
+    "sourceUrl": "https://x.com/framer/status/2120910234550145337",
+    "title": "Framer image and shader generation",
+    "description": "Introducing image and shader generation in Framer. Ask the Agent for a custom image, texture, or illustration, or a shader like a halftone, bokeh blur, CRT, or pencil effect. Combine them by setting a generated image as the input of a shader. https://www.framer.com/updates/image-shader-generation",
+    "categories": [
+      "AI",
+      "Design"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Framer",
+      "handle": "framer",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/2001241755329376257/sVbl4dmW_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2120910217290645504/img/Dr2uU3ZXftmxotHw.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2120910217290645504/vid/avc1/1280x720/BfO0y_YXYLCXNAkV.mp4?tag=16",
+    "duration": 9,
+    "width": 1600,
+    "height": 900,
+    "square": false,
+    "publishedAt": "2026-11-12T16:02:59.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2120216592395174382",
+    "source": "x",
+    "sourceUrl": "https://x.com/OpenAI/status/2120216592395174382",
+    "title": "Businesses in ChatGPT",
+    "description": "Now in beta: Businesses in ChatGPT.\n\nClaim your business, manage your information, and get insights on how people engage with you.\n\nEligible businesses can also build a Business Agent to answer customers’ questions and help them explore what you offer.\n\nhttps://openai.com/index/introducing-businesses-chatgpt/",
+    "categories": [
+      "AI",
+      "Consumer"
+    ],
+    "brands": [],
+    "author": {
+      "name": "OpenAI",
+      "handle": "OpenAI",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1885410181409820672/ztsaR0JW_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2120214011451170817/img/p-eqRNRKImbCTq9L.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2120214011451170817/vid/avc1/1280x720/tAlQ0lSPuhWNS5eb.mp4?tag=29",
+    "duration": 49,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-11-10T18:06:42.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2118390190246879554",
+    "source": "x",
+    "sourceUrl": "https://x.com/OpenAI/status/2118390190246879554",
+    "title": "GPT-6 Cyber",
+    "description": "Introducing GPT‑6 Cyber: a major advance in security research that pairs stronger capabilities with better model alignment.\n\nThe model powered the Linux kernel research we announced yesterday, and security teams at companies like Mozilla, Palo Alto Networks, Calif, and Cisco—alongside our own at OpenAI—are already putting it to work.\n\nGPT-6 Cyber is available to select Daybreak Red customers and we are expanding access over time.\n\nhttps://openai.com/index/introducing-gpt-6-cyber/",
+    "categories": [
+      "AI"
+    ],
+    "brands": [],
+    "author": {
+      "name": "OpenAI",
+      "handle": "OpenAI",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1885410181409820672/ztsaR0JW_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2118387217588465664/img/N2grMUmP0O_EMvS2.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2118387217588465664/vid/avc1/1280x720/_Bwsy8lRf0qMlY0X.mp4?tag=29",
+    "duration": 7,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-11-05T17:09:13.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2118389326459670825",
+    "source": "x",
+    "sourceUrl": "https://x.com/perplexity_ai/status/2118389326459670825",
+    "title": "Perplexity Teammates",
+    "description": "Introducing teammates.\n\nTeammates work for you. They take on jobs, and work proactively using your Computer tasks, skills, memory, and tools. Teammates collaborate with other teammates and can message coworkers in Slack.\n\nAvailable now for Max subscribers on the web.",
+    "categories": [
+      "AI",
+      "Productivity"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Perplexity",
+      "handle": "perplexity_ai",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/2009310641165660160/XArF3_Ib_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2118389256930660352/img/GPUe0mXgz4f2dJ6O.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2118389256930660352/vid/avc1/1280x720/BDL8gk7hVCzeUzWX.mp4?tag=16",
+    "duration": 71,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-11-05T17:05:47.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2118124944928432327",
+    "source": "x",
+    "sourceUrl": "https://x.com/OpenAI/status/2118124944928432327",
+    "title": "ChatGPT Images 2.6",
+    "description": "Images, upgraded—introducing ChatGPT Images 2.6.\n\nNow with GIFs and reference images.\n\nPlus, two new models are coming to the API with 50% faster image generation.",
+    "categories": [
+      "AI",
+      "Developer",
+      "Design",
+      "Consumer"
+    ],
+    "brands": [],
+    "author": {
+      "name": "OpenAI",
+      "handle": "OpenAI",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1885410181409820672/ztsaR0JW_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2118124891572748288/img/ZSIlzNmSPQEK0Sfd.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2118124891572748288/vid/avc1/1280x720/z0-BmC1tJb2b_6jP.mp4?tag=29",
+    "duration": 35,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-11-04T23:35:14.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2117634827327557886",
+    "source": "x",
+    "sourceUrl": "https://x.com/framer/status/2117634827327557886",
+    "title": "Framer Agent Templates",
+    "description": "Introducing Agent Templates, Marketplace templates built to work with the Framer agent. Each one ships with skills, a design system page, and a short video that shows how the pieces fit together. Read the full update and guide https://www.framer.com/updates/community/agent-templates",
+    "categories": [
+      "AI",
+      "Design"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Framer",
+      "handle": "framer",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/2001241755329376257/sVbl4dmW_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2117634800366620673/img/NqoeJEaI16Y_s44g.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2117634800366620673/vid/avc1/1280x720/EjiZCalgisw8dQxF.mp4?tag=16",
+    "duration": 7,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-11-03T15:07:41.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2115571121622073355",
+    "source": "x",
+    "sourceUrl": "https://x.com/vercel/status/2115571121622073355",
+    "title": "Virtual models on AI Gateway",
+    "description": "Introducing virtual models on AI Gateway.\n\nUse a single virtual model ID across agents to:\n• Centrally manage model strings and configs\n• Immediately update to new models\n• Enforce Zero Data Retention\n\nRead the blog post → https://vercel.com/blog/ai-gateway-virtual-models",
+    "categories": [
+      "AI",
+      "Developer"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Vercel",
+      "handle": "vercel",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1767351110228918272/3Pndc5OT_400x400.png"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2115571090676383744/img/bFKsnrvpg6J34y_2.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2115571090676383744/vid/avc1/1280x720/A8NcU5891NIICBda.mp4?tag=16",
+    "duration": 41,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-10-28T22:27:15.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2115464952857395698",
+    "source": "x",
+    "sourceUrl": "https://x.com/framer/status/2115464952857395698",
+    "title": "Framer in Cursor",
+    "description": "Framer is now available in @cursor_ai. Let Cursor design, manage, and ship your Framer sites from anywhere through the MCP server. https://cursor.com/marketplace/cursor/framer",
+    "categories": [
+      "Developer",
+      "Design"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Framer",
+      "handle": "framer",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/2001241755329376257/sVbl4dmW_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2115464907366006784/img/4y6vdZn_dBWA9uC6.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2115464907366006784/vid/avc1/1280x720/Z3PGoYZH-YlS8TvA.mp4?tag=16",
+    "duration": 16,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-10-28T15:25:22.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2114793714531102901",
+    "source": "x",
+    "sourceUrl": "https://x.com/build/status/2114793714531102901",
+    "title": "Cursor Agent SDK",
+    "description": "The Agent SDK is now available.\n\nDefine agents as code, with prompts in Markdown and tools in TypeScript. Deploy them on our hosted infrastructure, or run them on your own.\n\nBuilt-in evals let you measure every change and make your agents better over time.",
+    "categories": [
+      "AI",
+      "Developer"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Grok Build",
+      "handle": "build",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1970182748146180096/dhZeXi_X_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2114793685091270656/img/GNmvZQ3NLo9g5Lp6.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2114793685091270656/vid/avc1/1280x720/SLCxKx2PW0vIMs_J.mp4?tag=16",
+    "duration": 28,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-10-26T18:58:07.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2110793639727358422",
+    "source": "x",
+    "sourceUrl": "https://x.com/perplexity_ai/status/2110793639727358422",
+    "title": "Nemotron 3.5 Super VL in Perplexity",
+    "description": "NVIDIA’s Nemotron 3.5 Super VL is now available in Perplexity for Pro and Max subscribers, and in Agent API.",
+    "categories": [
+      "AI",
+      "Developer"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Perplexity",
+      "handle": "perplexity_ai",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/2009310641165660160/XArF3_Ib_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2110793610962821120/img/prjLnJl6ktE9IJJk.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2110793610962821120/vid/avc1/1280x720/c5Re3wObCf-aSr8D.mp4?tag=16",
+    "duration": 12,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-10-15T18:03:15.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2110788459803938944",
+    "source": "x",
+    "sourceUrl": "https://x.com/vercel/status/2110788459803938944",
+    "title": "Vercel Drives",
+    "description": "Vercel Drives is generally available. You can now run stateful agents on Vercel.\n\nhttps://vercel.com/blog/introducing-vercel-drives-persistent-storage-for-agents",
+    "categories": [
+      "Developer"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Vercel",
+      "handle": "vercel",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1767351110228918272/3Pndc5OT_400x400.png"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2110788429055410176/img/Ihdyq20u8QnzT6yH.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2110788429055410176/vid/avc1/1280x720/3NZZ8Zix50A3iJ3N.mp4?tag=16",
+    "duration": 22,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-10-15T17:42:40.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2110415710073819389",
+    "source": "x",
+    "sourceUrl": "https://x.com/perplexity_ai/status/2110415710073819389",
+    "title": "GPT-6 Astra and SOL 6.1 Ultrafast in Perplexity",
+    "description": "Ultrafast versions of GPT-6 Astra and SOL 6.1 are now available in Perplexity Computer for Max subscribers.\n\nBoth generate tokens faster, completing long Computer tasks sooner.\n\nChoose Astra or SOL 6.1 under Custom, then set speed to Ultrafast.",
+    "categories": [
+      "AI"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Perplexity",
+      "handle": "perplexity_ai",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/2009310641165660160/XArF3_Ib_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2110415680042598400/img/P-wHbUJUCTEVXEEm.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2110415680042598400/vid/avc1/1280x720/g6Kw1pl7X0xPevOz.mp4?tag=16",
+    "duration": 24,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-10-14T17:01:29.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2104984504133918973",
+    "source": "x",
+    "sourceUrl": "https://x.com/OpenAI/status/2104984504133918973",
+    "title": "ChatGPT dots",
+    "description": "Introducing dots, powered by GPT-6 Astra.\n\nRemarkably capable, always-on agents built to handle everything.",
+    "categories": [
+      "AI"
+    ],
+    "brands": [],
+    "author": {
+      "name": "OpenAI",
+      "handle": "OpenAI",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1885410181409820672/ztsaR0JW_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2104984413113393152/img/ww-kV51l6J5DwxZJ.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2104984413113393152/vid/avc1/1280x720/E2MKKEW6Ja5bsYKD.mp4?tag=29",
+    "duration": 148,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-09-29T17:19:49.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2104980481876070819",
+    "source": "x",
+    "sourceUrl": "https://x.com/OpenAI/status/2104980481876070819",
+    "title": "Your ChatGPT dot",
+    "description": "Your dot is ready to meet you.",
+    "categories": [
+      "AI"
+    ],
+    "brands": [],
+    "author": {
+      "name": "OpenAI",
+      "handle": "OpenAI",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1885410181409820672/ztsaR0JW_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/media/HTZls2TbAAA5hj1.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2104979273312583680/vid/avc1/1280x720/sEWBkQkhK9RLiGOs.mp4?tag=29",
+    "duration": 30,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-09-29T17:03:50.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2104976036274552963",
+    "source": "x",
+    "sourceUrl": "https://x.com/perplexity_ai/status/2104976036274552963",
+    "title": "Automations in Perplexity Computer",
+    "description": "Introducing Automations in Perplexity Computer.\n\nAutomations are for ongoing work. They can take action in response to event-based triggers or on a schedule.\n\nAutomations work with your memory, skills, and connected apps like Slack, Gmail, Outlook, and Linear.",
+    "categories": [
+      "AI",
+      "Productivity"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Perplexity",
+      "handle": "perplexity_ai",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/2009310641165660160/XArF3_Ib_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2104975920608206848/img/YzQim8WqEUGZoXCt.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2104975920608206848/vid/avc1/1280x720/8K3yoIwT9NbilpHF.mp4?tag=16",
+    "duration": 92,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-09-29T16:46:10.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2103161414919872628",
+    "source": "x",
+    "sourceUrl": "https://x.com/perplexity_ai/status/2103161414919872628",
+    "title": "Perplexity Portable Computer for AMD Windows PCs",
+    "description": "Portable Computer for Windows is now available on @AMD Ryzen AI Max Series processors.\n\nIt makes it easy to run local AI agents that work with your connected apps and local files. Kick off tasks or schedule recurring work that runs entirely on your device.",
+    "categories": [
+      "AI",
+      "Hardware"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Perplexity",
+      "handle": "perplexity_ai",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/2009310641165660160/XArF3_Ib_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2103161349581004801/img/SW5nfj9USLBJz490.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2103161349581004801/vid/avc1/1280x720/VsRRHrIvhGUfQWZW.mp4?tag=16",
+    "duration": 41,
+    "width": 3840,
+    "height": 2160,
+    "square": false,
+    "publishedAt": "2026-09-24T16:35:30.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2102408056856609042",
+    "source": "x",
+    "sourceUrl": "https://x.com/framer/status/2102408056856609042",
+    "title": "Framer Agent Skills",
+    "description": "Introducing Skills: teach the Framer agent how you work. Save instructions for your design system, writing style, or CMS workflow, then reuse them across tasks. Reference pages, components, and styles in your skills so the agent follows your designs. https://framer.com/skills",
+    "categories": [
+      "AI",
+      "Design",
+      "Productivity"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Framer",
+      "handle": "framer",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/2001241755329376257/sVbl4dmW_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2102407986182606849/img/_FWhaBS2S4y8jnHm.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2102407986182606849/vid/avc1/1280x720/W0nv56sEih5FmjqV.mp4?tag=16",
+    "duration": 30,
+    "width": 3840,
+    "height": 2160,
+    "square": false,
+    "publishedAt": "2026-09-22T14:41:56.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2100624143188394161",
+    "source": "x",
+    "sourceUrl": "https://x.com/figma/status/2100624143188394161",
+    "title": "Figma node in Weave",
+    "description": "Introducing Figma node: connect any Figma frame into Weave workflows so you can\n\n→ Create on-brand content at scale\n→ Iterate, translate, or turn your designs into video\n→ Edit and all connected assets stays up to date\n\nAvailable now to everyone.",
+    "categories": [
+      "Design"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Figma",
+      "handle": "figma",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/2068849889753333760/YE3KJq___400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2100621915249668097/img/mzenDRoyH_iCDCd7.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2100621915249668097/vid/avc1/1280x720/EZCfdmDylOAPBRXb.mp4?tag=29",
+    "duration": 31,
+    "width": 3840,
+    "height": 2160,
+    "square": false,
+    "publishedAt": "2026-09-17T16:33:18.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2100619682718118397",
+    "source": "x",
+    "sourceUrl": "https://x.com/NotionHQ/status/2100619682718118397",
+    "title": "Notion Skills API",
+    "description": "Introducing the Notion Skills API.\n\nEdit your team’s skills in Notion. Use them in ChatGPT, Claude, and all of your agents.\n\nHere’s what’s new:",
+    "categories": [
+      "AI",
+      "Developer",
+      "Productivity",
+      "Consumer"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Notion",
+      "handle": "NotionHQ",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1903224093476077568/OCclsw4c_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2100619013600718848/img/O27jfAorEVmEdWY3.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2100619013600718848/vid/avc1/1280x720/6yy_4qKIbSyO27GO.mp4?tag=29",
+    "duration": 24,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-09-17T16:15:34.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2099514386193027201",
+    "source": "x",
+    "sourceUrl": "https://x.com/perplexity_ai/status/2099514386193027201",
+    "title": "Perplexity Portable Computer for NVIDIA RTX",
+    "description": "Portable Computer is now available on Windows PCs with @NVIDIA RTX GPUs.\n\nRun the harness, agents, and models locally on your PC.\n\nWork with local files and connected apps without sending tasks to the cloud. Use frontier cloud models when needed.",
+    "categories": [
+      "AI"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Perplexity",
+      "handle": "perplexity_ai",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/2009310641165660160/XArF3_Ib_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2099514343813738497/img/Ni_N3Gc9x2YURttF.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2099514343813738497/vid/avc1/1280x720/87hfYYX26ZJK9xKT.mp4?tag=16",
+    "duration": 33,
+    "width": 3840,
+    "height": 2160,
+    "square": false,
+    "publishedAt": "2026-09-14T15:03:31.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2098162488013455784",
+    "source": "x",
+    "sourceUrl": "https://x.com/build/status/2098162488013455784",
+    "title": "Cursor Projects",
+    "description": "Introducing Projects, a new way of working in Cursor.\n\nRather than creating a chat for every task, you work with a coordinator agent in a single, persistent thread.\n\nLike @bot, your agent is always on, proactively manages work with subagents, and improves over time.",
+    "categories": [
+      "AI",
+      "Developer"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Grok Build",
+      "handle": "build",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1970182748146180096/dhZeXi_X_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2098151257902809092/img/7V5b7uUDmeLhB2QY.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2098151257902809092/vid/avc1/1280x720/o1BcA81Vw6puRI4_.mp4?tag=29",
+    "duration": 94,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-09-10T21:31:33.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2098118191029624911",
+    "source": "x",
+    "sourceUrl": "https://x.com/OpenAI/status/2098118191029624911",
+    "title": "ChatGPT for Financial Services",
+    "description": "Now available: ChatGPT for Financial Services.\n\nThis is a tailored ChatGPT Work experience that combines built-in financial data with GPT-6 Astra’s reasoning.\n\nTeams can develop research, build financial models, and create customized client materials.\n\nhttps://openai.com/index/introducing-chatgpt-financial-services/",
+    "categories": [
+      "AI",
+      "Consumer"
+    ],
+    "brands": [],
+    "author": {
+      "name": "OpenAI",
+      "handle": "OpenAI",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1885410181409820672/ztsaR0JW_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2098111416284897280/img/-Gom48UCkB8Tdn4q.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2098111416284897280/vid/avc1/1280x720/yxXS9HJkUL8fPOMw.mp4?tag=29",
+    "duration": 81,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-09-10T18:35:32.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2094849375763886555",
+    "source": "x",
+    "sourceUrl": "https://x.com/NotionHQ/status/2094849375763886555",
+    "title": "Claude Fable 5.1 for Notion Custom Agents",
+    "description": "Claude Fable 5.1 is now available for Custom Agents.\n\nIt's a step up from Fable 5 across the board, especially for complex knowledge work. Plans and summaries tend to be more concise, too.",
+    "categories": [
+      "AI",
+      "Productivity"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Notion",
+      "handle": "NotionHQ",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1903224093476077568/OCclsw4c_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2094848406187630592/img/pTlugl8VZLnjXEvI.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2094848406187630592/vid/avc1/1264x1080/BwsxwGTK68pRp1M1.mp4?tag=29",
+    "duration": 9,
+    "width": 1264,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-09-01T18:06:26.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2094803515264978953",
+    "source": "x",
+    "sourceUrl": "https://x.com/perplexity_ai/status/2094803515264978953",
+    "title": "Hybrid compute in Perplexity Computer",
+    "description": "Introducing hybrid compute in Perplexity Computer.\n\nComputer can start a task in the cloud, then move to a local model that runs on your Mac. Use it for steps involving private files or sensitive data.\n\nAvailable today in the Perplexity Mac app.",
+    "categories": [
+      "AI",
+      "Developer"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Perplexity",
+      "handle": "perplexity_ai",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/2009310641165660160/XArF3_Ib_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2094803470000009216/img/GZUKZILDtpd96fBu.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2094803470000009216/vid/avc1/1280x720/VIS8XrVnRLZIpRER.mp4?tag=14",
+    "duration": 69,
+    "width": 3840,
+    "height": 2160,
+    "square": false,
+    "publishedAt": "2026-09-01T15:04:12.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2092335305366069305",
+    "source": "x",
+    "sourceUrl": "https://x.com/OpenAI/status/2092335305366069305",
+    "title": "ChatGPT Business Premium Seats",
+    "description": "Introducing ChatGPT Business Premium Seats\n\nThe new $100 Premium seat is a game changer for small businesses and startups—giving lean teams better tools, faster workflows, and capabilities once reserved for big companies.\n\nA flexible plan that scales with your team’s ambition.\n\nhttps://chatgpt.com/pricing/?type=team",
+    "categories": [
+      "AI",
+      "Consumer"
+    ],
+    "brands": [],
+    "author": {
+      "name": "OpenAI",
+      "handle": "OpenAI",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1885410181409820672/ztsaR0JW_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/media/HQl4BL3WAAAwf2j.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2092335100151074816/vid/avc1/1280x720/uX-TrqU9W0JbRrrT.mp4?tag=29",
+    "duration": 4,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-08-25T19:36:25.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2092300846675505602",
+    "source": "x",
+    "sourceUrl": "https://x.com/OpenAI/status/2092300846675505602",
+    "title": "Jalapeño inference chip",
+    "description": "Since announcing Jalapeño, our first custom inference chip, we’ve been testing it and the system around it.\n\nThe results show a major advance: more intelligence from every watt and faster responses, delivering both higher throughput and lower latency in one architecture without sacrificing efficiency.",
+    "categories": [
+      "AI",
+      "Hardware"
+    ],
+    "brands": [],
+    "author": {
+      "name": "OpenAI",
+      "handle": "OpenAI",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1885410181409820672/ztsaR0JW_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2092299952433061888/img/w27YXIvgGWvo4X_E.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2092299952433061888/vid/avc1/1280x720/TVKgXldq-2ebG5Fp.mp4?tag=29",
+    "duration": 11,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-08-25T17:19:29.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2092268362386780270",
+    "source": "x",
+    "sourceUrl": "https://x.com/perplexity_ai/status/2092268362386780270",
+    "title": "Perplexity Portable Computer on NVIDIA DGX Spark",
+    "description": "Today we’re launching Portable Computer on @NVIDIA DGX Spark.\n\nPortable Computer is a fully local version of Perplexity Computer, where the entire runtime: orchestrator LLM, subagent LLM, agent harness all run on your local hardware. No cloud dependency.",
+    "categories": [
+      "AI",
+      "Hardware"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Perplexity",
+      "handle": "perplexity_ai",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/2009310641165660160/XArF3_Ib_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2092268294791393281/img/6XoQIgKV2-kSgEmw.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2092268294791393281/vid/avc1/1280x720/ztvuSqdUKKxpHSBk.mp4?tag=14",
+    "duration": 97,
+    "width": 3840,
+    "height": 2160,
+    "square": false,
+    "publishedAt": "2026-08-25T15:10:24.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2090172360410406988",
+    "source": "x",
+    "sourceUrl": "https://x.com/vercel/status/2090172360410406988",
+    "title": "Vercel Agent in Slack",
+    "description": "Vercel Agent can now join Slack with the full production context of your apps and agents.\n\n▪︎ Add @𝚟𝚎𝚛𝚌𝚎𝚕 to any thread\n▪︎ Create plans and PRs\n▪︎ Roll back deploys and update configs\nhttps://vercel.com/blog/introducing-vercel-for-slack",
+    "categories": [
+      "AI",
+      "Developer"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Vercel",
+      "handle": "vercel",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1767351110228918272/3Pndc5OT_400x400.png"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2090172345269059585/img/n7B5QmJbVEebnGRZ.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2090172345269059585/vid/avc1/720x900/K27jSkS0MTqJ4yHT.mp4?tag=14",
+    "duration": 11,
+    "width": 1080,
+    "height": 1350,
+    "square": false,
+    "publishedAt": "2026-08-19T20:21:38.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2087947721936359705",
+    "source": "x",
+    "sourceUrl": "https://x.com/OpenAI/status/2087947721936359705",
+    "title": "GPT-5.6 Sol Ultrafast",
+    "description": "Previewing Ultrafast mode: GPT-5.6 Sol at up to 14x the speed.\n\nLaunching first in the OpenAI API to a select group of customers with expanded access to more businesses as capacity grows.",
+    "categories": [
+      "AI",
+      "Developer"
+    ],
+    "brands": [],
+    "author": {
+      "name": "OpenAI",
+      "handle": "OpenAI",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1885410181409820672/ztsaR0JW_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2087946208128237568/img/wHXN7OyTUGjd05DS.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2087946208128237568/vid/avc1/1280x720/XoserplY-wLLsZhN.mp4?tag=29",
+    "duration": 44,
+    "width": 3840,
+    "height": 2160,
+    "square": false,
+    "publishedAt": "2026-08-13T17:01:43.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2086864365379010729",
+    "source": "x",
+    "sourceUrl": "https://x.com/OpenAI/status/2086864365379010729",
+    "title": "GPT-5.6-Cyber",
+    "description": "We’re expanding our cybersecurity initiative Daybreak and introducing GPT-5.6-Cyber, a new model for advanced, authorized cybersecurity work.\n\nAs the threat landscape evolves, we’re putting frontier intelligence in the hands of trusted defenders before attackers can deploy offensive AI at scale.",
+    "categories": [
+      "AI",
+      "Developer"
+    ],
+    "brands": [],
+    "author": {
+      "name": "OpenAI",
+      "handle": "OpenAI",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1885410181409820672/ztsaR0JW_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2086860232311861248/img/gO9CLOCWUWA1EHaK.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2086860232311861248/vid/avc1/1280x720/miNM3hLWzB05SfrI.mp4?tag=29",
+    "duration": 5,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-08-10T17:16:51.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2082913429765968109",
+    "source": "x",
+    "sourceUrl": "https://x.com/figma/status/2082913429765968109",
+    "title": "Figma Make properties panel and annotations",
+    "description": "Introducing: a new properties panel and annotations in Figma Make\n\nDirectly edit your designs and prototypes built in code",
+    "categories": [
+      "Developer",
+      "Design"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Figma",
+      "handle": "figma",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/2068849889753333760/YE3KJq___400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2082913173338836992/img/ttwE5oPjnJ2s9Fru.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2082913173338836992/vid/avc1/1280x720/K11n3fmf8dz4cVwP.mp4?tag=29",
+    "duration": 41,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-07-30T19:37:14.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2082866707438415932",
+    "source": "x",
+    "sourceUrl": "https://x.com/perplexity_ai/status/2082866707438415932",
+    "title": "Perplexity Projects",
+    "description": "Today we're launching Projects, an evolution of Spaces.\n\nProjects are hubs for ongoing work in Computer. A single place to manage, create, and collaborate on tasks with a shared file system and persistent memory.",
+    "categories": [
+      "AI",
+      "Productivity"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Perplexity",
+      "handle": "perplexity_ai",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/2009310641165660160/XArF3_Ib_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2082866601679085568/img/EVYnPYDRLbgh0xKY.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2082866601679085568/vid/avc1/1280x720/Wof-uyqYy_uhmciR.mp4?tag=14",
+    "duration": 64,
+    "width": 3840,
+    "height": 2160,
+    "square": false,
+    "publishedAt": "2026-07-30T16:31:35.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2082142599671107737",
+    "source": "x",
+    "sourceUrl": "https://x.com/perplexity_ai/status/2082142599671107737",
+    "title": "Perplexity Model Council",
+    "description": "Model Council is now available inside Computer.\n\nRun independent analysis across multiple frontier models, choose your analysis depth, and get a single cited report on where models agree, where they disagree, and what each found that others missed.",
+    "categories": [
+      "AI"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Perplexity",
+      "handle": "perplexity_ai",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/2009310641165660160/XArF3_Ib_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2082142572567474177/img/SpxvtvpC78fZgmvO.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2082142572567474177/vid/avc1/1280x720/c-Leh1TvxXE4HiAI.mp4?tag=14",
+    "duration": 78,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-07-28T16:34:14.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2082103880155046176",
+    "source": "x",
+    "sourceUrl": "https://x.com/perplexity_ai/status/2082103880155046176",
+    "title": "Perplexity Personal Computer for Windows",
+    "description": "Personal Computer is now available in the Perplexity app for Windows.\n\nPersonal Computer is the local agent harness for your work. It orchestrates agents across your local files, connected apps, and the web.\n\nResearch, code, browse, and build all inside one unified system.",
+    "categories": [
+      "AI",
+      "Developer",
+      "Consumer"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Perplexity",
+      "handle": "perplexity_ai",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/2009310641165660160/XArF3_Ib_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2082103817668337665/img/gbg0YZmIGHtZc8Oq.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2082103817668337665/vid/avc1/1280x720/sdsvAQHStzantAfW.mp4?tag=14",
+    "duration": 57,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-07-28T14:00:23.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2079993729532989500",
+    "source": "x",
+    "sourceUrl": "https://x.com/build/status/2079993729532989500",
+    "title": "Cursor Router",
+    "description": "Introducing Cursor Router, our intelligent model router that selects the right model for the task at hand.\n\nRouter delivers frontier-quality results at 60% lower cost.",
+    "categories": [
+      "AI",
+      "Developer"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Grok Build",
+      "handle": "build",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1970182748146180096/dhZeXi_X_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2079993297507164160/img/fam5VXpRkuraLQ-y.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2079993297507164160/vid/avc1/1280x720/94JHNIseZJdC0FR6.mp4?tag=29",
+    "duration": 22,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-07-22T18:15:24.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2079233260161323371",
+    "source": "x",
+    "sourceUrl": "https://x.com/linear/status/2079233260161323371",
+    "title": "Linear Loops",
+    "description": "Introducing Loops: Recurring workflows that Linear Agent can run for your team.",
+    "categories": [
+      "AI",
+      "Productivity"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Linear",
+      "handle": "linear",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1882353118530224128/l8meBvMg_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2079232220187729920/img/448Fw8Git4LZR9ag.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2079232220187729920/vid/avc1/1280x720/PRJcHtLStPSMyR7a.mp4?tag=29",
+    "duration": 40,
+    "width": 3840,
+    "height": 2160,
+    "square": false,
+    "publishedAt": "2026-07-20T15:53:34.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2075686268113916023",
+    "source": "x",
+    "sourceUrl": "https://x.com/build/status/2075686268113916023",
+    "title": "Cursor side chats",
+    "description": "Introducing side chats, a new way to ask questions and explore ideas without interrupting your main conversation.\n\nEach side chat is a durable agent conversation you can @-mention to bring context back into the main thread.",
+    "categories": [
+      "AI",
+      "Developer"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Grok Build",
+      "handle": "build",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1970182748146180096/dhZeXi_X_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2075655402469957632/img/I2e1_mjtXgjistLA.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2075655402469957632/vid/avc1/1280x720/ls3CnGpgxGpO8fYU.mp4?tag=28",
+    "duration": 17,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-07-10T20:59:05.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2075375851479420951",
+    "source": "x",
+    "sourceUrl": "https://x.com/perplexity_ai/status/2075375851479420951",
+    "title": "GPT-5.6 Terra and Sol on Perplexity",
+    "description": "GPT-5.6 Terra and Sol are now available in Perplexity and Perplexity Computer.",
+    "categories": [
+      "AI"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Perplexity",
+      "handle": "perplexity_ai",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/2009310641165660160/XArF3_Ib_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2075375779383529473/img/zLwZYsR8yqHKZ55v.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2075375779383529473/vid/avc1/1280x720/rZeZz5qG00sASu3B.mp4?tag=14",
+    "duration": 31,
+    "width": 3840,
+    "height": 2160,
+    "square": false,
+    "publishedAt": "2026-07-10T00:25:36.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2075274271845404744",
+    "source": "x",
+    "sourceUrl": "https://x.com/OpenAI/status/2075274271845404744",
+    "title": "ChatGPT Work",
+    "description": "Introducing ChatGPT Work, a new agent in ChatGPT powered by Codex and GPT-5.6.\n\nIt can take action across your apps and files, stay with a project for hours if needed, and turn a goal into finished work.\n\nIt’s a whole new way to get work done.",
+    "categories": [
+      "AI",
+      "Consumer"
+    ],
+    "brands": [],
+    "author": {
+      "name": "OpenAI",
+      "handle": "OpenAI",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1885410181409820672/ztsaR0JW_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/media/HMz7__qaQAAF1kI.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2075269404997373952/vid/avc1/1280x720/idJzKUX2uklYmeyT.mp4?tag=28",
+    "duration": 100,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-07-09T17:41:57.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2075249002208227743",
+    "source": "x",
+    "sourceUrl": "https://x.com/NotionHQ/status/2075249002208227743",
+    "title": "Notion Ship OS",
+    "description": "Introducing Ship OS: The agent-native way to ship software.\n\nRun your entire product development cycle in Notion, from customer feedback to a merged PR.\n\nAgents handle the triaging, routing, and summarizing. Your team handles the judgment calls.\n\nSet up Ship OS → http://notion.com/ship-os",
+    "categories": [
+      "AI",
+      "Productivity"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Notion",
+      "handle": "NotionHQ",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1903224093476077568/OCclsw4c_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/media/HMzEFaCaIAAoZgB.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2075247541701226496/vid/avc1/1280x720/qBZQOLQ06PM5eK-5.mp4?tag=28",
+    "duration": 63,
+    "width": 3840,
+    "height": 2160,
+    "square": false,
+    "publishedAt": "2026-07-09T16:01:33.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2074907025537224840",
+    "source": "x",
+    "sourceUrl": "https://x.com/OpenAI/status/2074907025537224840",
+    "title": "GPT-Live",
+    "description": "Introducing GPT-Live, a new generation of voice models for natural human-AI interaction.\n\nRolling out in ChatGPT starting today.\n\nYou’ll want to turn the sound on for this one.",
+    "categories": [
+      "AI",
+      "Consumer"
+    ],
+    "brands": [],
+    "author": {
+      "name": "OpenAI",
+      "handle": "OpenAI",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1885410181409820672/ztsaR0JW_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/media/HMuNB0WboAE_A7s.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2074902339463598081/vid/avc1/1280x720/g24fTo-VEY8H5Ijg.mp4?tag=28",
+    "duration": 214,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-07-08T17:22:39.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2072030042994160028",
+    "source": "x",
+    "sourceUrl": "https://x.com/perplexity_ai/status/2072030042994160028",
+    "title": "Claude Sonnet 5 in Perplexity",
+    "description": "Claude Sonnet 5 is now available in Perplexity for Pro and Max subscribers.\n\nYou can also select it as an orchestrator model in Computer.",
+    "categories": [
+      "AI"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Perplexity",
+      "handle": "perplexity_ai",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/2009310641165660160/XArF3_Ib_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2072029973792374784/img/dYBIiJWpbYCiUhkx.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2072029973792374784/vid/avc1/1280x720/0tJ6om5nBXUi9Ugw.mp4?tag=14",
+    "duration": 21,
+    "width": 3840,
+    "height": 2160,
+    "square": false,
+    "publishedAt": "2026-06-30T18:50:33.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2072020577414738133",
+    "source": "x",
+    "sourceUrl": "https://x.com/NotionHQ/status/2072020577414738133",
+    "title": "Claude Sonnet 5 in Notion",
+    "description": "Claude Sonnet 5 is now available in Notion.\n\nThe most capable Sonnet yet. Smarter on code, more reliable for agents, better on longer tasks.",
+    "categories": [
+      "AI",
+      "Developer",
+      "Productivity"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Notion",
+      "handle": "NotionHQ",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1903224093476077568/OCclsw4c_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2072015257103634432/img/PSeIKMdMbcRLjfun.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2072015257103634432/vid/avc1/1264x1080/hPs2R4l1fdSqisjV.mp4?tag=28",
+    "duration": 9,
+    "width": 1264,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-06-30T18:12:56.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2071641103191998810",
+    "source": "x",
+    "sourceUrl": "https://x.com/build/status/2071641103191998810",
+    "title": "Cursor for iOS",
+    "description": "Introducing Cursor for iOS.\n\nBuild from anywhere by launching always-on cloud agents. Or remotely control agents running on your computer from the app.\n\nComposer 2.5 is 75% off in the app now through July 5.",
+    "categories": [
+      "AI",
+      "Developer",
+      "Consumer"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Grok Build",
+      "handle": "build",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1970182748146180096/dhZeXi_X_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2071638346145923072/img/nqFrOzzGvR8kxbee.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2071638346145923072/vid/avc1/1280x720/2QilD--PllzXvEpx.mp4?tag=28",
+    "duration": 74,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-06-29T17:05:02.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2069866668671766804",
+    "source": "x",
+    "sourceUrl": "https://x.com/perplexity_ai/status/2069866668671766804",
+    "title": "Perplexity Computer for Counsel",
+    "description": "Introducing Computer for Counsel.\n\nComputer now connects the research databases, document tools, and matter-management systems lawyers use every day. Pull citable sources from @midpageAI, @LegalZoom, @Docusign, @netdocuments, and more.\n\nAvailable for all Pro and Max subscribers.",
+    "categories": [
+      "AI"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Perplexity",
+      "handle": "perplexity_ai",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/2009310641165660160/XArF3_Ib_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2069866555190734848/img/tT93qwkgCEf7wcEq.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2069866555190734848/vid/avc1/1280x720/XcDMT34j9kCKJ9sv.mp4?tag=14",
+    "duration": 64,
+    "width": 3840,
+    "height": 2160,
+    "square": false,
+    "publishedAt": "2026-06-24T19:34:04.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2069816393395012009",
+    "source": "x",
+    "sourceUrl": "https://x.com/NotionHQ/status/2069816393395012009",
+    "title": "Notion External Agents",
+    "description": "Introducing External Agents in Notion: Claude + Cursor.\n\nYour team already collaborates in Notion. Now your favorite agents do too.\n\nAssign them tasks from a board shared with your whole team. @-mention them like teammates. Watch them run.",
+    "categories": [
+      "AI",
+      "Productivity"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Notion",
+      "handle": "NotionHQ",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1903224093476077568/OCclsw4c_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2069814420646027266/img/_IHfYp6-YfjICGAC.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2069814420646027266/vid/avc1/1280x720/YSrLtnvyCHfA1RUn.mp4?tag=28",
+    "duration": 30,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-06-24T16:14:18.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2067642139014742348",
+    "source": "x",
+    "sourceUrl": "https://x.com/perplexity_ai/status/2067642139014742348",
+    "title": "Perplexity Brain",
+    "description": "Introducing Brain in Computer.\n\nBrain is a continuously learning memory system. Every task on Computer plugs into a context graph built by Brain.\n\nIt makes Computer more stateful with every run.\n\nAvailable as a research preview for all Perplexity Max subscribers.",
+    "categories": [
+      "AI"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Perplexity",
+      "handle": "perplexity_ai",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/2009310641165660160/XArF3_Ib_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2067642061399150593/img/e7pVC0zMFFGPkNv0.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2067642061399150593/vid/avc1/1280x720/xdr_B1jnx42MOD6q.mp4?tag=14",
+    "duration": 66,
+    "width": 3840,
+    "height": 2160,
+    "square": false,
+    "publishedAt": "2026-06-18T16:14:35.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2065143118417088981",
+    "source": "x",
+    "sourceUrl": "https://x.com/linear/status/2065143118417088981",
+    "title": "Linear coding sessions",
+    "description": "Introducing coding sessions.\n\nLinear Agent can now triage issues, investigate the cause, write the fix, open a PR, and bring the code back for review.\n\nAll shared with your team in Linear.",
+    "categories": [
+      "AI",
+      "Developer",
+      "Productivity"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Linear",
+      "handle": "linear",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1882353118530224128/l8meBvMg_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2065138308150173696/img/eg3pu01rYVq4xtcm.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2065138308150173696/vid/avc1/1280x720/oMGD6_eeWd73kgXJ.mp4?tag=27",
+    "duration": 426,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-06-11T18:44:22.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2064771411894567373",
+    "source": "x",
+    "sourceUrl": "https://x.com/perplexity_ai/status/2064771411894567373",
+    "title": "Claude Fable 5 in Perplexity Computer",
+    "description": "Claude Fable 5 is now available in Computer as an orchestrator model.\n\nThis is Anthropic's state-of-the-art model for long, complex tasks. Available only to Pro and Max subscribers in Computer.",
+    "categories": [
+      "AI"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Perplexity",
+      "handle": "perplexity_ai",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/2009310641165660160/XArF3_Ib_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2064771338661957632/img/uAYWV7PbwRniIONe.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2064771338661957632/vid/avc1/1280x720/B_X-zFpabhlaQvns.mp4?tag=14",
+    "duration": 21,
+    "width": 3840,
+    "height": 2160,
+    "square": false,
+    "publishedAt": "2026-06-10T18:07:20.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2062976272436002825",
+    "source": "x",
+    "sourceUrl": "https://x.com/perplexity_ai/status/2062976272436002825",
+    "title": "Nemotron 3 Ultra in Perplexity",
+    "description": "Nemotron 3 Ultra is now available for Pro and Max subscribers on Perplexity and Computer.\n\nIt's @nvidia's new open model built for long-running agents.",
+    "categories": [
+      "AI"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Perplexity",
+      "handle": "perplexity_ai",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/2009310641165660160/XArF3_Ib_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2062976202592460800/img/83_gxl_wyqVj8aSk.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2062976202592460800/vid/avc1/1280x720/Vyvnlx6kE2L1rQGa.mp4?tag=14",
+    "duration": 21,
+    "width": 3840,
+    "height": 2160,
+    "square": false,
+    "publishedAt": "2026-06-05T19:14:06.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2061902688686887326",
+    "source": "x",
+    "sourceUrl": "https://x.com/perplexity_ai/status/2061902688686887326",
+    "title": "Perplexity health data integrations",
+    "description": "Two new ways to bring your health data into Perplexity.\n\nPerplexity now connects to Apple Health on iPhone. Use your sleep, activity, and HRV data in Computer.\n\nFunction is now available in Perplexity Health. Add labs and ask about biomarkers, blood draws, or panel results.",
+    "categories": [
+      "AI",
+      "Consumer"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Perplexity",
+      "handle": "perplexity_ai",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/2009310641165660160/XArF3_Ib_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2061902599390220288/img/KqD4exjz0D8Srejp.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2061902599390220288/vid/avc1/1280x720/4o39iFsuUqnEnmUo.mp4?tag=14",
+    "duration": 41,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-06-02T20:08:03.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2061872195379544272",
+    "source": "x",
+    "sourceUrl": "https://x.com/NotionHQ/status/2061872195379544272",
+    "title": "Grok 4.3 and Grok Build 0.1 in Notion",
+    "description": "Two new models today: Grok 4.3 + Grok Build 0.1.\n\nNow available for your Notion Agent and Custom Agents.",
+    "categories": [
+      "AI",
+      "Productivity"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Notion",
+      "handle": "NotionHQ",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1903224093476077568/OCclsw4c_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2061872094078722048/img/fx_g2nLLCmxSYlCv.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2061872094078722048/vid/avc1/1264x1080/b2PBn15m3FCBR7w8.mp4?tag=27",
+    "duration": 9,
+    "width": 1264,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-06-02T18:06:53.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2060049662044962858",
+    "source": "x",
+    "sourceUrl": "https://x.com/perplexity_ai/status/2060049662044962858",
+    "title": "Claude Opus 4.8 in Perplexity",
+    "description": "Claude Opus 4.8 is now available for Max subscribers on Perplexity and Computer.",
+    "categories": [
+      "AI"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Perplexity",
+      "handle": "perplexity_ai",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/2009310641165660160/XArF3_Ib_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2060049592075587584/img/ltcfs5NgR7yTqM2t.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2060049592075587584/vid/avc1/1280x720/oDJ1q93qxO0CgG49.mp4?tag=14",
+    "duration": 21,
+    "width": 3840,
+    "height": 2160,
+    "square": false,
+    "publishedAt": "2026-05-28T17:24:47.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2060048202796040655",
+    "source": "x",
+    "sourceUrl": "https://x.com/linear/status/2060048202796040655",
+    "title": "Linear Diffs",
+    "description": "Code review, but faster.\n\nIntroducing Diffs. A new way to review PRs, directly inside Linear.\n\n• Realtime updates\n• Guided reviews with Al (beta)\n• Focused notifications\n• Iterate with coding agents\n• Threaded comments",
+    "categories": [
+      "Developer",
+      "Productivity"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Linear",
+      "handle": "linear",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1882353118530224128/l8meBvMg_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2060047713962545155/img/o_-TdleeR_Y5Wao8.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2060047713962545155/vid/avc1/1280x720/xNKIv6yiVMPLJueE.mp4?tag=27",
+    "duration": 52,
+    "width": 3840,
+    "height": 2160,
+    "square": false,
+    "publishedAt": "2026-05-28T17:19:00.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2060013442720010598",
+    "source": "x",
+    "sourceUrl": "https://x.com/perplexity_ai/status/2060013442720010598",
+    "title": "Perplexity Computer in Microsoft Office",
+    "description": "Perplexity Computer is now available inside Microsoft Excel, Word, PowerPoint, and Outlook.\n\nOrchestrate across work with Computer directly in the side panel of your app to draft documents, model, build decks, and handle email.\n\nAvailable now: https://www.perplexity.ai/hub/products/integrations/microsoft",
+    "categories": [
+      "AI"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Perplexity",
+      "handle": "perplexity_ai",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/2009310641165660160/XArF3_Ib_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2060013347580567552/img/E3bH5F1qFCvRi7WZ.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2060013347580567552/vid/avc1/1280x720/St8bm8XMZuhR5PzT.mp4?tag=14",
+    "duration": 104,
+    "width": 3840,
+    "height": 2160,
+    "square": false,
+    "publishedAt": "2026-05-28T15:00:52.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2054958669369110735",
+    "source": "x",
+    "sourceUrl": "https://x.com/NotionHQ/status/2054958669369110735",
+    "title": "Notion Developer Platform",
+    "description": "Introducing: the Notion Developer Platform.\n\nSync any data. Build any tool. Orchestrate any agent. All in Notion.",
+    "categories": [
+      "AI",
+      "Developer",
+      "Productivity"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Notion",
+      "handle": "NotionHQ",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1903224093476077568/OCclsw4c_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2054958383606976512/img/12sxGCfeD92Cn3In.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2054958383606976512/vid/avc1/1280x720/EoGfk_f290VxAlSV.mp4?tag=27",
+    "duration": 87,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-05-14T16:15:00.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2054601077346246695",
+    "source": "x",
+    "sourceUrl": "https://x.com/NotionHQ/status/2054601077346246695",
+    "title": "Notion Agent Orchestration",
+    "description": "Introducing Agent Orchestration in Notion 🎼\n\nImagine a Decagon ticket routes to your coding agent, which proposes a fix and loops your team in to approve. That’s no longer a dream.\n\nNow, anyone can work with agents in Notion, not just engineers.",
+    "categories": [
+      "AI",
+      "Developer",
+      "Productivity"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Notion",
+      "handle": "NotionHQ",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1903224093476077568/OCclsw4c_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2054579474763788288/img/muR1WgQfInt5VQz9.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2054579474763788288/vid/avc1/1280x720/wjonMEz5sMVaBgwz.mp4?tag=27",
+    "duration": 95,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-05-13T16:34:04.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2053939702110269822",
+    "source": "x",
+    "sourceUrl": "https://x.com/OpenAI/status/2053939702110269822",
+    "title": "OpenAI Daybreak",
+    "description": "Introducing Daybreak: frontier AI for cyber defenders.\n\nDaybreak brings together the most capable OpenAI models, Codex, and our security partners to accelerate cyber defense and continuously secure software.\n\nA step toward a future where security teams can move at the speed defense demands.",
+    "categories": [
+      "AI"
+    ],
+    "brands": [],
+    "author": {
+      "name": "OpenAI",
+      "handle": "OpenAI",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1885410181409820672/ztsaR0JW_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2053933700275167232/img/WTvmD2t1LoOyLd2T.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2053933700275167232/vid/avc1/1108x720/1kPpYAbbx07qSSVd.mp4?tag=27",
+    "duration": 15,
+    "width": 1302,
+    "height": 846,
+    "square": false,
+    "publishedAt": "2026-05-11T20:45:59.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2052445405754040816",
+    "source": "x",
+    "sourceUrl": "https://x.com/perplexity_ai/status/2052445405754040816",
+    "title": "Perplexity Personal Computer for Mac",
+    "description": "Personal Computer is now available to all users in a new Perplexity Mac app.\n\nPersonal Computer is an advanced version of Perplexity Computer.\n\nIt operates on any Mac, running tasks across your local files, native Mac apps, the web, and Perplexity’s secure servers.",
+    "categories": [
+      "AI",
+      "Consumer"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Perplexity",
+      "handle": "perplexity_ai",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/2009310641165660160/XArF3_Ib_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2052445271385346048/img/uNqWWhnGybdzoTPv.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2052445271385346048/vid/avc1/1280x720/SAQbpccIjPV5PTPr.mp4?tag=14",
+    "duration": 42,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-05-07T17:48:11.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2052438194625593804",
+    "source": "x",
+    "sourceUrl": "https://x.com/OpenAI/status/2052438194625593804",
+    "title": "GPT-Realtime-2 API",
+    "description": "Introducing GPT-Realtime-2 in the API: our most intelligent voice model yet, bringing GPT-5-class reasoning to voice agents.\n\nVoice agents are now real-time collaborators that can listen, reason, and solve complex problems as conversations unfold.\n\nNow available in the API alongside streaming models GPT-Realtime-Translate and GPT-Realtime-Whisper — a new set of audio capabilities for the next generation of voice interfaces.",
+    "categories": [
+      "AI",
+      "Developer",
+      "Productivity"
+    ],
+    "brands": [],
+    "author": {
+      "name": "OpenAI",
+      "handle": "OpenAI",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1885410181409820672/ztsaR0JW_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/media/HHu-EHTaoAAyLV5.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2052435360064643072/vid/avc1/1280x720/aMPSeXgmBHgLW3UZ.mp4?tag=27",
+    "duration": 243,
+    "width": 3840,
+    "height": 2160,
+    "square": false,
+    "publishedAt": "2026-05-07T17:19:32.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2051693893473935372",
+    "source": "x",
+    "sourceUrl": "https://x.com/perplexity_ai/status/2051693893473935372",
+    "title": "Perplexity Computer for Professional Finance",
+    "description": "Today we're launching Perplexity Computer for Professional Finance.\n\nFinance teams can bring licensed data from providers like Morningstar, PitchBook, Daloopa, and Carbon Arc into Computer.\n\nWe’ve also added 35 dedicated finance workflows for the work analysts repeat every week.",
+    "categories": [
+      "AI"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Perplexity",
+      "handle": "perplexity_ai",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/2009310641165660160/XArF3_Ib_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2051693731586420736/img/N0XXbBue5i9SRSTV.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2051693731586420736/vid/avc1/1280x720/xvaCJEe7dJyDZ3YS.mp4?tag=14",
+    "duration": 126,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-05-05T16:01:57.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2049897250449391850",
+    "source": "x",
+    "sourceUrl": "https://x.com/linear/status/2049897250449391850",
+    "title": "Linear Releases",
+    "description": "Introducing Linear Releases.\n\nManage software releases directly from Linear. Track the deployment environment, version, and status of every issue to give team members and agents your full deployment context.",
+    "categories": [
+      "Productivity"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Linear",
+      "handle": "linear",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1882353118530224128/l8meBvMg_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2049896952377094144/img/Apr1kbQllcINTuKl.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2049896952377094144/vid/avc1/720x360/FZ7FkPHvKrxYN4Ni.mp4?tag=27",
+    "duration": 30,
+    "width": 1920,
+    "height": 960,
+    "square": false,
+    "publishedAt": "2026-04-30T17:02:44.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2047420542454829117",
+    "source": "x",
+    "sourceUrl": "https://x.com/NotionHQ/status/2047420542454829117",
+    "title": "Notion Plan Mode",
+    "description": "Introducing Plan Mode.\n\nBecause a prompt without a plan is just a wish.\n\nIn plan mode, your agent shows its work in a read-only sandbox before touching anything. \n\nJust plan → approve → execute.",
+    "categories": [
+      "AI",
+      "Productivity"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Notion",
+      "handle": "NotionHQ",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1903224093476077568/OCclsw4c_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2047419977607897088/img/XhRjrGhr4YJ8egdd.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2047419977607897088/vid/avc1/1276x720/zxawHAA-wmrsnq8L.mp4?tag=21",
+    "duration": 54,
+    "width": 1916,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-04-23T21:01:11.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2047376561205325845",
+    "source": "x",
+    "sourceUrl": "https://x.com/OpenAI/status/2047376561205325845",
+    "title": "GPT-5.5",
+    "description": "Introducing GPT-5.5\n\nA new class of intelligence for real work and powering agents, built to understand complex goals, use tools, check its work, and carry more tasks through to completion. It marks a new way of getting computer work done.\n\nNow available in ChatGPT and Codex.",
+    "categories": [
+      "AI",
+      "Consumer"
+    ],
+    "brands": [],
+    "author": {
+      "name": "OpenAI",
+      "handle": "OpenAI",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1885410181409820672/ztsaR0JW_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2047374439407620096/img/hr_j95BZ5LxS1EJT.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2047374439407620096/vid/avc1/1280x720/AG2mbi8WYebGyWf9.mp4?tag=21",
+    "duration": 55,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-04-23T18:06:25.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2047008987665809771",
+    "source": "x",
+    "sourceUrl": "https://x.com/OpenAI/status/2047008987665809771",
+    "title": "ChatGPT workspace agents",
+    "description": "Introducing workspace agents in ChatGPT—shared agents that can handle complex tasks and long-running workflows across tools and teams.",
+    "categories": [
+      "AI",
+      "Productivity",
+      "Consumer"
+    ],
+    "brands": [],
+    "author": {
+      "name": "OpenAI",
+      "handle": "OpenAI",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1885410181409820672/ztsaR0JW_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2047004707844194304/img/IhMl2PZiOc460lx8.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2047004707844194304/vid/avc1/1280x720/L8lHr9zTjha3OcL0.mp4?tag=21",
+    "duration": 70,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-04-22T17:45:48.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2046670977145372771",
+    "source": "x",
+    "sourceUrl": "https://x.com/OpenAI/status/2046670977145372771",
+    "title": "ChatGPT Images 2.0",
+    "description": "Introducing ChatGPT Images 2.0\n\nA state-of-the-art image model that can take on complex visual tasks and produce precise, immediately usable visuals, with sharper editing, richer layouts, and thinking-level intelligence.\n\nVideo made with ChatGPT Images",
+    "categories": [
+      "AI",
+      "Consumer"
+    ],
+    "brands": [],
+    "author": {
+      "name": "OpenAI",
+      "handle": "OpenAI",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1885410181409820672/ztsaR0JW_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2046668430842146816/img/bF2-O5T-0PUVRVCs.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2046668430842146816/vid/avc1/800x450/m1ab4my_UPUZh3zl.mp4?tag=21",
+    "duration": 60,
+    "width": 800,
+    "height": 450,
+    "square": false,
+    "publishedAt": "2026-04-21T19:22:40.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2044861690911850863",
+    "source": "x",
+    "sourceUrl": "https://x.com/OpenAI/status/2044861690911850863",
+    "title": "GPT-Rosalind",
+    "description": "Introducing GPT-Rosalind, our frontier reasoning model built to support research across biology, drug discovery, and translational medicine.",
+    "categories": [
+      "AI"
+    ],
+    "brands": [],
+    "author": {
+      "name": "OpenAI",
+      "handle": "OpenAI",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1885410181409820672/ztsaR0JW_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2044853802382303232/img/FXPdvXAOs9eaxQhX.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2044853802382303232/vid/avc1/1280x720/8GTmF2yL3HNFByqR.mp4?tag=21",
+    "duration": 154,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-04-16T19:33:13.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2044816741943873807",
+    "source": "x",
+    "sourceUrl": "https://x.com/linear/status/2044816741943873807",
+    "title": "Linear for Microsoft Teams",
+    "description": "Linear is now available for Microsoft Teams.\n\nMention @Linear in any Teams channel and the agent will create issues informed by your conversation's context.",
+    "categories": [
+      "AI",
+      "Productivity"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Linear",
+      "handle": "linear",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1882353118530224128/l8meBvMg_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2044816203500417025/img/tbudR7Bq_dgMdqBO.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2044816203500417025/vid/avc1/1280x720/mfz0bo7kzrkusnQS.mp4?tag=21",
+    "duration": 18,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-04-16T16:34:36.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2041982872698155398",
+    "source": "x",
+    "sourceUrl": "https://x.com/NotionHQ/status/2041982872698155398",
+    "title": "Claude agents in Notion",
+    "description": "Introducing @claudeai agents in Notion. Your task board is Claude’s to-do list.\n\n@AnthropicAI runs the model and the agent harness. Notion is the orchestration layer: context, UI, and a shared place for teams to review and ship, and kick off Claude workflows.\n\nJoin the waitlist: https://www.notion.com/partners/claude",
+    "categories": [
+      "AI",
+      "Productivity"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Notion",
+      "handle": "NotionHQ",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1903224093476077568/OCclsw4c_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/media/HFaS39ja8AALVUD.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2041980279691292672/vid/avc1/1046x720/_zPTK3H2yOlGDyIy.mp4?tag=21",
+    "duration": 88,
+    "width": 1920,
+    "height": 1320,
+    "square": false,
+    "publishedAt": "2026-04-08T20:53:49.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2036825558084878467",
+    "source": "x",
+    "sourceUrl": "https://x.com/linear/status/2036825558084878467",
+    "title": "Linear Agent",
+    "description": "Introducing Linear Agent.\n\nBuilt directly into Linear and accessible everywhere, it understands your roadmap, issues, and code.\n\nAsk anything. Command everything.",
+    "categories": [
+      "AI",
+      "Developer",
+      "Productivity"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Linear",
+      "handle": "linear",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1882353118530224128/l8meBvMg_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2036825218757636096/img/tQLI3QZ0wSatdirN.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2036825218757636096/vid/avc1/720x360/wtDvNN2aNayGL6yL.mp4?tag=21",
+    "duration": 55,
+    "width": 3840,
+    "height": 1920,
+    "square": false,
+    "publishedAt": "2026-03-25T15:20:30.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2031098248941940790",
+    "source": "x",
+    "sourceUrl": "https://x.com/NotionHQ/status/2031098248941940790",
+    "title": "Notion Dashboards",
+    "description": "Introducing Dashboards. The bird's-eye view your databases needed.\n\nBoards, tables, charts, timelines — all in one clear, glanceable DB view. Rolling out now.",
+    "categories": [
+      "Productivity"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Notion",
+      "handle": "NotionHQ",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1903224093476077568/OCclsw4c_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2031097778496319488/img/UmO-WiLKb6lFF9OT.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2031097778496319488/vid/avc1/1276x720/VEBFeIxb6x4gahgV.mp4?tag=21",
+    "duration": 25,
+    "width": 1916,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-03-09T20:02:13.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2027052879371272673",
+    "source": "x",
+    "sourceUrl": "https://x.com/figma/status/2027052879371272673",
+    "title": "Codex to Figma",
+    "description": "Introducing Codex to Figma: Roundtrip between code and canvas through the Figma MCP server",
+    "categories": [
+      "Developer",
+      "Design"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Figma",
+      "handle": "figma",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/2068849889753333760/YE3KJq___400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2027051727011409920/img/n9aK5e51S5ZZghiY.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2027051727011409920/vid/avc1/1280x720/JH3LVUOdkf8lyj9q.mp4?tag=21",
+    "duration": 37,
+    "width": 3840,
+    "height": 2160,
+    "square": false,
+    "publishedAt": "2026-02-26T16:07:21.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2026351756964229622",
+    "source": "x",
+    "sourceUrl": "https://x.com/linear/status/2026351756964229622",
+    "title": "Linear in Notion Custom Agents",
+    "description": "Linear is now available in @NotionHQ's Custom Agents. Use it to create and update issues and projects in Linear, directly from Notion.",
+    "categories": [
+      "Productivity"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Linear",
+      "handle": "linear",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1882353118530224128/l8meBvMg_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2026351520606830592/img/k51QXWVwqdFopE0u.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2026351520606830592/vid/avc1/1152x720/MTGQNm3konLHu_fw.mp4?tag=21",
+    "duration": 41,
+    "width": 1728,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-02-24T17:41:21.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2026338860557545901",
+    "source": "x",
+    "sourceUrl": "https://x.com/NotionHQ/status/2026338860557545901",
+    "title": "Notion Custom Agents",
+    "description": "Introducing Custom Agents. The AI team that never sleeps 🌙\n\nThey’re autonomous, built for teams, and easy for anyone to build. Give them a job, set a trigger or schedule, and they'll get it done 'round the clock.",
+    "categories": [
+      "AI",
+      "Productivity"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Notion",
+      "handle": "NotionHQ",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1903224093476077568/OCclsw4c_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/media/HB8BkrcagAAexfR.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2026303587190792193/vid/avc1/1280x720/nIyJqww_XI_ZTVQG.mp4?tag=21",
+    "duration": 71,
+    "width": 3840,
+    "height": 2160,
+    "square": false,
+    "publishedAt": "2026-02-24T16:50:06.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2024656281433464936",
+    "source": "x",
+    "sourceUrl": "https://x.com/NotionHQ/status/2024656281433464936",
+    "title": "Gemini 3.1 Pro in Notion",
+    "description": "✦ Gemini 3.1 Pro is now available in Notion! Give it a spin.",
+    "categories": [
+      "Productivity"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Notion",
+      "handle": "NotionHQ",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1903224093476077568/OCclsw4c_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2024655496029097986/img/bp6WXVkIVupJGC2Y.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2024655496029097986/vid/avc1/960x720/4bMwgVZFTS8IoODD.mp4?tag=21",
+    "duration": 5,
+    "width": 1440,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-02-20T01:24:08.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2024628438959837415",
+    "source": "x",
+    "sourceUrl": "https://x.com/vercel/status/2024628438959837415",
+    "title": "Video generation on Vercel AI Gateway",
+    "description": "Video generation is now available on AI Gateway.\n\nTry it with 𝚐𝚎𝚗𝚎𝚛𝚊𝚝𝚎𝚅𝚒𝚍𝚎𝚘 using AI SDK 6.",
+    "categories": [
+      "AI",
+      "Developer"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Vercel",
+      "handle": "vercel",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1767351110228918272/3Pndc5OT_400x400.png"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2024628345321971712/img/qXsSM46PnS42KGbs.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2024628345321971712/vid/avc1/1280x720/hfCz16n-G8pk5y7W.mp4?tag=14",
+    "duration": 27,
+    "width": 3840,
+    "height": 2160,
+    "square": false,
+    "publishedAt": "2026-02-19T23:33:30.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2016209462621831448",
+    "source": "x",
+    "sourceUrl": "https://x.com/OpenAI/status/2016209462621831448",
+    "title": "Prism",
+    "description": "Introducing Prism, a free workspace for scientists to write and collaborate on research, powered by GPT-5.2.\n\nAvailable today to anyone with a ChatGPT personal account: https://prism.openai.com/",
+    "categories": [
+      "AI",
+      "Productivity",
+      "Consumer"
+    ],
+    "brands": [],
+    "author": {
+      "name": "OpenAI",
+      "handle": "OpenAI",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1885410181409820672/ztsaR0JW_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2016207515973980160/img/7zkIworK4XeKzOKW.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2016207515973980160/vid/avc1/1280x720/6uo3yypr84xbHRc5.mp4?tag=21",
+    "duration": 119,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-01-27T17:59:29.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2015849391379124642",
+    "source": "x",
+    "sourceUrl": "https://x.com/figma/status/2015849391379124642",
+    "title": "FigJam diagramming in Claude",
+    "description": "FigJam diagramming is now available in Claude, and to show you we’re going to settle the “feature or bug” debate once and for all",
+    "categories": [
+      "AI",
+      "Design"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Figma",
+      "handle": "figma",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/2068849889753333760/YE3KJq___400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2015847014760681472/img/9vDby6ZyBtt00Cx4.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2015847014760681472/vid/avc1/1280x720/BnKIH0McFZpD4TnU.mp4?tag=21",
+    "duration": 51,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-01-26T18:08:42.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2013643099147248054",
+    "source": "x",
+    "sourceUrl": "https://x.com/linear/status/2013643099147248054",
+    "title": "Introducing Linear Reviews",
+    "description": "Announcing Linear Reviews.\nA modern code review experience for humans and agents.\n\nJoin the waitlist for early access: \nhttps://linear.app/reviews",
+    "categories": [
+      "Developer",
+      "Productivity"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Linear",
+      "handle": "linear",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1882353118530224128/l8meBvMg_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2013642911011749889/img/siNN8LlRkNi-xg--.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2013642911011749889/vid/avc1/960x720/isaXnHl2x8NLwbmP.mp4?tag=21",
+    "duration": 25,
+    "width": 1920,
+    "height": 1440,
+    "square": false,
+    "publishedAt": "2026-01-20T16:01:41.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2001324002791616974",
+    "source": "x",
+    "sourceUrl": "https://x.com/figma/status/2001324002791616974",
+    "title": "Gemini 3 Flash in Figma Make",
+    "description": "Meet Gemini 3 Flash, now available in Figma Make\n\nSome things to know:\n→ Explain the functionality you want in clear, specific language\n→ If reproducing Figma design frames, try attaching the frame in multiple sections\n→ It’s exceptionally quick, returning most prompt results in 30-60s",
+    "categories": [
+      "Design"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Figma",
+      "handle": "figma",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/2068849889753333760/YE3KJq___400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2001323177339723776/img/tHd5b_n1hwun-wHb.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2001323177339723776/vid/avc1/1280x720/JPoDd9pF6qnStGMX.mp4?tag=21",
+    "duration": 21,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2025-12-17T16:09:59.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2000990989629161873",
+    "source": "x",
+    "sourceUrl": "https://x.com/OpenAI/status/2000990989629161873",
+    "title": "ChatGPT Images",
+    "description": "Introducing ChatGPT Images, powered by our flagship new image generation model.\n\n- Stronger instruction following\n- Precise editing\n- Detail preservation\n- 4x faster than before\n\nRolling out today in ChatGPT for all users, and in the API as GPT Image 1.5.",
+    "categories": [
+      "AI",
+      "Developer",
+      "Design",
+      "Consumer"
+    ],
+    "brands": [],
+    "author": {
+      "name": "OpenAI",
+      "handle": "OpenAI",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1885410181409820672/ztsaR0JW_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/media/G8TzRUHawAAH62l.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2000989858320576512/vid/avc1/1280x720/Ve96qG_Vfbv6jp6g.mp4?tag=21",
+    "duration": 55,
+    "width": 3840,
+    "height": 2160,
+    "square": false,
+    "publishedAt": "2025-12-16T18:06:43.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-1993018357432586391",
+    "source": "x",
+    "sourceUrl": "https://x.com/OpenAI/status/1993018357432586391",
+    "title": "ChatGPT shopping research",
+    "description": "Introducing shopping research, a new experience in ChatGPT that does the research to help you find the right products.\n\nIt’s everything you like about deep research but with an interactive interface to help you make smarter purchasing decisions.",
+    "categories": [
+      "AI",
+      "Consumer"
+    ],
+    "brands": [],
+    "author": {
+      "name": "OpenAI",
+      "handle": "OpenAI",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1885410181409820672/ztsaR0JW_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/1993014340514148352/img/PWF45WZedT10nUQq.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/1993014340514148352/vid/avc1/1280x720/xJvcD1zwxZwFh17h.mp4?tag=21",
+    "duration": 52,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2025-11-24T18:06:19.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-1991218197530378431",
+    "source": "x",
+    "sourceUrl": "https://x.com/OpenAI/status/1991218197530378431",
+    "title": "ChatGPT for Teachers",
+    "description": "Introducing ChatGPT for Teachers—a secure ChatGPT workspace built for educators, with admin controls and compliance support for school and district leaders.\n\nFree for verified U.S. K–12 educators through June 2027.",
+    "categories": [
+      "AI",
+      "Productivity",
+      "Consumer"
+    ],
+    "brands": [],
+    "author": {
+      "name": "OpenAI",
+      "handle": "OpenAI",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1885410181409820672/ztsaR0JW_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/1991217718616580096/img/TZN_O6NrKpyTwEm2.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/1991217718616580096/vid/avc1/1280x720/0C09oXRgDeroZxnz.mp4?tag=21",
+    "duration": 20,
+    "width": 3840,
+    "height": 2160,
+    "square": false,
+    "publishedAt": "2025-11-19T18:53:07.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-1991175602729320516",
+    "source": "x",
+    "sourceUrl": "https://x.com/figma/status/1991175602729320516",
+    "title": "Figma Make connectors",
+    "description": "Introducing connectors, our new MCP client in Figma Make\n\n→ Connect external tools to create prototypes with full context\n→ Update your connected docs or create tasks directly from Make",
+    "categories": [
+      "Developer",
+      "Design"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Figma",
+      "handle": "figma",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/2068849889753333760/YE3KJq___400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/1991173392037527552/img/Bo1zxNkqkRCQRne0.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/1991173392037527552/vid/avc1/1280x720/f4RIRdltXGmTwjsa.mp4?tag=21",
+    "duration": 40,
+    "width": 3840,
+    "height": 2160,
+    "square": false,
+    "publishedAt": "2025-11-19T16:03:52.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-1986564219165417777",
+    "source": "x",
+    "sourceUrl": "https://x.com/vercel/status/1986564219165417777",
+    "title": "Snowflake on v0",
+    "description": "Introducing Snowflake on v0.\n\n• Ask questions about your data\n• Build data-driven Next.js apps\n• Deploy securely: compute in Snowflake, auth with Vercel\n\nYour trusted data, moving at the speed of AI.",
+    "categories": [
+      "AI",
+      "Developer"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Vercel",
+      "handle": "vercel",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1767351110228918272/3Pndc5OT_400x400.png"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/1986564165071413248/img/oEHWqj5ij0YIv3nj.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/1986564165071413248/vid/avc1/1280x720/GUbd8TxZm-FIE8p3.mp4?tag=14",
+    "duration": 11,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2025-11-06T22:39:53.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-1983661036533379486",
+    "source": "x",
+    "sourceUrl": "https://x.com/OpenAI/status/1983661036533379486",
+    "title": "Sora character cameos",
+    "description": "Introducing character cameos, now available in the Sora app.",
+    "categories": [
+      "AI"
+    ],
+    "brands": [],
+    "author": {
+      "name": "OpenAI",
+      "handle": "OpenAI",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1885410181409820672/ztsaR0JW_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/1983660987342544896/img/JeXGhJFEZ1TWG92G.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/1983660987342544896/vid/avc1/896x512/1bOrUdxAdoxiluzy.mp4?tag=21",
+    "duration": 62,
+    "width": 896,
+    "height": 512,
+    "square": false,
+    "publishedAt": "2025-10-29T22:23:40.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-1983241685069906092",
+    "source": "x",
+    "sourceUrl": "https://x.com/linear/status/1983241685069906092",
+    "title": "GitHub Copilot agent deployment",
+    "description": "Now available for deployment:\nGitHub Copilot agent\n\nAssign any issue to GitHub Copilot and the agent will start working on an implementation, using the full issue context. When the work is ready, the issue is updated automatically with a draft PR.",
+    "categories": [
+      "AI",
+      "Developer",
+      "Productivity"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Linear",
+      "handle": "linear",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1882353118530224128/l8meBvMg_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/1983241416231780352/img/e4x6LgGlQO5_fpNa.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/1983241416231780352/vid/avc1/720x360/Sy18Q1ThzPdr7P7Z.mp4?tag=21",
+    "duration": 34,
+    "width": 1920,
+    "height": 960,
+    "square": false,
+    "publishedAt": "2025-10-28T18:37:19.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-1973778339459645594",
+    "source": "x",
+    "sourceUrl": "https://x.com/NotionHQ/status/1973778339459645594",
+    "title": "Notion Maps",
+    "description": "Treasure maps made you dig 🪏 Notion Maps don’t.\n\nIntroducing: Map View! See all your favorite places at a glance.",
+    "categories": [
+      "Productivity"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Notion",
+      "handle": "NotionHQ",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1903224093476077568/OCclsw4c_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/1973778176607244288/img/JFB26EB0rEmF3bPc.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/1973778176607244288/vid/avc1/1280x720/HLHMO1W6KrdKGIJ3.mp4?tag=21",
+    "duration": 18,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2025-10-02T15:53:21.000Z",
+    "classification": "reviewed"
+  }
+]
