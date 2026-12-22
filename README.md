@@ -39,3 +39,15 @@ The initial visual reference and static fixtures are from [Recent](https://recen
 ### Local schedule
 
 A macOS LaunchAgent named `com.moiz.launch-videos.sync` is registered in the current login session to run every 12 hours. Its ignored configuration is `.sync-agent.plist`. The local API token stays outside GitHub. The schedule runs only while this login session is available and may need to be reloaded after logout or reboot. To stop it, use `launchctl bootout gui/$(id -u)/com.moiz.launch-videos.sync`. Manual sync and watch mode remain available.
+
+## Independent native video sources
+
+X's CDN returned HTTP 403 for actual browser MP4 and HLS requests even though HEAD requests succeeded. A free playback library cannot resolve that upstream restriction.
+
+The catalog supports separate direct video sources in `playback-sources.json`. For a creator-provided or otherwise authorized MP4/WebM, save the file under `public/media/` or use its HTTPS URL, then associate it with the existing catalog record:
+
+```sh
+npm run video:source -- x-2135390209458184644 /media/creator-video.mp4 "Creator-provided video"
+```
+
+This source takes precedence over the X media URL. The source plays in the existing native player and the catalog's original attribution is retained. Local media files are excluded from Git; serve them from the local machine for free. For a public deployment, an authorized, publicly reachable video URL is required.

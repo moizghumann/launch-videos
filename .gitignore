@@ -11,3 +11,6 @@ dist/
 
 .sync-seen.json
 .sync-seen.tmp
+
+public/media/
+.playback-sources.tmp

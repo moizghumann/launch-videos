@@ -8,7 +8,8 @@
     "preview": "vite preview",
     "sync": "node --env-file-if-exists=.env.local scripts/sync.mjs",
     "sync:watch": "node --env-file-if-exists=.env.local scripts/watch.mjs",
-    "test": "node --test scripts/*.test.mjs"
+    "test": "node --test scripts/*.test.mjs",
+    "video:source": "node scripts/set-playback-source.mjs"
   },
   "devDependencies": {
     "vite": "^8.4.5"

@@ -1,5 +1,7 @@
 import fixtures from './videos.json'
 import liveVideos from './live-videos.json'
+import playbackSources from './playback-sources.json'
+import { configuredPlaybackSource } from './scripts/playback-source.mjs'
 
 const videos = liveVideos.length ? liveVideos : fixtures
 const routes = [...liveVideos, ...fixtures]
@@ -150,7 +152,7 @@ async function playXVideo(video) {
   }
 }
 
-async function playVideo(video) {
+async function playVideo(video, sourceUrl = video.videoUrl) {
   const media = detail.querySelector('video')
   const button = detail.querySelector('.play-video')
   const note = detail.querySelector('.playback-note')
@@ -159,7 +161,7 @@ async function playVideo(video) {
   note.hidden = false
   note.textContent = 'Loading video…'
   media.controls = true
-  media.src = video.videoUrl
+  media.src = sourceUrl
   let timer
   try {
     await Promise.race([
@@ -175,7 +177,7 @@ async function playVideo(video) {
         media.removeAttribute('src')
         media.load()
         media.controls = false
-        playXVideo(video)
+        handlePlaybackFailure(video, sourceUrl)
       }
     }
   } catch {
@@ -185,10 +187,20 @@ async function playVideo(video) {
     media.removeAttribute('src')
     media.load()
     media.controls = false
-    await playXVideo(video)
+    await handlePlaybackFailure(video, sourceUrl)
   } finally {
     clearTimeout(timer)
   }
+}
+
+function handlePlaybackFailure(video, attemptedSource) {
+  if (video.sourceUrl && attemptedSource === video.videoUrl) return playXVideo(video)
+  const button = detail.querySelector('.play-video')
+  const note = detail.querySelector('.playback-note')
+  button.disabled = false
+  button.hidden = false
+  note.hidden = false
+  note.textContent = 'Unable to play this video source. Try again or check its availability.'
 }
 
 function resetPlayer() {
@@ -225,10 +237,12 @@ function renderDetail(video) {
   const source = detail.querySelector('.detail-source')
   const description = detail.querySelector('.detail-description')
   const play = detail.querySelector('.play-video')
-  play.hidden = !video.sourceUrl
-  if (video.sourceUrl) play.onclick = () => playVideo(video)
-  notice.hidden = Boolean(video.sourceUrl)
-  note.hidden = Boolean(video.videoUrl)
+  const directSource = configuredPlaybackSource(video, playbackSources)
+  const playableSource = directSource || video.videoUrl
+  play.hidden = !playableSource
+  if (playableSource) play.onclick = () => playVideo(video, playableSource)
+  notice.hidden = Boolean(playableSource)
+  note.hidden = Boolean(playableSource)
   metadata.hidden = !video.author
   source.hidden = !video.sourceUrl
   description.hidden = !video.description
