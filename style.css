@@ -1,0 +1,136 @@
+@font-face {
+  font-family: Inter;
+  src: url('/InterVariable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --ink: oklch(15% 0 0);
+  --secondary: rgb(0 0 0 / 48.6%);
+  --surface: white;
+  --subtle: rgb(0 0 0 / 6.3%);
+  --shadow: 0 0 0 .5px rgb(0 0 0 / 10%), 0 1px 2px rgb(0 0 0 / 12%);
+  font: 400 100%/1.4 Inter, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: var(--ink);
+  background: var(--surface);
+}
+
+* { box-sizing: border-box }
+body, h1, p, ul { margin: 0 }
+main { padding: 16px; container-type: inline-size }
+body { font-size: .8125rem; overflow-wrap: anywhere }
+header, .toolbar, .filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-inline-size: 0;
+}
+header { min-height: 28px; align-content: center; row-gap: 2px }
+h1 { font-size: 1rem; font-weight: 500 }
+p { color: var(--secondary); text-wrap: pretty }
+.toolbar { margin-block: 16px }
+.filters { display: contents }
+button, select {
+  appearance: none;
+  font: inherit;
+  min-height: 28px;
+  max-width: 100%;
+  padding: 3px 12px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: var(--secondary);
+  background: var(--subtle);
+  cursor: pointer;
+}
+button[aria-pressed="true"] { background: var(--ink); color: var(--surface) }
+:focus-visible { outline-offset: 2px }
+.sort { position: relative; margin-inline-start: auto }
+select {
+  field-sizing: content;
+  display: block;
+  background: var(--surface);
+  color: inherit;
+  padding-inline: 11px 21px;
+  box-shadow: var(--shadow);
+}
+svg {
+  position: absolute;
+  pointer-events: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sort svg {
+  width: 16px;
+  inset-inline-end: 4px;
+  inset-block-start: calc(50% - 8px);
+  opacity: .3;
+}
+
+ul {
+  --columns: 4;
+  position: relative;
+  gap: 12px;
+  padding: 0;
+  list-style: none;
+}
+@container (width < 1050px) { ul { --columns: 3 } }
+@container (width < 780px) { ul { --columns: 2 } }
+@container (width < 510px) { ul { --columns: 1 } }
+li {
+  position: absolute;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  background: var(--subtle);
+}
+.square { aspect-ratio: 1 }
+.poster {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+  outline: 1px solid var(--subtle);
+  outline-offset: -1px;
+}
+.brands {
+  position: absolute;
+  inset-inline-start: 12px;
+  inset-block-end: 12px;
+  display: flex;
+  gap: 4px;
+}
+.brands img { border-radius: 50%; box-shadow: var(--shadow) }
+.brands .logo { border-radius: 2px; box-shadow: none }
+li svg {
+  inset-inline-end: 12px;
+  width: 28px;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 44%);
+  color: white;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 16%);
+}
+.arrow { inset-block-end: 12px }
+.bookmark { inset-block-start: 12px; opacity: 0 }
+@media (hover: hover) {
+  li:hover .bookmark { opacity: 1 }
+  button[aria-pressed="false"]:hover { color: var(--ink) }
+}
+@media (forced-colors: active) {
+  button[aria-pressed="true"] { border-color: Highlight; text-decoration: underline }
+}
+@media (prefers-contrast: more) {
+  :root { --secondary: var(--ink) }
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Launch Videos</title>
+    <link rel="preload" href="/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/style.css">
+    <script type="module" src="/main.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Launch Videos</h1>
+        <p>Product launches, trailers and announcement films.</p>
+      </header>
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="Filter by category"></div>
+        <label class="sort">
+          <span class="sr-only">Sort videos</span>
+          <select>
+            <option>Recent</option>
+            <option>Oldest</option>
+          </select>
+          <svg aria-hidden="true" viewBox="0 0 16 16"><path d="m5.33 6.67 2.67 2.66 2.67-2.66"/></svg>
+        </label>
+      </div>
+      <div role="status" class="sr-only"></div>
+      <ul aria-label="Launch videos"></ul>
+    </main>
+    <template id="preview">
+      <li>
+        <img class="poster">
+        <div class="brands"></div>
+        <svg class="arrow" aria-hidden="true" viewBox="0 0 28 28">
+          <path d="m10 18 8-8m-6.5 0H18v6.5"/>
+        </svg>
+        <svg class="bookmark" aria-hidden="true" viewBox="0 0 28 28">
+          <path d="M9 19.3V9q0-1 1-1h8q1 0 1 1v10.3q0 1.2-1 .55L14 17l-4 2.85q-1 .65-1-.55Z"/>
+        </svg>
+      </li>
+    </template>
+  </body>
+</html>
