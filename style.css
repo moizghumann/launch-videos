@@ -134,3 +134,116 @@ li svg {
   overflow: hidden;
   clip-path: inset(50%);
 }
+
+/* Each catalog preview is a real link so details work with native navigation. */
+.preview-link {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+}
+.preview-link:focus-visible { outline: 2px solid var(--ink) }
+.preview-link:focus-visible .bookmark { opacity: 1 }
+
+.detail-nav { max-width: 1240px; margin-inline: auto; margin-block-end: 28px }
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 12px 6px 8px;
+  border-radius: 999px;
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  text-decoration: none;
+}
+.back-link svg {
+  position: static;
+  width: 18px;
+  height: 18px;
+  stroke-width: 1.5;
+}
+[dir="rtl"] .back-link svg { transform: scaleX(-1) }
+
+.detail-content {
+  max-width: 1240px;
+  margin-inline: auto;
+}
+.detail-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 300px);
+  align-items: start;
+  gap: 32px;
+}
+.detail-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--subtle);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.detail-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: inherit;
+  outline: 1px solid rgb(0 0 0 / 10%);
+  outline-offset: -1px;
+}
+.square-media { background: #111 }
+.preview-notice {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  position: absolute;
+  inset-inline-start: 16px;
+  inset-block-end: 16px;
+  border-radius: 999px;
+  padding: 6px 12px 6px 8px;
+  background: rgb(0 0 0 / 72%);
+  color: white;
+  font-weight: 500;
+}
+.preview-notice svg { position: static; width: 18px; height: 18px }
+.detail-info { padding-block-start: 4px }
+.detail-brands { display: flex; gap: 6px; margin-block-end: 20px }
+.detail-brands img { width: 40px; height: 40px; border-radius: 50%; box-shadow: var(--shadow) }
+.detail-brands img.logo { border-radius: 4px; box-shadow: none }
+#video-title {
+  font-size: 1.625rem;
+  line-height: 1.25;
+  font-weight: 500;
+  letter-spacing: -.015em;
+  text-wrap: balance;
+}
+#video-title:focus-visible { outline: 2px solid var(--ink) }
+.playback-note { margin-block-start: 10px; color: #666 }
+.detail-categories { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 20px }
+.category-tag {
+  background: var(--subtle);
+  color: #555;
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+.related { margin-block-start: 44px; padding-block: 24px; border-block-start: 1px solid var(--subtle) }
+.related-header { justify-content: space-between; margin-block-end: 16px }
+.related-header h2 { font-size: 1rem; font-weight: 500; margin: 0 }
+.related-header a { color: #555; text-underline-offset: 3px }
+@media (hover: hover) {
+  .back-link:hover { background: var(--subtle) }
+  .related-header a:hover { color: var(--ink) }
+}
+@container (width < 850px) {
+  .detail-feature { grid-template-columns: minmax(0, 1fr); gap: 24px }
+  .detail-brands { margin-block-end: 12px }
+  .detail-info { padding: 0 }
+  .detail-nav { margin-block-end: 20px }
+  .related { margin-block-start: 28px }
+}
+@container (width < 510px) {
+  #video-title { font-size: 1.375rem }
+  .detail-media { border-radius: 8px }
+  .preview-notice { inset-inline-start: 8px; inset-block-end: 8px }
+  .related ul { --columns: 2 }
+}
