@@ -33,7 +33,6 @@ catch (error) {
 }
 await lock.writeFile(String(process.pid))
 try {
-  await syncMedia().catch(error => console.error('Media sync deferred:', error.message))
   if (process.env.CATALOG_DISCOVERY_PAUSED === '1' && !process.argv.includes('--discover')) {
     console.log('Catalog discovery paused; syncing existing playback sources only.')
   } else {
@@ -66,6 +65,7 @@ try {
   }
 } finally {
   await syncCreatorSources().catch(error => console.error('Creator source sync deferred:', error.message))
+  await syncMedia().catch(error => console.error('Media sync deferred:', error.message))
   await lock.close()
   await unlink(lockPath)
 }

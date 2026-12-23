@@ -77,9 +77,9 @@ The reference site uses browser HTML video controls with resolution-specific MP4
 
 ### Automatic creator-source discovery
 
-`npm run creator:sync` checks official announcement URLs retained from X metadata. It searches public video elements on the creator's approved domains, checks the announcement title and original runtime/aspect ratio, and tests native playback in installed Google Chrome. Only a unique verified direct file is connected. Explicit playback entries take priority.
+`npm run creator:sync` checks official announcement URLs retained from X metadata. It searches public video elements on the creator's approved domains, checks the announcement title and original runtime/aspect ratio, and tests native playback in installed Google Chrome. A unique verified creator file is queued for private acquisition; publication requires the separate approval. Existing explicit playback entries take priority.
 
-The discovery pass also runs after scheduled catalog syncs, retries unresolved linked announcements weekly and uses no paid APIs or video storage. Records without matching accessible creator files require another authorized native media source. Direct X URLs returning access errors remain unresolved.
+The discovery pass also runs after scheduled catalog syncs, before private media acquisition, and retries unresolved linked announcements weekly and uses no paid APIs or video storage. Records without matching accessible creator files require another authorized native media source. Direct X URLs returning access errors remain unresolved.
 
 ### X media downloader test
 

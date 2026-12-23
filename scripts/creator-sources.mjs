@@ -1,4 +1,5 @@
-import { readFile, writeFile, rename } from 'node:fs/promises'
+import { readFile, writeFile, rename, mkdir } from 'node:fs/promises'
+import { existsSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { pathToFileURL } from 'node:url'
 import { parse } from 'parse5'
@@ -10,6 +11,7 @@ import { nativePlaybackSource } from './playback-source.mjs'
 const root = new URL('../', import.meta.url)
 const registry = new URL('creator-playback-sources.json', root)
 const attemptsPath = new URL('.creator-source-attempts.json', root)
+const inbox = new URL('media-inbox/', root)
 
 async function readJson(path) {
   try { return JSON.parse(await readFile(path, 'utf8')) }
@@ -113,11 +115,13 @@ export async function syncCreatorSources({ limit = 30 } = {}) {
   const linked = pending.map(video => ({ video, links: creatorLinks(video.author.handle, video.creatorLinks, video.description) }))
     .filter(item => item.links.length)
   const eligible = linked.filter(({video, links}) => {
+    if (existsSync(new URL(video.id + '.acquire.json', inbox))) return false
     const previous = attempts[video.id]
     return !previous || previous.links !== links.join(' ') || Date.now() - previous.time > 7 * 86400000
   }).slice(0, limit)
-  let connected = 0
+  let queued = 0
   if (eligible.length) {
+    await mkdir(inbox, { recursive: true })
     const server = createServer((req, res) => res.end('<!doctype html><title>Playback verification</title>'))
     await new Promise(resolve => server.listen(0, '127.0.0.1', resolve))
     let browser
@@ -144,11 +148,17 @@ export async function syncCreatorSources({ limit = 30 } = {}) {
         }
         if (matches.size === 1) {
           const [[url, sourceUrl]] = matches
-          sources[video.id] = { url, sourceUrl, attribution: video.author.name + ' — creator-published video' }
-          await saveJson(registry, sources)
-          connected++
+          const request = {
+            url, sourceUrl,
+            downloadBasis: 'Publicly playable video on the creator’s linked announcement; verified duration and aspect ratio. Private technical validation; publication approval pending.',
+          }
+          const manifest = new URL(video.id + '.acquire.json', inbox)
+          try {
+            await writeFile(manifest, JSON.stringify(request, null, 2) + '\n', { flag: 'wx' })
+            queued++
+          } catch (error) { if (error.code !== 'EEXIST') throw error }
         }
-        attempts[video.id] = { links: links.join(' '), time: Date.now(), status: matches.size === 1 ? 'connected' : matches.size > 1 ? 'ambiguous' : 'no-verified-match' }
+        attempts[video.id] = { links: links.join(' '), time: Date.now(), status: matches.size === 1 ? 'queued' : matches.size > 1 ? 'ambiguous' : 'no-verified-match' }
         await saveJson(attemptsPath, attempts)
         console.log(video.title, attempts[video.id].status)
       }
@@ -157,7 +167,7 @@ export async function syncCreatorSources({ limit = 30 } = {}) {
       server.close()
     }
   }
-  console.log({ catalog: catalog.length, xAwaitingSource: pending.length - connected, withOfficialLinks: linked.length, checked: eligible.length, connected, native: catalog.filter(v => nativePlaybackSource(v, { ...sources, ...existing })).length })
+  console.log({ catalog: catalog.length, xAwaitingSource: pending.length, withOfficialLinks: linked.length, checked: eligible.length, queued, native: catalog.filter(v => nativePlaybackSource(v, { ...sources, ...existing })).length })
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) await syncCreatorSources()
