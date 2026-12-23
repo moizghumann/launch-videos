@@ -4,18 +4,45 @@
     "attribution": "Blender — CC BY 4.0; compressed for playback. https://creativecommons.org/licenses/by/4.0/"
   },
   "x-2079233260161323371": {
-    "url": "https://webassets.linear.app/files/ornj730p/production/cb230e1a5833081ae9e60f918c92d6db01ed64c4.mp4",
-    "attribution": "Linear — creator-published launch film",
+    "url": "https://api.apify.com/v2/key-value-stores/6ewSOjUj0ifwh7PkV/records/x-2079233260161323371-7b78e6d13fde3f51f93527ff.mp4?signature=1qzMOe5FIl3nN5pYFaQsM",
+    "storage": "apify",
+    "attribution": "Linear — creator-published launch video",
     "sourceUrl": "https://linear.app/changelog/2026-07-20-introducing-loops"
   },
   "x-2120910234550145337": {
-    "url": "https://framerusercontent.com/assets/Iw5LhjPbn3iGV8Pg34gm34pSKmQ.mp4",
-    "attribution": "Framer — video published on the creator’s linked announcement",
+    "url": "https://api.apify.com/v2/key-value-stores/6ewSOjUj0ifwh7PkV/records/x-2120910234550145337-8a7be0b686a83048d578ee13.mp4?signature=1iAVBhgOWX1Tp8gCt5O85",
+    "storage": "apify",
+    "attribution": "Framer — creator-published launch video",
     "sourceUrl": "https://www.framer.com/updates/image-shader-generation"
   },
   "x-2117634827327557886": {
-    "url": "https://framerusercontent.com/assets/Fo8N96s78A3zSPqQv0Rw0XQO9s.mp4",
-    "attribution": "Framer — video published on the creator’s linked announcement",
+    "url": "https://api.apify.com/v2/key-value-stores/6ewSOjUj0ifwh7PkV/records/x-2117634827327557886-c518791bab3b4e03e1505011.mp4?signature=rPKyVZzgIrShUCvNL3PH",
+    "storage": "apify",
+    "attribution": "Framer — creator-published launch video",
     "sourceUrl": "https://www.framer.com/updates/community/agent-templates"
+  },
+  "x-2060048202796040655": {
+    "url": "https://api.apify.com/v2/key-value-stores/6ewSOjUj0ifwh7PkV/records/x-2060048202796040655-d76d100b4442dd75dfbdcae9.mp4?signature=1zXaB08DbDKYY98Yfp6jq",
+    "storage": "apify",
+    "attribution": "Linear — creator-published launch video",
+    "sourceUrl": "https://linear.app/changelog/2026-05-27-linear-diffs"
+  },
+  "x-2049897250449391850": {
+    "url": "https://api.apify.com/v2/key-value-stores/6ewSOjUj0ifwh7PkV/records/x-2049897250449391850-efad09aad35d3248022a312f.mp4?signature=3N3TzQrWZRdxuVykZqZ1",
+    "storage": "apify",
+    "attribution": "Linear — creator-published launch video",
+    "sourceUrl": "https://linear.app/changelog/2026-04-30-releases"
+  },
+  "x-2044816741943873807": {
+    "url": "https://api.apify.com/v2/key-value-stores/6ewSOjUj0ifwh7PkV/records/x-2044816741943873807-7216b025ca64ed9bf1fd8c93.mp4?signature=FIH2KhiNYiTBVgSVnBBX",
+    "storage": "apify",
+    "attribution": "Linear — creator-published launch video",
+    "sourceUrl": "https://linear.app/changelog/2026-04-16-linear-for-microsoft-teams"
+  },
+  "x-1983241685069906092": {
+    "url": "https://api.apify.com/v2/key-value-stores/6ewSOjUj0ifwh7PkV/records/x-1983241685069906092-8a2de77f9b99bd8e99289f3d.mp4?signature=7d6CYzS5CVusXCrdyUhZ",
+    "storage": "apify",
+    "attribution": "Linear — creator-published launch video",
+    "sourceUrl": "https://linear.app/changelog/2025-10-28-github-copilot-agent"
   }
 }
