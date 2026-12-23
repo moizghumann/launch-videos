@@ -11,7 +11,7 @@ npm run build
 
 ## Live catalog
 
-`live-videos.json` is the normalized catalog, sorted newest first. It currently contains 119 X launch posts, 27 YouTube launch videos, and six creator-hosted or licensed launch videos (152 total). Nine entries currently have native playback, including three matched X launches with independent creator MP4s. The earlier prototype records in `videos.json` remain available by their original routes.
+`live-videos.json` is the normalized catalog, sorted newest first. It currently contains 119 X launch posts, 27 YouTube launch videos, and six creator-hosted or licensed launch videos (152 total). Three of the curated X launch entries currently have native playback from independent creator MP4s. Six supplemental creator demos and showcases remain stored but are excluded from browsing. The earlier prototype records in `videos.json` remain available by their original routes.
 
 Each live record contains its original source URL, author, date, description, categories and thumbnail. X entries also include a direct video URL and duration. The detail page uses HTML video and browser-native controls for configured independent sources and creator-hosted files. X and YouTube records without an independent source show a poster preview and a link to the source. The catalog defaults to Playable only; toggle it off to browse all saved entries.
 
@@ -55,7 +55,7 @@ This source provides native in-page playback. The source plays in the existing n
 
 ## YouTube discovery
 
-While playback coverage is being resolved, the local schedule has `CATALOG_DISCOVERY_PAUSED=1` in `.env.local`. The sync continues processing existing media and creator source matches. Explicit `npm run sync -- --discover` resumes discovery for a single run. Discovery screens for genuine launches and rejects feature demos, roundups, routine updates and integration announcements. Ten previously collected non-launch entries are excluded from catalog browsing while their original records remain stored.
+While playback coverage is being resolved, the local schedule has `CATALOG_DISCOVERY_PAUSED=1` in `.env.local`. The sync continues processing existing media and creator source matches. Explicit `npm run sync -- --discover` resumes discovery for a single run. Discovery screens for genuine launches and rejects feature demos, roundups, routine updates and integration announcements. Sixteen previously collected non-launch or supplemental demonstration entries are excluded from catalog browsing while their original records remain stored.
 
 The scheduled sync also polls the public YouTube Atom feeds for 25 verified product and technology channels, including OpenAI, Figma, Anthropic, Framer, Linear, Notion, Raycast, ElevenLabs, and Google DeepMind. Set `YOUTUBE_CHANNEL_IDS` to a comma-separated list of official channel IDs in `.env.local` to customize the feed. `npm run youtube:sync` runs discovery independently. YouTube records retain source attribution and are visible in the full catalog; native playback requires a separately authorized file. Atom feeds omit video duration, so this field is left blank. Feed failures leave the catalog intact. The expanded feed scan returned 27 launch records, adding 22 to the catalog without paid API usage.
 
@@ -84,3 +84,35 @@ The discovery pass also runs after scheduled catalog syncs, retries unresolved l
 ### X media downloader test
 
 A three-post Xquik Media Downloader metadata run (Apify run `YhNyHLytMV8rUo1ek`) returned three X CDN MP4 URLs. Each returned HTTP 403 in an ordinary Chrome video element. The run used less than $0.001 of included Apify credits. Media file storage was disabled during this test.
+
+### Acquire a creator-provided or licensed original
+
+Acquisition and publication use separate files. Save a request as `media-inbox/<catalog-id>.acquire.json`:
+
+```json
+{
+  "url": "https://creator.example.com/download/launch-film.mp4",
+  "sourceUrl": "https://creator.example.com/launch",
+  "downloadBasis": "Creator-provided downloadable original"
+}
+```
+
+The next `npm run media:sync` stages and checks the MP4 in the private inbox. It checks the actual container, video stream, duration, dimensions and SHA-256, accepts a complete HTTPS response, and limits file and staging sizes. A successful file is reused on subsequent runs. Network failures, 408, 429 and 5xx responses defer retry for an hour; a 401 or 403 is recorded as blocked. Update the request with a new legitimate source if one becomes available. The batch handles up to 20 new files per run. The local state is ignored by Git.
+
+No approval for publication is created by acquisition. To publish a staged file, add the existing separate `<catalog-id>.json` approval with `authorized: true` and attribution. The media sync verifies the source and the encoded output with ffprobe before linking the resulting content-addressed file. Existing creator streams with approved originals can migrate to the configured storage target.
+
+Requires `ffmpeg` and `ffprobe` (or set `FFMPEG_PATH` and `FFPROBE_PATH`). A production R2 bucket and player endpoint must be configured and authorized before cloud upload. No R2 activation or subscription was performed during the acquisition audit.
+
+### Acquisition validation
+
+The current yt-dlp (2026.12.12) and gallery-dl (1.32.23) extract the three existing X posts successfully in simulation mode. The historical browser audit found HTTP 403 on all 119 X CDN URLs, although an ordinary server-side one-byte probe returned HTTP 206 for each. This establishes different delivery behavior by request context; the precise server-side restriction is not exposed. Cobalt 11.7.1's current X service selects X's own MP4 variants, so it does not provide an independent original file.
+
+Three existing records were successfully acquired from official, independently accessible creator video URLs for private technical validation:
+
+| Launch | Original bytes | Duration | Resolution |
+| --- | ---: | ---: | --- |
+| Linear Loops | 4,239,632 | 40.467 s | 1920×1080 |
+| Framer image and shader generation | 1,818,690 | 9.433 s | 1600×900 |
+| Framer Agent Templates | 2,546,105 | 6.500 s | 1920×1080 |
+
+All matched the corresponding X-post runtimes and aspect ratios, passed ffprobe and were reused on a repeated acquisition pass. Their publication approvals remain separate and pending. The encoded 720p copies (3,133,738, 1,053,985 and 649,343 bytes respectively) were uploaded to a local R2 emulator. All three returned HTTP 206 for byte ranges and played in the app’s native HTML video controls in Chrome using an isolated test registry. No production registry was changed. The current local environment uses local storage, lacks R2 connection settings, and the read-only Cloudflare R2 listing returned authentication error 10000. Production cloud upload remains unverified. Reference-style curation prioritizes dedicated product launch films with crafted motion graphics; text metadata is insufficient to establish visual quality alone.

@@ -32,3 +32,12 @@ test('a locally connected authorized file remains eligible for R2 migration when
   assert.equal(mediaPlan(catalog,new Set(['x-1']),sources,'local')[0].status,'connected')
   assert.equal(mediaPlan(catalog,new Set(['x-1']),sources,'r2')[0].status,'ready')
 })
+
+test('an approved creator-hosted source can be migrated to persistent storage', () => {
+  const catalog = [{ id: 'x-1', duration: 10 }]
+  const sources = { 'x-1': { url: 'https://creator.example.com/video.mp4' } }
+  assert.equal(mediaPlan(catalog, new Set(), sources, 'r2')[0].status, 'connected')
+  assert.equal(mediaPlan(catalog, new Set(['x-1']), sources, 'r2')[0].status, 'ready')
+  const stored = { 'x-1': { url: 'https://player.example.com/video.mp4', storage: 'r2' } }
+  assert.equal(mediaPlan(catalog, new Set(['x-1']), stored, 'r2')[0].status, 'connected')
+})

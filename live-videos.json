@@ -697,7 +697,8 @@
     "height": 1078,
     "square": false,
     "publishedAt": "2026-12-03T00:00:00.000Z",
-    "classification": "reviewed"
+    "classification": "reviewed",
+    "excludedFromCatalog": true
   },
   {
     "id": "yt-cpGUz4a8W1A",
@@ -1516,7 +1517,8 @@
     "height": 1080,
     "square": false,
     "publishedAt": "2026-10-22T00:00:00.000Z",
-    "classification": "reviewed"
+    "classification": "reviewed",
+    "excludedFromCatalog": true
   },
   {
     "id": "x-2112269722075242887",
@@ -1997,7 +1999,8 @@
     "height": 1080,
     "square": false,
     "publishedAt": "2026-09-14T00:00:00.000Z",
-    "classification": "reviewed"
+    "classification": "reviewed",
+    "excludedFromCatalog": true
   },
   {
     "id": "x-2098162488013455784",
@@ -2225,7 +2228,8 @@
     "height": 1440,
     "square": false,
     "publishedAt": "2026-08-20T00:00:00.000Z",
-    "classification": "reviewed"
+    "classification": "reviewed",
+    "excludedFromCatalog": true
   },
   {
     "id": "x-2090172360410406988",
@@ -2478,7 +2482,8 @@
     "height": 1080,
     "square": false,
     "publishedAt": "2026-07-20T00:00:00.000Z",
-    "classification": "reviewed"
+    "classification": "reviewed",
+    "excludedFromCatalog": true
   },
   {
     "id": "x-2075686268113916023",
@@ -3809,6 +3814,7 @@
     "square": false,
     "publishedAt": "2024-07-17T00:49:03.945Z",
     "classification": "reviewed",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "excludedFromCatalog": true
   }
 ]

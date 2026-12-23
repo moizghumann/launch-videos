@@ -5,6 +5,7 @@ import { createReadStream, existsSync, realpathSync } from 'node:fs'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { join } from 'node:path'
 import { loadCatalog } from './catalog.mjs'
+import { acquireMedia, probeMedia } from './acquire-media.mjs'
 
 export const MAX_STORAGE = 8_000_000_000
 const MAX_FILE = 100_000_000
@@ -13,11 +14,16 @@ const inbox = join(root, 'media-inbox')
 const registry = join(root, 'playback-sources.json')
 
 export function mediaPlan(catalog, approved, sources = {}, target = 'local') {
-  return catalog.map(video => ({
-    id: video.id,
-    status: sources[video.id] && !(target === 'r2' && approved.has(video.id) && sources[video.id].url.startsWith('/media/')) ? 'connected' : approved.has(video.id) ? 'ready' : 'awaiting-source',
-    estimatedBytes: Math.ceil((video.duration || 0) * 1_200_000 / 8),
-  }))
+  return catalog.map(video => {
+    const source = sources[video.id]
+    const stored = source?.storage || (source?.url?.startsWith('/media/') ? 'local' : null)
+    const needsStorage = approved.has(video.id) && stored !== target && stored !== 'r2'
+    return {
+      id: video.id,
+      status: source && !needsStorage ? 'connected' : approved.has(video.id) ? 'ready' : 'awaiting-source',
+      estimatedBytes: Math.ceil((video.duration || 0) * 1_200_000 / 8),
+    }
+  })
 }
 
 async function localStorage() {
@@ -81,15 +87,22 @@ async function runMedia(audit) {
   const catalog = await loadCatalog()
   const sources = JSON.parse(await readFile(registry, 'utf8'))
   await mkdir(inbox, { recursive: true })
+  if (!audit) {
+    const acquired = await acquireMedia({ directory: inbox, videos: catalog })
+    if (acquired.length) console.log('Media acquisition:', acquired)
+  }
   const approvals = new Map()
-  for (const name of await readdir(inbox)) {
+  const files = await readdir(inbox)
+  for (const name of files) {
     if (!/^[-\w]+\.json$/.test(name)) continue
     const approval = JSON.parse(await readFile(join(inbox, name), 'utf8'))
     const id = name.slice(0, -5)
     if (typeof approval.attribution === 'string' && approval.attribution.trim() && approval.authorized === true) approvals.set(id, approval)
   }
-  const plan = mediaPlan(catalog, approvals, sources, process.env.MEDIA_STORAGE)
-  console.log('Media audit:', { catalog: plan.length, connected: plan.filter(v => v.status === 'connected').length, ready: plan.filter(v => v.status === 'ready').length, awaitingSource: plan.filter(v => v.status === 'awaiting-source').length, estimatedBytes: plan.reduce((sum, video) => sum + video.estimatedBytes, 0) })
+  const target = process.env.MEDIA_STORAGE === 'r2' ? 'r2' : 'local'
+  const plan = mediaPlan(catalog, approvals, sources, target)
+  const staged = catalog.filter(video => files.includes(video.id + '.mp4'))
+  console.log('Media audit:', { catalog: plan.length, staged: staged.length, stagedAwaitingApproval: staged.filter(video => !approvals.has(video.id)).length, connected: plan.filter(v => v.status === 'connected').length, ready: plan.filter(v => v.status === 'ready').length, awaitingSource: plan.filter(v => v.status === 'awaiting-source').length, estimatedBytes: plan.reduce((sum, video) => sum + video.estimatedBytes, 0) })
   if (audit || !plan.some(v => v.status === 'ready')) return
   const storage = process.env.MEDIA_STORAGE === 'r2' ? await r2Storage() : await localStorage()
   let used = [...storage.sizes.values()].reduce((sum, size) => sum + size, 0)
@@ -99,10 +112,12 @@ async function runMedia(audit) {
     try {
       const info = await stat(input)
       if (!info.isFile()) continue
-      const encoded = spawnSync(process.env.FFMPEG_PATH || (existsSync('/opt/homebrew/bin/ffmpeg') ? '/opt/homebrew/bin/ffmpeg' : 'ffmpeg'), ['-nostdin', '-y', '-i', input, '-map', '0:v:0', '-map', '0:a:0?', '-vf', "scale='min(1280,iw)':'min(720,ih)':force_original_aspect_ratio=decrease:force_divisible_by=2", '-c:v', 'libx264', '-preset', 'fast', '-crf', '24', '-maxrate', '1100k', '-bufsize', '2200k', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '96k', '-movflags', '+faststart', output], { stdio: 'ignore', timeout: 600_000 })
+      await probeMedia(input, catalog.find(item => item.id === video.id))
+      const encoded = spawnSync(process.env.FFMPEG_PATH || (existsSync('/opt/homebrew/bin/ffmpeg') ? '/opt/homebrew/bin/ffmpeg' : 'ffmpeg'), ['-nostdin', '-xerror', '-y', '-i', input, '-map', '0:v:0', '-map', '0:a:0?', '-vf', "scale='min(1280,iw)':'min(720,ih)':force_original_aspect_ratio=decrease:force_divisible_by=2", '-c:v', 'libx264', '-preset', 'fast', '-crf', '24', '-maxrate', '1100k', '-bufsize', '2200k', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '96k', '-movflags', '+faststart', output], { stdio: 'ignore', timeout: 600_000 })
       if (encoded.error || encoded.status !== 0) throw new Error('FFmpeg failed or is unavailable')
       const { size } = await stat(output)
       if (size <= 0 || size >= MAX_FILE) throw new Error('Encoded file exceeds per-video limit')
+      await probeMedia(output, catalog.find(item => item.id === video.id))
       const hash = createHash('sha256').update(await readFile(output)).digest('hex')
       const key = `${video.id}-${hash.slice(0, 24)}.mp4`
       if (!storage.sizes.has(key)) {
@@ -111,7 +126,9 @@ async function runMedia(audit) {
         storage.sizes.set(key, size)
         used += size
       }
-      sources[video.id] = { url: storage.url(key), attribution: approvals.get(video.id).attribution }
+      const approval = approvals.get(video.id)
+      const sourceUrl = approval.sourceUrl || sources[video.id]?.sourceUrl
+      sources[video.id] = { url: storage.url(key), storage: target, attribution: approval.attribution, ...(sourceUrl ? { sourceUrl } : {}) }
       const temp = registry + '.tmp'
       await writeFile(temp, JSON.stringify(sources, null, 2) + '\n')
       await rename(temp, registry)
