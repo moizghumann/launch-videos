@@ -5,6 +5,7 @@ import { classifyBatch } from './classifier.mjs'
 import { syncMedia } from './media-sync.mjs'
 import { syncYouTube } from './youtube.mjs'
 import { syncCreatorSources } from './creator-sources.mjs'
+import { archiveStaged } from './archive-staged.mjs'
 import { open, unlink, readFile, writeFile, rename } from 'node:fs/promises'
 
 const lockPath = new URL('../.sync.lock', import.meta.url)
@@ -66,6 +67,7 @@ try {
 } finally {
   await syncCreatorSources().catch(error => console.error('Creator source sync deferred:', error.message))
   await syncMedia().catch(error => console.error('Media sync deferred:', error.message))
+  if (process.env.MEDIA_ARCHIVE === 'apify') await archiveStaged().catch(error => console.error('Private archive deferred:', error.message))
   await lock.close()
   await unlink(lockPath)
 }

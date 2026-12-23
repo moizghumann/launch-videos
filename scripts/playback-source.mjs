@@ -14,3 +14,13 @@ export function configuredPlaybackSource(video, sources) {
 export function nativePlaybackSource(video, sources) {
   return configuredPlaybackSource(video, sources) || (video.source === 'creator' && video.videoUrl ? configuredPlaybackSource(video, { [video.id]: { url: video.videoUrl } }) : null)
 }
+
+// Apify record downloads return whole files; Blob URLs give native controls a seekable local object.
+export function isApifyRecordSource(value) {
+  try {
+    const url = new URL(value)
+    return url.protocol === 'https:' && url.hostname === 'api.apify.com' &&
+      /^\/v2\/key-value-stores\/[^/]+\/records\/[^/]+$/.test(url.pathname) &&
+      Boolean(url.searchParams.get('signature'))
+  } catch { return false }
+}

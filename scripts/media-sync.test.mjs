@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { mediaPlan } from './media-sync.mjs'
+import { mediaPlan, b2Configuration } from './media-sync.mjs'
 import worker from '../workers/media.mjs'
 
 test('media sync needs an authorized source per catalog entry', () => {
@@ -40,4 +40,16 @@ test('an approved creator-hosted source can be migrated to persistent storage', 
   assert.equal(mediaPlan(catalog, new Set(['x-1']), sources, 'r2')[0].status, 'ready')
   const stored = { 'x-1': { url: 'https://player.example.com/video.mp4', storage: 'r2' } }
   assert.equal(mediaPlan(catalog, new Set(['x-1']), stored, 'r2')[0].status, 'connected')
+})
+
+test('B2 requires verified cost caps and uses the dedicated regional storage endpoint', () => {
+  const env = {
+    B2_ENDPOINT: 'https://s3.us-west-004.backblazeb2.com',
+    B2_BUCKET: 'launch-media-test', B2_KEY_ID: 'test-id', B2_APPLICATION_KEY: 'test-key',
+  }
+  assert.throws(() => b2Configuration(env), /zero-dollar/)
+  const config = b2Configuration({ ...env, B2_ZERO_CAPS_VERIFIED: '1' })
+  assert.equal(config.region, 'us-west-004')
+  assert.equal(config.publicUrl('clip.mp4'), 'https://s3.us-west-004.backblazeb2.com/launch-media-test/clip.mp4')
+  assert.throws(() => b2Configuration({ ...env, B2_ZERO_CAPS_VERIFIED: '1', B2_ENDPOINT: 'https://example.org' }))
 })

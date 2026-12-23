@@ -12,7 +12,9 @@
     "video:source": "node scripts/set-playback-source.mjs",
     "media:sync": "node --env-file-if-exists=.env.local scripts/media-sync.mjs",
     "youtube:sync": "node --env-file-if-exists=.env.local scripts/youtube.mjs",
-    "creator:sync": "node scripts/creator-sources.mjs"
+    "creator:sync": "node scripts/creator-sources.mjs",
+    "site:deploy": "node scripts/deploy-site.mjs",
+    "media:archive": "node --env-file-if-exists=.env.local scripts/archive-staged.mjs"
   },
   "devDependencies": {
     "parse5": "^8.1.1",
@@ -22,6 +24,7 @@
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1196.0",
+    "apify-client": "^3.0.0",
     "fast-xml-parser": "^5.12.1"
   }
 }

@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { configuredPlaybackSource, nativePlaybackSource } from './playback-source.mjs'
+import { configuredPlaybackSource, nativePlaybackSource, isApifyRecordSource } from './playback-source.mjs'
 
 test('independent media is selected from the matching catalog record', () => {
   const sources = {
@@ -26,4 +26,10 @@ test('native playback uses explicit independent media and ignores platform-only 
   assert.equal(nativePlaybackSource(youtube,{}),null)
   assert.equal(nativePlaybackSource(creator,{}),creator.videoUrl)
   assert.equal(nativePlaybackSource(x,{'x-1':{url:'/media/approved.mp4'}}),'/media/approved.mp4')
+})
+
+test('only scoped Apify cloud-record URLs use complete-file playback', () => {
+  assert(isApifyRecordSource('https://api.apify.com/v2/key-value-stores/example/records/file.mp4?signature=abc'))
+  assert(!isApifyRecordSource('https://api.apify.com/v2/key-value-stores/example/records/file.mp4'))
+  assert(!isApifyRecordSource('https://video.twimg.com/file.mp4?signature=abc'))
 })

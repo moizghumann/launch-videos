@@ -7,6 +7,7 @@ import { chromium } from 'playwright-core'
 import { creatorLinks, creatorUrl } from './creator-links.mjs'
 import { loadCatalog } from './catalog.mjs'
 import { nativePlaybackSource } from './playback-source.mjs'
+import { discoverCreatorPages } from './creator-discovery.mjs'
 
 const root = new URL('../', import.meta.url)
 const registry = new URL('creator-playback-sources.json', root)
@@ -29,9 +30,9 @@ export function pageVideos(html, pageUrl, handle) {
   const headings = []
   const content = node => node.value ?? (node.childNodes ?? []).map(content).join(' ')
   function visit(node, inVideo = false) {
-    if (['title', 'h1'].includes(node.nodeName)) headings.push(content(node))
+    if (['title', 'h1', 'h2'].includes(node.nodeName)) headings.push(content(node))
     if (node.nodeName === 'video' || (inVideo && node.nodeName === 'source')) {
-      const src = node.attrs?.find(attr => attr.name === 'src')?.value
+      const src = node.attrs?.find(attr => attr.name === 'src')?.value || node.attrs?.find(attr => attr.name === 'data-src')?.value
       if (src) {
         try {
           const url = creatorUrl(handle, new URL(src, pageUrl), true)
@@ -45,10 +46,11 @@ export function pageVideos(html, pageUrl, handle) {
   return { headings: headings.join(' '), urls: [...found] }
 }
 
-export function matchesTitle(title, headings) {
+export function matchesTitle(title, headings, handle = '') {
   const words = value => value.toLowerCase().match(/[a-z0-9]{3,}/g) ?? []
   const stop = new Set(['the','and','for','with','introducing','announcing','launch','new','now','available'])
-  const terms = [...new Set(words(title).filter(word => !stop.has(word)))]
+  const brand = {linear:'linear',framer:'framer',vercel:'vercel',openai:'openai',notionhq:'notion',perplexity_ai:'perplexity',figma:'figma',replit:'replit'}[handle.toLowerCase()]
+  const terms = [...new Set(words(title).filter(word => !stop.has(word) && word !== brand))]
   const page = new Set(words(headings))
   return terms.length > 0 && terms.filter(word => page.has(word)).length >= Math.min(terms.length, 2)
 }
@@ -97,7 +99,7 @@ async function verify(page, video, url) {
       url: v.currentSrc,
     }))
     if (state.error || !matchesMedia(video, state)) return false
-    await page.locator('video').click({ position: { x: 24, y: 402 } })
+    await page.locator('video').evaluate(async v => { v.muted = true; await v.play() })
     await page.waitForFunction(() => document.querySelector('video').currentTime > 0.2, {}, { timeout: 10000 })
     return true
   } catch { return false }
@@ -106,18 +108,20 @@ async function verify(page, video, url) {
   }
 }
 
-export async function syncCreatorSources({ limit = 30 } = {}) {
+export async function syncCreatorSources({ limit = 30, discover = true } = {}) {
   const catalog = await loadCatalog()
   const existing = await readJson(new URL('playback-sources.json', root))
   const sources = await readJson(registry)
   const attempts = await readJson(attemptsPath)
+  const staged = await readJson(new URL('.acquisition-state.json', inbox))
   const pending = catalog.filter(v => v.source === 'x' && !nativePlaybackSource(v, { ...sources, ...existing }))
-  const linked = pending.map(video => ({ video, links: creatorLinks(video.author.handle, video.creatorLinks, video.description) }))
+  const discovered = discover ? await discoverCreatorPages(pending) : new Map()
+  const linked = pending.map(video => ({ video, links: [...new Set([...creatorLinks(video.author.handle, video.creatorLinks, video.description), ...(discovered.get(video.id) ?? [])])] }))
     .filter(item => item.links.length)
   const eligible = linked.filter(({video, links}) => {
     if (existsSync(new URL(video.id + '.acquire.json', inbox))) return false
     const previous = attempts[video.id]
-    return !previous || previous.links !== links.join(' ') || Date.now() - previous.time > 7 * 86400000
+    return !previous || previous.links !== links.join(' ') || (previous.matchRevision !== 2 && /^(Linear|Notion|Framer)\b/i.test(video.title)) || Date.now() - previous.time > 7 * 86400000
   }).slice(0, limit)
   let queued = 0
   if (eligible.length) {
@@ -134,40 +138,50 @@ export async function syncCreatorSources({ limit = 30 } = {}) {
         return route.continue()
       })
       await page.goto('http://127.0.0.1:' + server.address().port)
-      for (const { video, links } of eligible) {
-        activeHandle = video.author.handle
-        const matches = new Map()
-        for (const url of links) {
-          try {
-            const result = await getPage(activeHandle, url)
-            if (!matchesTitle(video.title, result.headings)) continue
-            for (const src of result.urls.slice(0, 8)) {
-              if (await verify(page, video, src)) matches.set(src, result.url)
-            }
-          } catch (error) { console.log(video.id, error.message) }
-        }
-        if (matches.size === 1) {
-          const [[url, sourceUrl]] = matches
-          const request = {
-            url, sourceUrl,
-            downloadBasis: 'Publicly playable video on the creator’s linked announcement; verified duration and aspect ratio. Private technical validation; publication approval pending.',
+      const pageCache = new Map()
+      const pageFor = (handle, url) => {
+        if (!pageCache.has(url)) pageCache.set(url, getPage(handle, url).catch(error => ({error: error.message})))
+        return pageCache.get(url)
+      }
+      for (let offset = 0; offset < eligible.length; offset += 4) {
+        const batch = eligible.slice(offset, offset + 4)
+        await Promise.all(batch.flatMap(({video, links}) => links.map(url => pageFor(video.author.handle, url))))
+        for (const { video, links } of batch) {
+          activeHandle = video.author.handle
+          const matches = new Map()
+          for (const url of links) {
+            try {
+              const result = await pageFor(activeHandle, url)
+              if (result.error) throw new Error(result.error)
+              if (!matchesTitle(video.title, result.headings, activeHandle)) continue
+              for (const src of result.urls.slice(0, 8)) {
+                if (await verify(page, video, src)) matches.set(src, result.url)
+              }
+            } catch (error) { console.log(video.id, error.message) }
           }
-          const manifest = new URL(video.id + '.acquire.json', inbox)
-          try {
-            await writeFile(manifest, JSON.stringify(request, null, 2) + '\n', { flag: 'wx' })
-            queued++
-          } catch (error) { if (error.code !== 'EEXIST') throw error }
+          if (matches.size === 1) {
+            const [[url, sourceUrl]] = matches
+            const request = {
+              url, sourceUrl,
+              downloadBasis: 'Publicly playable video on the creator’s linked announcement; verified duration and aspect ratio. Private technical validation; publication approval pending.',
+            }
+            const manifest = new URL(video.id + '.acquire.json', inbox)
+            try {
+              await writeFile(manifest, JSON.stringify(request, null, 2) + '\n', { flag: 'wx' })
+              queued++
+            } catch (error) { if (error.code !== 'EEXIST') throw error }
+          }
+          attempts[video.id] = { links: links.join(' '), time: Date.now(), matchRevision: 2, status: matches.size === 1 ? 'queued' : matches.size > 1 ? 'ambiguous' : 'no-verified-match' }
+          await saveJson(attemptsPath, attempts)
+          console.log(video.title, attempts[video.id].status)
         }
-        attempts[video.id] = { links: links.join(' '), time: Date.now(), status: matches.size === 1 ? 'queued' : matches.size > 1 ? 'ambiguous' : 'no-verified-match' }
-        await saveJson(attemptsPath, attempts)
-        console.log(video.title, attempts[video.id].status)
       }
     } finally {
       await browser?.close()
       server.close()
     }
   }
-  console.log({ catalog: catalog.length, xAwaitingSource: pending.length, withOfficialLinks: linked.length, checked: eligible.length, queued, native: catalog.filter(v => nativePlaybackSource(v, { ...sources, ...existing })).length })
+  console.log({ catalog: catalog.length, xAwaitingNative: pending.length, xUnstaged: catalog.filter(v => v.source === 'x' && staged[v.id]?.status !== 'staged').length, withOfficialLinks: linked.length, checked: eligible.length, queued, native: catalog.filter(v => !v.excludedFromCatalog && nativePlaybackSource(v, { ...sources, ...existing })).length })
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) await syncCreatorSources()
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) await syncCreatorSources({ limit: process.argv.includes('--all') ? 250 : 30 })

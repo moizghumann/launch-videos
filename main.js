@@ -2,11 +2,17 @@ import fixtures from './videos.json'
 import liveVideos from './live-videos.json'
 import configuredSources from './playback-sources.json'
 import creatorSources from './creator-playback-sources.json'
+const cloudBuild = import.meta.env.VITE_CLOUD_DEPLOY === '1'
 const playbackSources = { ...creatorSources, ...configuredSources }
-import { nativePlaybackSource } from './scripts/playback-source.mjs'
+if (cloudBuild) {
+  for (const [id, source] of Object.entries(playbackSources)) {
+    if (source.url.startsWith('/media/')) delete playbackSources[id]
+  }
+}
+import { nativePlaybackSource, isApifyRecordSource } from './scripts/playback-source.mjs'
 
-const videos = (liveVideos.length ? liveVideos : fixtures).filter(video => !video.excludedFromCatalog)
-const routes = [...liveVideos, ...fixtures]
+const videos = (cloudBuild || liveVideos.length ? liveVideos : fixtures).filter(video => !video.excludedFromCatalog)
+const routes = cloudBuild ? liveVideos.filter(video => !video.excludedFromCatalog) : [...liveVideos, ...fixtures]
 
 const catalog = document.querySelector('#catalog')
 const detail = document.querySelector('#detail')
@@ -21,6 +27,8 @@ let catalogScroll = 0
 let catalogFocus = null
 let playableOnly = true
 let activeMediaRequest = 0
+let activeMediaFetch = null
+let activeMediaObject = null
 
 function videoPath(video) {
   return '/videos/' + video.id
@@ -109,8 +117,16 @@ function relatedVideos(video) {
   return [...matches, ...remaining].slice(0, 4)
 }
 
+function releaseMediaObject() {
+  activeMediaFetch?.abort()
+  activeMediaFetch = null
+  if (activeMediaObject) URL.revokeObjectURL(activeMediaObject)
+  activeMediaObject = null
+}
+
 function resetPlayer() {
   activeMediaRequest++
+  releaseMediaObject()
   const media = detail.querySelector('video')
   media.pause()
   media.onerror = null
@@ -127,6 +143,7 @@ function resetPlayer() {
 
 function connectPlayer(video, sourceUrl) {
   const request = ++activeMediaRequest
+  releaseMediaObject()
   const media = detail.querySelector('video')
   const poster = detail.querySelector('.detail-poster')
   const note = detail.querySelector('.playback-note')
@@ -137,8 +154,9 @@ function connectPlayer(video, sourceUrl) {
   media.hidden = false
   media.controls = true
   media.poster = posterPath(video)
-  media.onerror = () => {
+  const fail = () => {
     if (request !== activeMediaRequest) return
+    releaseMediaObject()
     media.pause()
     media.onerror = null
     media.onloadedmetadata = null
@@ -152,11 +170,40 @@ function connectPlayer(video, sourceUrl) {
     retry.hidden = false
     retry.onclick = () => connectPlayer(video, sourceUrl)
   }
+  media.onerror = fail
   media.onloadedmetadata = () => {
     if (request !== activeMediaRequest || !media.videoWidth || !media.videoHeight) return
     setPlayerAspect(media.videoWidth, media.videoHeight)
   }
-  media.src = sourceUrl
+  if (!isApifyRecordSource(sourceUrl)) {
+    media.src = sourceUrl
+    return
+  }
+
+  media.controls = false
+  note.hidden = false
+  note.textContent = 'Loading video…'
+  const controller = new AbortController()
+  activeMediaFetch = controller
+  const timeout = setTimeout(() => controller.abort(), 90_000)
+  fetch(sourceUrl, { credentials: 'omit', signal: controller.signal })
+    .then(response => {
+      if (!response.ok) throw new Error('Video unavailable')
+      return response.blob()
+    })
+    .then(blob => {
+      if (request !== activeMediaRequest) return
+      if (!blob.size || blob.type !== 'video/mp4') throw new Error('Invalid video file')
+      activeMediaObject = URL.createObjectURL(blob)
+      media.controls = true
+      media.src = activeMediaObject
+      note.hidden = true
+    })
+    .catch(fail)
+    .finally(() => {
+      clearTimeout(timeout)
+      if (activeMediaFetch === controller) activeMediaFetch = null
+    })
 }
 
 function setPlayerAspect(width, height) {

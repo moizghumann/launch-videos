@@ -17,7 +17,9 @@ const mediaDomains = {
   notionhq: ['videos.ctfassets.net'],
   openai: ['videos.ctfassets.net'],
   vercel: ['vercel-storage.com'],
-  perplexity_ai: ['pplx-res.cloudinary.com'],
+  perplexity_ai: ['pplx-res.cloudinary.com', 'cdn.sanity.io'],
+  figma: ['cdn.sanity.io', 'videos.ctfassets.net'],
+  replit: ['cdn.sanity.io'],
 }
 
 export function creatorUrl(handle, value, media = false) {

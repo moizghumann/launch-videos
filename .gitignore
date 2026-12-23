@@ -22,3 +22,8 @@ playback-sources.json.tmp
 .creator-source-attempts.json
 .creator-source-attempts.json.*.tmp
 creator-playback-sources.json.*.tmp
+
+.creator-page-index.json
+.creator-page-index.json.tmp
+
+.site-build/

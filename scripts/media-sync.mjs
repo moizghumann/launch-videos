@@ -6,18 +6,22 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 import { join } from 'node:path'
 import { loadCatalog } from './catalog.mjs'
 import { acquireMedia, probeMedia } from './acquire-media.mjs'
+import { restrictedStore, listKeys, record } from './archive-staged.mjs'
+import { budget } from './apify.mjs'
+import { ApifyClient } from 'apify-client'
 
 export const MAX_STORAGE = 8_000_000_000
 const MAX_FILE = 100_000_000
 const root = fileURLToPath(new URL('../', import.meta.url))
 const inbox = join(root, 'media-inbox')
 const registry = join(root, 'playback-sources.json')
+const deploymentPending = join(inbox, '.site-deployment-pending')
 
 export function mediaPlan(catalog, approved, sources = {}, target = 'local') {
   return catalog.map(video => {
     const source = sources[video.id]
     const stored = source?.storage || (source?.url?.startsWith('/media/') ? 'local' : null)
-    const needsStorage = approved.has(video.id) && stored !== target && stored !== 'r2'
+    const needsStorage = approved.has(video.id) && stored !== target && !['r2', 'b2', 'apify'].includes(stored)
     return {
       id: video.id,
       status: source && !needsStorage ? 'connected' : approved.has(video.id) ? 'ready' : 'awaiting-source',
@@ -65,6 +69,85 @@ async function r2Storage() {
   }
 }
 
+export function b2Configuration(env = process.env) {
+  const { B2_ENDPOINT, B2_BUCKET, B2_KEY_ID, B2_APPLICATION_KEY, B2_ZERO_CAPS_VERIFIED } = env
+  if (![B2_ENDPOINT, B2_BUCKET, B2_KEY_ID, B2_APPLICATION_KEY].every(Boolean)) {
+    throw new Error('B2 storage requires a dedicated bucket and scoped application key.')
+  }
+  if (B2_ZERO_CAPS_VERIFIED !== '1') throw new Error('Verify zero-dollar B2 account caps before uploading.')
+  const endpoint = new URL(B2_ENDPOINT)
+  const region = /^s3\.([a-z]{2}-[a-z]+-\d{3})\.backblazeb2\.com$/.exec(endpoint.hostname)?.[1]
+  if (!region || endpoint.protocol !== 'https:' || endpoint.pathname !== '/' ||
+      endpoint.search || endpoint.hash || endpoint.username || endpoint.password || endpoint.port ||
+      !/^[a-z0-9-]{6,63}$/.test(B2_BUCKET)) throw new Error('Invalid B2 endpoint or bucket name.')
+  return {
+    region, endpoint: endpoint.origin, bucket: B2_BUCKET,
+    credentials: { accessKeyId: B2_KEY_ID, secretAccessKey: B2_APPLICATION_KEY },
+    publicUrl: key => new URL('/' + B2_BUCKET + '/' + key, endpoint).href,
+  }
+}
+
+async function b2Storage() {
+  const config = b2Configuration()
+  const { S3Client, ListObjectVersionsCommand, PutObjectCommand, HeadObjectCommand } = await import('@aws-sdk/client-s3')
+  const client = new S3Client({
+    region: config.region, endpoint: config.endpoint, credentials: config.credentials,
+    forcePathStyle: true, maxAttempts: 1, requestChecksumCalculation: 'WHEN_REQUIRED', responseChecksumValidation: 'WHEN_REQUIRED',
+  })
+  const sizes = new Map()
+  let usedBytes = 0
+  let keyMarker
+  let versionMarker
+  do {
+    const page = await client.send(new ListObjectVersionsCommand({
+      Bucket: config.bucket, KeyMarker: keyMarker, VersionIdMarker: versionMarker,
+    }))
+    for (const object of page.Versions ?? []) {
+      usedBytes += object.Size || 0
+      if (object.IsLatest) sizes.set(object.Key, object.Size)
+    }
+    keyMarker = page.IsTruncated ? page.NextKeyMarker : undefined
+    versionMarker = page.IsTruncated ? page.NextVersionIdMarker : undefined
+  } while (keyMarker)
+  return {
+    sizes, usedBytes, url: config.publicUrl,
+    async put(key, file, size) {
+      await client.send(new PutObjectCommand({
+        Bucket: config.bucket, Key: key, Body: createReadStream(file), ContentType: 'video/mp4',
+        ContentLength: size, CacheControl: 'public, max-age=31536000, immutable',
+      }))
+      const saved = await client.send(new HeadObjectCommand({ Bucket: config.bucket, Key: key }))
+      if (saved.ContentLength !== size) throw new Error('B2 size verification failed.')
+    },
+  }
+}
+
+async function apifyPlaybackStorage() {
+  const allowance = await budget()
+  if (allowance.remaining < 1) throw new Error('Free-credit reserve is too low for playback storage.')
+  const store = await restrictedStore('launch-videos-approved-playback')
+  const sizes = await listKeys(store.id)
+  const client = new ApifyClient({ token: process.env.APIFY_TOKEN })
+  const storeClient = client.keyValueStore(store.id)
+  return {
+    sizes, maxBytes: 1_000_000_000,
+    url: key => storeClient.getRecordPublicUrl(key),
+    async put(key, file, size) {
+      const bytes = await readFile(file)
+      const upload = await record(store.id, key, {
+        method: 'PUT', body: bytes, headers: { 'Content-Type': 'video/mp4' },
+      })
+      await upload.body?.cancel()
+      const saved = await record(store.id, key)
+      const retrieved = Buffer.from(await saved.arrayBuffer())
+      const digest = value => createHash('sha256').update(value).digest('hex')
+      if (retrieved.length !== size || digest(retrieved) !== digest(bytes)) {
+        throw new Error('Playback storage verification failed.')
+      }
+    },
+  }
+}
+
 export async function syncMedia({ audit = false } = {}) {
   if (audit) return runMedia(true)
   const lockPath = join(root, '.media-sync.lock')
@@ -80,7 +163,14 @@ export async function syncMedia({ audit = false } = {}) {
     lock = await open(lockPath, 'wx')
   }
   await lock.writeFile(String(process.pid))
-  try { await runMedia(false) } finally { await lock.close(); await unlink(lockPath) }
+  try {
+    await runMedia(false)
+    if (process.env.MEDIA_SITE_DEPLOY === '1' && existsSync(deploymentPending)) {
+      const deployment = spawnSync(process.execPath, [join(root, 'scripts/deploy-site.mjs')], { cwd: root, stdio: 'inherit', timeout: 600_000 })
+      if (deployment.error || deployment.status !== 0) throw new Error('Site deployment deferred; it will retry during the next sync.')
+      await unlink(deploymentPending)
+    }
+  } finally { await lock.close(); await unlink(lockPath) }
 }
 
 async function runMedia(audit) {
@@ -99,13 +189,17 @@ async function runMedia(audit) {
     const id = name.slice(0, -5)
     if (typeof approval.attribution === 'string' && approval.attribution.trim() && approval.authorized === true) approvals.set(id, approval)
   }
-  const target = process.env.MEDIA_STORAGE === 'r2' ? 'r2' : 'local'
-  const plan = mediaPlan(catalog, approvals, sources, target)
+  const target = ['r2', 'b2', 'apify'].includes(process.env.MEDIA_STORAGE) ? process.env.MEDIA_STORAGE : 'local'
+  const plan = mediaPlan(catalog.filter(video => !video.excludedFromCatalog), approvals, sources, target)
   const staged = catalog.filter(video => files.includes(video.id + '.mp4'))
   console.log('Media audit:', { catalog: plan.length, staged: staged.length, stagedAwaitingApproval: staged.filter(video => !approvals.has(video.id)).length, connected: plan.filter(v => v.status === 'connected').length, ready: plan.filter(v => v.status === 'ready').length, awaitingSource: plan.filter(v => v.status === 'awaiting-source').length, estimatedBytes: plan.reduce((sum, video) => sum + video.estimatedBytes, 0) })
   if (audit || !plan.some(v => v.status === 'ready')) return
-  const storage = process.env.MEDIA_STORAGE === 'r2' ? await r2Storage() : await localStorage()
-  let used = [...storage.sizes.values()].reduce((sum, size) => sum + size, 0)
+  let storage
+  if (target === 'r2') storage = await r2Storage()
+  else if (target === 'b2') storage = await b2Storage()
+  else if (target === 'apify') storage = await apifyPlaybackStorage()
+  else storage = await localStorage()
+  let used = storage.usedBytes ?? [...storage.sizes.values()].reduce((sum, size) => sum + size, 0)
   for (const video of plan.filter(v => v.status === 'ready')) {
     const input = join(inbox, video.id + '.mp4')
     const output = join(inbox, '.' + video.id + '.encoded.mp4')
@@ -121,17 +215,18 @@ async function runMedia(audit) {
       const hash = createHash('sha256').update(await readFile(output)).digest('hex')
       const key = `${video.id}-${hash.slice(0, 24)}.mp4`
       if (!storage.sizes.has(key)) {
-        if (used + size > MAX_STORAGE) { console.log('Media storage cap reached; remaining videos deferred.'); break }
+        if (used + size > (storage.maxBytes ?? MAX_STORAGE)) { console.log('Media storage cap reached; remaining videos deferred.'); break }
         await storage.put(key, output, size)
         storage.sizes.set(key, size)
         used += size
       }
       const approval = approvals.get(video.id)
       const sourceUrl = approval.sourceUrl || sources[video.id]?.sourceUrl
-      sources[video.id] = { url: storage.url(key), storage: target, attribution: approval.attribution, ...(sourceUrl ? { sourceUrl } : {}) }
+      sources[video.id] = { url: await storage.url(key), storage: target, attribution: approval.attribution, ...(sourceUrl ? { sourceUrl } : {}) }
       const temp = registry + '.tmp'
       await writeFile(temp, JSON.stringify(sources, null, 2) + '\n')
       await rename(temp, registry)
+      if (target !== 'local') await writeFile(deploymentPending, new Date().toISOString() + '\n')
       console.log('Native media connected:', video.id)
     } catch (error) {
       console.log('Media deferred:', video.id, error.code === 'ENOENT' ? 'file unavailable' : error.message)
