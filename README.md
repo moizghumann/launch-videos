@@ -11,7 +11,7 @@ npm run build
 
 ## Live catalog
 
-`live-videos.json` is the normalized catalog, sorted newest first. It currently contains 119 X launch posts, five YouTube launch videos, and six creator-hosted or licensed launch videos (130 total). Nine entries currently have native playback, including three matched X launches with independent creator MP4s. The earlier prototype records in `videos.json` remain available by their original routes.
+`live-videos.json` is the normalized catalog, sorted newest first. It currently contains 119 X launch posts, 27 YouTube launch videos, and six creator-hosted or licensed launch videos (152 total). Nine entries currently have native playback, including three matched X launches with independent creator MP4s. The earlier prototype records in `videos.json` remain available by their original routes.
 
 Each live record contains its original source URL, author, date, description, categories and thumbnail. X entries also include a direct video URL and duration. The detail page uses HTML video and browser-native controls for configured independent sources and creator-hosted files. X and YouTube records without an independent source show a poster preview and a link to the source. The catalog defaults to Playable only; toggle it off to browse all saved entries.
 
@@ -55,7 +55,7 @@ This source provides native in-page playback. The source plays in the existing n
 
 ## YouTube discovery
 
-The scheduled sync also polls the public YouTube Atom feeds for OpenAI, Figma, Anthropic and Google DeepMind. Set `YOUTUBE_CHANNEL_IDS` to a comma-separated list of official channel IDs in `.env.local` to customize the feed. `npm run youtube:sync` runs discovery independently. YouTube records retain source attribution and are visible in the full catalog; native playback requires a separately authorized file. Atom feeds omit video duration, so this field is left blank. Feed failures leave the catalog intact. The initial notification endpoint returned generic feeds; the corrected public feed endpoint returned six launch candidates across four channels, five of which were retained after review.
+The scheduled sync also polls the public YouTube Atom feeds for 25 verified product and technology channels, including OpenAI, Figma, Anthropic, Framer, Linear, Notion, Raycast, ElevenLabs, and Google DeepMind. Set `YOUTUBE_CHANNEL_IDS` to a comma-separated list of official channel IDs in `.env.local` to customize the feed. `npm run youtube:sync` runs discovery independently. YouTube records retain source attribution and are visible in the full catalog; native playback requires a separately authorized file. Atom feeds omit video duration, so this field is left blank. Feed failures leave the catalog intact. The expanded feed scan returned 27 launch records, adding 22 to the catalog without paid API usage.
 
 ## Native media automation
 
@@ -78,3 +78,7 @@ The reference site uses browser HTML video controls with resolution-specific MP4
 `npm run creator:sync` checks official announcement URLs retained from X metadata. It searches public video elements on the creator's approved domains, checks the announcement title and original runtime/aspect ratio, and tests native playback in installed Google Chrome. Only a unique verified direct file is connected. Explicit playback entries take priority.
 
 The discovery pass also runs after scheduled catalog syncs, retries unresolved linked announcements weekly and uses no paid APIs or video storage. Records without matching accessible creator files require another authorized native media source. Direct X URLs returning access errors remain unresolved.
+
+### X media downloader test
+
+A three-post Xquik Media Downloader metadata run (Apify run `YhNyHLytMV8rUo1ek`) returned three X CDN MP4 URLs. Each returned HTTP 403 in an ordinary Chrome video element. The run used less than $0.001 of included Apify credits. Media file storage was disabled during this test.

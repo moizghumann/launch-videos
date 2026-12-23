@@ -94,6 +94,51 @@
     "classification": "rules"
   },
   {
+    "id": "yt-FsqrvvVH0f8",
+    "source": "youtube",
+    "sourceUrl": "https://www.youtube.com/watch?v=FsqrvvVH0f8",
+    "title": "Introducing Apps in ElevenCreative",
+    "description": "Apps in ElevenCreative turn your best creative workflows into custom tools anyone can use.\n\nChoose from hundreds of ready-made Apps, or describe the one you need to Producer, our agent, and it will build it for you. Each App can use your Brand Kit, with voices, music, and sound effects built in, so every run follows the same steps.\n\nApps featured in this video include Recast, which swaps a character into a video, Chimera, which brings a character to life, and Dub & Sync, which dubs and lip-syncs your content.\n\nExplore the Apps library: https://elevenlabs.io/creative/apps?utm_source=youtube&utm_medium=organic&utm_campaign=launch&utm_content=introducing_apps_in_elevencreative",
+    "author": {
+      "name": "ElevenLabs",
+      "handle": "elevenlabs"
+    },
+    "posterUrl": "https://i.ytimg.com/vi/FsqrvvVH0f8/hqdefault.jpg",
+    "duration": null,
+    "width": 16,
+    "height": 9,
+    "brands": [],
+    "square": false,
+    "publishedAt": "2026-12-18T20:05:26.000Z",
+    "categories": [
+      "AI"
+    ],
+    "classification": "rules"
+  },
+  {
+    "id": "yt-5b556TXTY6A",
+    "source": "youtube",
+    "sourceUrl": "https://www.youtube.com/watch?v=5b556TXTY6A",
+    "title": "What's new in the Webflow MCP: audits, component slots, backups and more",
+    "description": "AI agents change Webflow sites fast, and it's easy to miss when something gets worse. In this video, Stefan uses the new MCP audit tools to run a performance, SEO and accessibility audit right from an agent conversation.\n\nAlso new in the Webflow MCP server: interactive result cards, actions to fill component slots, image imports from public URLs, backups and restores, shared library management, firewall rules (Enterprise) and publishing for Campaigns.\n\n00:00 Why audits matter\n00:41 Performance audit demo\n01:23 Fixing script offenders\n02:43 Audits panel for SEO and a11y\n03:28 Agent-readable audit checklists\n04:07 Enforcing audits with rules\n04:55 Interactive MCP cards\n05:27 Component slots support\n05:39 Slot content walkthrough\n06:37 Rapid fire new features\n07:10 Wrap up and next steps\n\nWebflow MCP server docs: https://developers.webflow.com/mcp/reference/overview\n\nMCP changelog: https://developers.webflow.com/home/changelog?filter=MCP\n\n----------\nGet started with Webflow: https://wfl.io/2r7cVUW\nJoin the Webflow Community: https://webflow.com/community\n\nhttps://webflow.com\nhttps://university.webflow.com/\nhttps://x.com/webflow\nhttps://www.instagram.com/webflow\nhttps://www.tiktok.com/@webflow\nhttps://facebook.com/webflow",
+    "author": {
+      "name": "Webflow",
+      "handle": "webflow"
+    },
+    "posterUrl": "https://i.ytimg.com/vi/5b556TXTY6A/hqdefault.jpg",
+    "duration": null,
+    "width": 16,
+    "height": 9,
+    "brands": [],
+    "square": false,
+    "publishedAt": "2026-12-17T19:02:10.000Z",
+    "categories": [
+      "AI",
+      "Developer"
+    ],
+    "classification": "rules"
+  },
+  {
     "id": "x-2133618005741645871",
     "source": "x",
     "sourceUrl": "https://x.com/perplexity_ai/status/2133618005741645871",
@@ -118,6 +163,54 @@
     "square": false,
     "publishedAt": "2026-12-17T17:39:07.000Z",
     "classification": "reviewed"
+  },
+  {
+    "id": "yt-BvrOZOhvGhE",
+    "source": "youtube",
+    "sourceUrl": "https://www.youtube.com/watch?v=BvrOZOhvGhE",
+    "title": "Introducing Eleven Lipsync",
+    "description": "Meet Eleven Lipsync, our first lip sync model. Add a video and an audio track in a new language, and it re-animates each speaker’s mouth to match while preserving their identity, expression, and the rest of the frame.\n\nIn scenes with multiple speakers, only the person talking is lip-synced. Built for developers and creative teams bringing video to new audiences.\n\nAlong with Eleven Dubbing v2.5, this model adds to the localization stack, allowing developers and enterprises to localize audio and now video into one API. \n\nEleven Lipsync is available today in ElevenAPI, ElevenCreative, and ElevenLabs hosted MCP. \n\nTry it in ElevenCreative → https://elevenlabs.io/lip-sync?utm_source=youtube&utm_medium=organic&utm_campaign=launch&utm_content=introducing_eleven_lipsync",
+    "author": {
+      "name": "ElevenLabs",
+      "handle": "elevenlabs"
+    },
+    "posterUrl": "https://i.ytimg.com/vi/BvrOZOhvGhE/hqdefault.jpg",
+    "duration": null,
+    "width": 16,
+    "height": 9,
+    "brands": [],
+    "square": false,
+    "publishedAt": "2026-12-17T16:15:36.000Z",
+    "categories": [
+      "AI",
+      "Developer"
+    ],
+    "classification": "rules"
+  },
+  {
+    "id": "yt-Xqh-ILtbEqo",
+    "source": "youtube",
+    "sourceUrl": "https://www.youtube.com/watch?v=Xqh-ILtbEqo",
+    "title": "A new app, for a new era",
+    "description": "Raycast Agents is a new app for working with AI agents, built by the team behind Raycast. It writes code, creates documents and connects to the tools you already use.\n\nIt's built for teams. Share anything your agent creates with your teammates, securely. With shared projects, chats are visible to the whole team, so when a problem gets solved, everyone's agents know about it right away. Rolling out to select teams.\n\nWe've been using it to build every feature in Raycast for the last several months. It's free for individuals, and you can bring your ChatGPT or Claude subscription.\n\nDownload Raycast Agents for Mac: https://raycast.com/agents",
+    "author": {
+      "name": "Raycast",
+      "handle": "raycast"
+    },
+    "posterUrl": "https://i.ytimg.com/vi/Xqh-ILtbEqo/hqdefault.jpg",
+    "duration": null,
+    "width": 16,
+    "height": 9,
+    "brands": [],
+    "square": false,
+    "publishedAt": "2026-12-17T15:03:13.000Z",
+    "categories": [
+      "AI",
+      "Developer",
+      "Productivity",
+      "Consumer"
+    ],
+    "classification": "rules"
   },
   {
     "id": "yt-1tyywaRhWck",
@@ -166,6 +259,75 @@
     "classification": "rules"
   },
   {
+    "id": "yt-nl2CfnVTwtQ",
+    "source": "youtube",
+    "sourceUrl": "https://www.youtube.com/watch?v=nl2CfnVTwtQ",
+    "title": "Introducing Voice Design v4",
+    "description": "Introducing Voice Design v4 in ElevenCreative. Describe a voice and create it with a more precise accent, distinctive character, and natural vocal detail.\n\nHear the difference in an Australian or Yorkshire accent. Add a quiet whisper, a subtle lisp, or a touch of gravel in its tone. Voice Design v4 keeps those qualities consistent as you generate more lines.\n\nTry Voice Design v4: https://elevenlabs.io/voice-design?utm_source=youtube&utm_medium=organic&utm_campaign=launch&utm_content=introducing_voice_design_v4",
+    "author": {
+      "name": "ElevenLabs",
+      "handle": "elevenlabs"
+    },
+    "posterUrl": "https://i.ytimg.com/vi/nl2CfnVTwtQ/hqdefault.jpg",
+    "duration": null,
+    "width": 16,
+    "height": 9,
+    "brands": [],
+    "square": false,
+    "publishedAt": "2026-12-16T21:42:54.000Z",
+    "categories": [
+      "Design"
+    ],
+    "classification": "rules"
+  },
+  {
+    "id": "yt-6jYgX526zS8",
+    "source": "youtube",
+    "sourceUrl": "https://www.youtube.com/watch?v=6jYgX526zS8",
+    "title": "Introducing Eleven Dubbing v2.5",
+    "description": "Eleven Dubbing v2.5 is here, the world's first dubbing model that can sing.\n\nDub Videos and Songs → https://elevenlabs.io/dubbing-studio?utm_source=youtube&utm_medium=organic&utm_campaign=launch&utm_content=introducing_eleven_dubbing_v2_5\n\nEleven Dubbing v2.5 is our most accurate dubbing model yet. It dubs a full video into 90+ languages while keeping the original speaker's voice, emotion and delivery, and it can dub songs in the same pass as the rest of the video. It is available in ElevenCreative, ElevenAPI and ElevenMusic.\n\nKey takeaways:\n• Eleven Dubbing v2.5 carries a song's melody, rhythm and pitch into a new language while keeping the singer's performance, with no stem separation or vocal isolation needed.\n• Eleven Dubbing v2.5 takes a full mix in and returns a full mix out, so the background audio is preserved.\n• In our internal evaluations against Eleven Dubbing v2, word error rate fell by 60%, undubbed segments by 64%, duplicated voiceover by 96% and source accent leakage by 51%.\n• Eleven Dubbing v2.5 keeps speech and background levels close to the source, with cleaner loudness and timing that stays aligned with the picture, so there is less cleanup before a dub goes out.\n• Eleven Dubbing v2.5 also handles short clips, ads and social content, where narration, dramatic delivery, singing and ad disclaimers each keep their own performance.\n• Eleven Dubbing v2.5 is available in ElevenCreative, ElevenAPI and ElevenMusic. Use music you have the rights to.\n\nQuestions this video answers:\n• What is Eleven Dubbing v2.5? It is our most accurate dubbing model yet, and it keeps the emotion and performance of the original speaker across 90+ languages.\n• Can AI dub a song into another language? Yes, Eleven Dubbing v2.5 dubs songs in the same pass as the rest of the video, carrying melody, rhythm and pitch into the new language.\n• Do I need to separate the vocals from the music before dubbing a song? No, you pass in the full mix and Eleven Dubbing v2.5 returns a full mix with localized vocals.\n• How much better is Eleven Dubbing v2.5 than Dubbing v2? In our internal evaluations, word error rate fell by 60% and undubbed segments by 64%.\n• Where can I use Eleven Dubbing v2.5? In ElevenCreative, through the Dubbing API in ElevenAPI, and in ElevenMusic.\n\nDub Videos and Songs → https://elevenlabs.io/dubbing-studio?utm_source=youtube&utm_medium=organic&utm_campaign=launch&utm_content=introducing_eleven_dubbing_v2_5\nRead the blog → https://elevenlabs.io/blog/eleven-dubbing-v2-5?utm_source=youtube&utm_medium=organic&utm_campaign=launch&utm_content=introducing_eleven_dubbing_v2_5\nDubbing API → https://elevenlabs.io/dubbing-api?utm_source=youtube&utm_medium=organic&utm_campaign=launch&utm_content=introducing_eleven_dubbing_v2_5\nTalk to sales → https://elevenlabs.io/contact-sales?utm_source=youtube&utm_medium=organic&utm_campaign=launch&utm_content=introducing_eleven_dubbing_v2_5\n\nJoin the Community\n• Discord → https://discord.gg/hPE7yT33Qc\n• Reddit → https://www.reddit.com/r/ElevenLabs/\n\nLinks & Resources\n• ElevenLabs → https://elevenlabs.io/?utm_source=youtube&utm_medium=organic&utm_campaign=launch&utm_content=introducing_eleven_dubbing_v2_5\n• Docs & API → https://elevenlabs.io/docs/?utm_source=youtube&utm_medium=organic&utm_campaign=launch&utm_content=introducing_eleven_dubbing_v2_5\n• Blog → https://elevenlabs.io/blog/?utm_source=youtube&utm_medium=organic&utm_campaign=launch&utm_content=introducing_eleven_dubbing_v2_5\n• Building with the API? Subscribe to ElevenLabs Developers → https://www.youtube.com/channel/UC9yH2AvG2IxvsWQkQoLqL0g\n\nConnect with ElevenLabs\n• Subscribe → https://www.youtube.com/@Elevenlabs?sub_confirmation=1\n• Instagram → https://www.instagram.com/elevenlabs\n• TikTok → https://www.tiktok.com/@elevenlabs\n• X → https://x.com/elevenlabs\n\nDub Videos and Songs → https://elevenlabs.io/dubbing-studio?utm_source=youtube&utm_medium=organic&utm_campaign=launch&utm_content=introducing_eleven_dubbing_v2_5\n\nAbout ElevenLabs\nElevenLabs is the leading AI voice platform for realistic, context-aware speech generation. Creators, developers, and enterprises use our tools to design voices, dub content, and build expressive AI video and audio workflows.",
+    "author": {
+      "name": "ElevenLabs",
+      "handle": "elevenlabs"
+    },
+    "posterUrl": "https://i.ytimg.com/vi/6jYgX526zS8/hqdefault.jpg",
+    "duration": null,
+    "width": 16,
+    "height": 9,
+    "brands": [],
+    "square": false,
+    "publishedAt": "2026-12-15T16:12:21.000Z",
+    "categories": [
+      "AI",
+      "Developer",
+      "Design"
+    ],
+    "classification": "rules"
+  },
+  {
+    "id": "yt-_ef7EFUN0x8",
+    "source": "youtube",
+    "sourceUrl": "https://www.youtube.com/watch?v=_ef7EFUN0x8",
+    "title": "Meet the new Dream Lab | Imagine anything. Then bring it to life.",
+    "description": "Dream Lab is Canva’s playground for imagination. Experiment with 15+ of the world’s leading AI models for image, video and audio in one place, from Kling and Seedance to Canva Craft. Turn a prompt or a still into a video, add sound, start from a recipe, and open your favourite take in Canva to finish it.\n\nRead more 👇\nhttps://www.canva.com/newsroom/news/dream-lab-video-generation/",
+    "author": {
+      "name": "Canva",
+      "handle": "canva"
+    },
+    "posterUrl": "https://i.ytimg.com/vi/_ef7EFUN0x8/hqdefault.jpg",
+    "duration": null,
+    "width": 16,
+    "height": 9,
+    "brands": [],
+    "square": false,
+    "publishedAt": "2026-12-15T14:00:21.000Z",
+    "categories": [
+      "AI",
+      "Design"
+    ],
+    "classification": "rules"
+  },
+  {
     "id": "x-2132613424874234252",
     "source": "x",
     "sourceUrl": "https://x.com/NotionHQ/status/2132613424874234252",
@@ -188,6 +350,31 @@
     "height": 720,
     "square": false,
     "publishedAt": "2026-12-14T23:07:17.000Z",
+    "classification": "rules"
+  },
+  {
+    "id": "yt-xWX-tEisn6M",
+    "source": "youtube",
+    "sourceUrl": "https://www.youtube.com/watch?v=xWX-tEisn6M",
+    "title": "What's new in ElevenAgents Architect",
+    "description": "ElevenAgents Architect now works in the background, and across agents, routines, and campaigns.\n\nBuild Voice and Chat Agents → https://elevenlabs.io/agents?utm_source=youtube&utm_medium=organic&utm_campaign=launch&utm_content=whats_new_in_elevenagents_architect\n\nSet a goal in ElevenAgents Architect, like a higher resolution rate, and turn on self-improving mode. Architect analyzes your conversations, groups what it finds into opportunities, and drafts a proposal for each one, tested in simulated conversations before it reaches you. Your team reviews each proposal, then A/B tests it in production or rolls it out.\n\nRun a task in Architect once, or schedule it on your own cadence. Write a prompt, like \"What are our customers' biggest pain points each month?\", and the report arrives in your inbox with proposed changes ready to review.\n\nArchitect also proposes what should happen around the conversation. Ask who inquired about a product you now offer, and it builds the customer list and drafts the outbound campaign. Describe a workflow to automate, like collecting intake forms before an appointment, and it drafts the routine.\n\nThe people who know your customers best usually depend on someone technical to make changes to their agents. That's why we built Architect: so your team can build and improve on its own.\n\nElevenAgents Architect is available in ElevenAgents, Claude, and Slack, with Microsoft Teams coming soon.\n\nKey takeaways:\n• In self-improving mode, ElevenAgents Architect works toward a goal you set, such as a higher resolution rate, by analyzing your agent's conversations and grouping what it finds into opportunities.\n• ElevenAgents Architect drafts a proposal for each opportunity and tests it in simulated conversations before your team sees it. Your team then A/B tests the proposal in production or rolls it out.\n• ElevenAgents Architect tasks can run once or on a schedule, and the report arrives in your inbox with proposed changes ready to review.\n• ElevenAgents Architect can build a customer list and draft an outbound campaign, or draft a routine that automates a workflow such as collecting intake forms before an appointment.\n\nQuestions this video answers:\n• How can an AI agent improve itself from its own conversations? Set a goal in ElevenAgents Architect and turn on self-improving mode, and it drafts tested proposals from your conversations for your team to review.\n• Can ElevenAgents Architect send a regular report on customer conversations? Yes, schedule a task with a prompt such as \"What are our customers' biggest pain points each month?\" and the report arrives in your inbox with proposed changes.\n• Where can I use ElevenAgents Architect? In ElevenAgents, Claude, and Slack, with Microsoft Teams coming soon.\n\nBuild Voice and Chat Agents → https://elevenlabs.io/agents?utm_source=youtube&utm_medium=organic&utm_campaign=launch&utm_content=whats_new_in_elevenagents_architect\nRead the blog → https://elevenlabs.io/blog/new-in-elevenagents-architect?utm_source=youtube&utm_medium=organic&utm_campaign=launch&utm_content=whats_new_in_elevenagents_architect\nArchitect documentation → https://elevenlabs.io/docs/eleven-agents/operate/architect/goals-and-self-improving?utm_source=youtube&utm_medium=organic&utm_campaign=launch&utm_content=whats_new_in_elevenagents_architect\nTalk to sales → https://elevenlabs.io/contact-sales?utm_source=youtube&utm_medium=organic&utm_campaign=launch&utm_content=whats_new_in_elevenagents_architect\n\nJoin the Community\n• Discord → https://discord.gg/hPE7yT33Qc\n• Reddit → https://www.reddit.com/r/ElevenLabs/\n\nLinks & Resources\n• ElevenLabs → https://elevenlabs.io/?utm_source=youtube&utm_medium=organic&utm_campaign=launch&utm_content=whats_new_in_elevenagents_architect\n• Docs & API → https://elevenlabs.io/docs/?utm_source=youtube&utm_medium=organic&utm_campaign=launch&utm_content=whats_new_in_elevenagents_architect\n• Blog → https://elevenlabs.io/blog/?utm_source=youtube&utm_medium=organic&utm_campaign=launch&utm_content=whats_new_in_elevenagents_architect\n• Building with the API? Subscribe to ElevenLabs Developers → https://www.youtube.com/channel/UC9yH2AvG2IxvsWQkQoLqL0g\n\nConnect with ElevenLabs\n• Subscribe → https://www.youtube.com/@Elevenlabs?sub_confirmation=1\n• Instagram → https://www.instagram.com/elevenlabs\n• TikTok → https://www.tiktok.com/@elevenlabs\n• X → https://x.com/elevenlabs\n\nBuild Voice and Chat Agents → https://elevenlabs.io/agents?utm_source=youtube&utm_medium=organic&utm_campaign=launch&utm_content=whats_new_in_elevenagents_architect\n\nAbout ElevenLabs\nElevenLabs is the leading AI voice platform for realistic, context-aware speech generation. Creators, developers, and enterprises use our tools to design voices, dub content, and build expressive AI video and audio workflows.",
+    "author": {
+      "name": "ElevenLabs",
+      "handle": "elevenlabs"
+    },
+    "posterUrl": "https://i.ytimg.com/vi/xWX-tEisn6M/hqdefault.jpg",
+    "duration": null,
+    "width": 16,
+    "height": 9,
+    "brands": [],
+    "square": false,
+    "publishedAt": "2026-12-14T19:39:53.000Z",
+    "categories": [
+      "AI",
+      "Developer",
+      "Design",
+      "Productivity"
+    ],
     "classification": "rules"
   },
   {
@@ -216,6 +403,56 @@
     "classification": "reviewed"
   },
   {
+    "id": "yt-3iMvbU5kNG4",
+    "source": "youtube",
+    "sourceUrl": "https://www.youtube.com/watch?v=3iMvbU5kNG4",
+    "title": "Introducing the ElevenCreative MCP for Claude, ChatGPT and Grok Build",
+    "description": "Make voiceovers, dubs, sound effects, images and video from the assistant you already use.\n\nGet 50% off ElevenCreative MCP until the end of the year → https://elevenlabs.io/mcp?utm_source=youtube&utm_medium=organic&utm_campaign=product_launch&utm_content=introducing_the_elevencreative_mcp\n\nThe ElevenCreative MCP connects Claude, ChatGPT, Cursor and Grok Build to ElevenCreative. This video shows how we make a short product ad from one chat: describing the ad, picking and changing the voice, dubbing it for other markets, and opening the result as a Flow in ElevenCreative to keep editing.\n\nKey takeaways:\n\n• Your assistant can generate speech, sound effects, images and video, transcribe and dub audio, and design new voices through the ElevenCreative MCP.\n• You describe the piece you want in the chat, and the assistant works through the steps and chooses the model for each one.\n• Text to Speech returns two takes of every line, and you can ask for a different delivery, pace or language in plain words.\n• Dubbing keeps the speaker's voice and delivery in the new language.\n• Every result is saved to an editable Flow in ElevenCreative, where you can swap a model, rerun one step or finish the edit in Studio.\n• Brand kits keep logos, colors, fonts and voices consistent across generations, and you can build one from a website URL.\n• You sign in with your ElevenLabs account, and generations use your workspace credits at the same rates as the app.\n• In Claude, the directory version covers speech, voice design, sound effects and transcription. For image and video, add a custom connector.\n\nQuestions this video answers:\n\nWhat is the ElevenCreative MCP? A hosted connector that links your ElevenCreative workspace to assistants like Claude, ChatGPT, Cursor and Grok Build. Every result is saved to an editable Flow.\n\nAdd the ElevenCreative MCP → https://elevenlabs.io/mcp?utm_source=youtube&utm_medium=organic&utm_campaign=product_launch&utm_content=introducing_the_elevencreative_mcp\n\nSetup docs → https://elevenlabs.io/docs/eleven-creative/mcp?utm_source=youtube&utm_medium=organic&utm_campaign=product_launch&utm_content=introducing_the_elevencreative_mcp\n\nJoin the Community\n\n• Discord → https://discord.gg/hPE7yT33Qc\n• Reddit → https://www.reddit.com/r/ElevenLabs/\n\nLinks & Resources\n\n• ElevenCreative → https://elevenlabs.io/creative?utm_source=youtube&utm_medium=organic&utm_campaign=product_launch&utm_content=introducing_the_elevencreative_mcp\n• ElevenLabs → https://elevenlabs.io/?utm_source=youtube&utm_medium=organic&utm_campaign=product_launch&utm_content=introducing_the_elevencreative_mcp\n• Docs & API → https://elevenlabs.io/docs/?utm_source=youtube&utm_medium=organic&utm_campaign=product_launch&utm_content=introducing_the_elevencreative_mcp\n• Blog → https://elevenlabs.io/blog/?utm_source=youtube&utm_medium=organic&utm_campaign=product_launch&utm_content=introducing_the_elevencreative_mcp\n• Building with the API? Subscribe to ElevenLabs Developers → https://www.youtube.com/channel/UC9yH2AvG2IxvsWQkQoLqL0g\n\nConnect with ElevenCreative\n\n• Subscribe → https://www.youtube.com/@Elevenlabs?sub_confirmation=1\n• Instagram → https://www.instagram.com/elevenlabs\n• TikTok → https://www.tiktok.com/@elevenlabs\n• X → https://x.com/elevenlabs\n\nAdd the ElevenCreative MCP → https://elevenlabs.io/mcp?utm_source=youtube&utm_medium=organic&utm_campaign=product_launch&utm_content=introducing_the_elevencreative_mcp\n\nAbout ElevenCreative\n\nElevenCreative is the all-in-one AI creative platform for creators and marketers: every leading model and tool in one place, built on our own voice, dubbing and music models, so one idea becomes finished creative in every format and every language.",
+    "author": {
+      "name": "ElevenLabs",
+      "handle": "elevenlabs"
+    },
+    "posterUrl": "https://i.ytimg.com/vi/3iMvbU5kNG4/hqdefault.jpg",
+    "duration": null,
+    "width": 16,
+    "height": 9,
+    "brands": [],
+    "square": false,
+    "publishedAt": "2026-12-11T15:31:13.000Z",
+    "categories": [
+      "AI",
+      "Developer",
+      "Design",
+      "Productivity",
+      "Consumer"
+    ],
+    "classification": "rules"
+  },
+  {
+    "id": "yt-AR6bvYJFRnE",
+    "source": "youtube",
+    "sourceUrl": "https://www.youtube.com/watch?v=AR6bvYJFRnE",
+    "title": "Introducing Raycast Widgets",
+    "description": "Widgets are a new way to see glanceable information right in Raycast's root search: what's playing, your schedule, the weather, AI usage, stocks, and whatever your extensions want to show. They're keyboard first like everything else in Raycast, each one has its own actions, and they get out of the way as soon as you start typing.\n\nAny extension from the Store that has widgets shows up in the Manage Widgets command. And since extensions are open source, you can fork one and ask an agent to add a widget to it.\n\nFind extensions with widgets in the Store: https://www.raycast.com/store\nBuild your own with the Widget API: https://developers.raycast.com/api-reference/widget\n\n0:00 Raycast has always looked the same\n1:08 Introducing Widgets\n1:46 Widgets available at launch\n2:03 What widgets can show\n2:21 Actions\n2:35 Navigating with the keyboard\n3:49 Managing your widgets\n4:00 Installing widgets and making your own\n4:39 Pedro's take",
+    "author": {
+      "name": "Raycast",
+      "handle": "raycast"
+    },
+    "posterUrl": "https://i.ytimg.com/vi/AR6bvYJFRnE/hqdefault.jpg",
+    "duration": null,
+    "width": 16,
+    "height": 9,
+    "brands": [],
+    "square": false,
+    "publishedAt": "2026-12-11T12:27:18.000Z",
+    "categories": [
+      "AI",
+      "Developer",
+      "Productivity"
+    ],
+    "classification": "rules"
+  },
+  {
     "id": "x-2131102053875544569",
     "source": "x",
     "sourceUrl": "https://x.com/OpenAI/status/2131102053875544569",
@@ -241,6 +478,54 @@
     "classification": "reviewed"
   },
   {
+    "id": "yt-8dmiaYh0cMk",
+    "source": "youtube",
+    "sourceUrl": "https://www.youtube.com/watch?v=8dmiaYh0cMk",
+    "title": "Introducing Voice Changer v2",
+    "description": "Perform a line once and hear it in any of 17,000+ voices, spoken or sung, with Voice Changer v2.\n\nTry Voice Changer v2 → https://elevenlabs.io/voice-changer?utm_source=youtube&utm_medium=organic&utm_campaign=launch&utm_content=introducing_voice_changer_v2\n\nVoice Changer v2 is our new voice changer model, available now in the Voice Changer tab in ElevenCreative and through ElevenAPI. You record or upload a performance, choose any of 17,000+ voices or your own cloned or designed voice, and the model re-voices it while keeping your timing, emotion and delivery, including whispers, laughs, breaths and pauses. In the launch video, one performer voices every character in a short scene, and each read becomes a distinct character in the finished film.\n\nKey takeaways:\n• Compared with our previous Voice Changer models, Voice Changer v2 is built to sound closer to the voice you choose and to follow your rhythm, pitch and finer inflections more closely, with more natural breaths and laughs.\n• Voice Changer v2 supports singing: a sung performance converts into another voice, follows your original melody and stays in tune. Turning speech into song isn't supported at launch.\n• Voice Changer v2 adds separate controls for accent, melody and cadence, and each one sets whether the output leans on your recording or on the voice you chose.\n• Accent conversion in Voice Changer v2 works best between accents that share similar sounds, such as US and UK English in either direction.\n\nQuestions this video answers:\nWhat is the difference between text to speech and an AI voice changer? Text to Speech generates speech from a script, while Voice Changer converts a performance you recorded into another voice, so your timing, emotion and sounds like whispers and laughs carry over.\nCan an AI voice changer change a singing voice? Yes, Voice Changer v2 converts a sung performance into another voice and follows the original melody, though results vary by vocal style, so it's worth generating a few takes.\nHow do I use Voice Changer v2 in ElevenCreative? Open the Voice Changer tab, record or upload audio, choose a voice, adjust the controls and generate, then send your take to Studio to edit alongside video, music and sound effects.\n\nTry Voice Changer v2 → https://elevenlabs.io/voice-changer?utm_source=youtube&utm_medium=organic&utm_campaign=launch&utm_content=introducing_voice_changer_v2\nVoice Changer docs → https://elevenlabs.io/docs/overview/capabilities/voice-changer?utm_source=youtube&utm_medium=organic&utm_campaign=launch&utm_content=introducing_voice_changer_v2\n\nJoin the Community\n• Discord → https://discord.gg/hPE7yT33Qc\n• Reddit → https://www.reddit.com/r/ElevenLabs/\n\nLinks & Resources\n• ElevenLabs → https://elevenlabs.io/?utm_source=youtube&utm_medium=organic&utm_campaign=launch&utm_content=introducing_voice_changer_v2\n• Docs & API → https://elevenlabs.io/docs/?utm_source=youtube&utm_medium=organic&utm_campaign=launch&utm_content=introducing_voice_changer_v2\n• Blog → https://elevenlabs.io/blog/?utm_source=youtube&utm_medium=organic&utm_campaign=launch&utm_content=introducing_voice_changer_v2\n• Building with the API? Subscribe to ElevenLabs Developers → https://www.youtube.com/channel/UC9yH2AvG2IxvsWQkQoLqL0g\n\nConnect with ElevenLabs\n• Subscribe → https://www.youtube.com/@Elevenlabs?sub_confirmation=1\n• Instagram → https://www.instagram.com/elevenlabs\n• TikTok → https://www.tiktok.com/@elevenlabs\n• X → https://x.com/elevenlabs\n\nTry Voice Changer v2 → https://elevenlabs.io/voice-changer?utm_source=youtube&utm_medium=organic&utm_campaign=launch&utm_content=introducing_voice_changer_v2\n\nAbout ElevenLabs\nElevenLabs is the leading AI voice platform for realistic, context-aware speech generation. Creators, developers, and enterprises use our tools to design voices, dub content, and build expressive AI video and audio workflows.",
+    "author": {
+      "name": "ElevenLabs",
+      "handle": "elevenlabs"
+    },
+    "posterUrl": "https://i.ytimg.com/vi/8dmiaYh0cMk/hqdefault.jpg",
+    "duration": null,
+    "width": 16,
+    "height": 9,
+    "brands": [],
+    "square": false,
+    "publishedAt": "2026-12-10T15:05:05.000Z",
+    "categories": [
+      "AI",
+      "Developer",
+      "Design"
+    ],
+    "classification": "rules"
+  },
+  {
+    "id": "yt-cqUgMrqNsog",
+    "source": "youtube",
+    "sourceUrl": "https://www.youtube.com/watch?v=cqUgMrqNsog",
+    "title": "Introducing the new Linear",
+    "description": "Today at Orbit, we are unveiling the new Linear.\nThe place where your team builds.\n\nGo from customer feedback to working code, then review it against the problem it’s meant to solve. All in Linear.  \n\n⏵ Workbench: A cloud IDE for all your agents\n\n⏵ Linear Code: Automate or send fixes to our cloud agent. Test changes in a live preview\n\n⏵ Review Agent:  Code review that checks PRs against product plans and past decisions\n\n⏵ Signals: See where customers get stuck and what’s worth fixing next\n\n⏵ Autopilot: Move triage, projects, and PRs forward without manual follow-ups\n\n⏵ Documents: Keep plans and decisions with the work they shape  \n\nSee what's new and try what's rolling out today ↓\n\nhttps://linear.app/releases/2026",
+    "author": {
+      "name": "Linear",
+      "handle": "linear"
+    },
+    "posterUrl": "https://i.ytimg.com/vi/cqUgMrqNsog/hqdefault.jpg",
+    "duration": null,
+    "width": 16,
+    "height": 9,
+    "brands": [],
+    "square": false,
+    "publishedAt": "2026-12-09T23:03:07.000Z",
+    "categories": [
+      "AI",
+      "Developer",
+      "Productivity"
+    ],
+    "classification": "rules"
+  },
+  {
     "id": "x-2130710782535249963",
     "source": "x",
     "sourceUrl": "https://x.com/perplexity_ai/status/2130710782535249963",
@@ -264,6 +549,75 @@
     "square": false,
     "publishedAt": "2026-12-09T17:06:51.000Z",
     "classification": "reviewed"
+  },
+  {
+    "id": "yt-DBbOIG3m3Sc",
+    "source": "youtube",
+    "sourceUrl": "https://www.youtube.com/watch?v=DBbOIG3m3Sc",
+    "title": "Introducing ElevenAI: Meeting notes and dictation for teams",
+    "description": "Introducing ElevenAI, our new desktop app for meeting notes and dictation.\n\nRequest Early Access → https://elevenlabs.io/elevenai?utm_source=youtube&utm_medium=organic&utm_campaign=launch&utm_content=introducing_elevenai\n\nElevenAI is built for teams where people and AI agents work side by side.\n\nSpeak anywhere you type. You pick the keyboard shortcut and how much the text is cleaned up, and a dictionary keeps your names and terms spelled correctly.\n\nTranscribe any meeting, online or in person. When it ends, you get a transcript, a summary, action items and a draft follow-up. You can also ask ElevenAI about your meetings, like what was agreed last week or who owns a next step.\n\nYour notes can connect to AI tools like Claude, ChatGPT, Gemini and Codex through MCP, so your assistants and agents work from the same context you do. ElevenAI runs on Scribe v3, our most accurate Speech to Text model, across 90+ languages.\n\nFor enterprises, we work with IT and security teams on rollouts, and our forward deployed engineers can build custom solutions on top of ElevenAI, like integrations with the systems you already use. Built-in notices help you record responsibly.\n\nElevenAI is now in early access on Mac, and free to use during early access.\n\nRequest Early Access → https://elevenlabs.io/elevenai?utm_source=youtube&utm_medium=organic&utm_campaign=launch&utm_content=introducing_elevenai\nElevenAI for Enterprise → https://elevenlabs.io/elevenai-enterprise?utm_source=youtube&utm_medium=organic&utm_campaign=launch&utm_content=introducing_elevenai\nRead the Blog → https://elevenlabs.io/blog/elevenai?utm_source=youtube&utm_medium=organic&utm_campaign=launch&utm_content=introducing_elevenai\n\nJoin the Community\n• Discord → https://discord.gg/hPE7yT33Qc\n• Reddit → https://www.reddit.com/r/ElevenLabs/\n\nLinks & Resources\n• ElevenLabs → https://elevenlabs.io/?utm_source=youtube&utm_medium=organic&utm_campaign=launch&utm_content=introducing_elevenai\n• Docs & API → https://elevenlabs.io/docs/?utm_source=youtube&utm_medium=organic&utm_campaign=launch&utm_content=introducing_elevenai\n• Blog → https://elevenlabs.io/blog/?utm_source=youtube&utm_medium=organic&utm_campaign=launch&utm_content=introducing_elevenai\n• Building with the API? Subscribe to ElevenLabs Developers → https://www.youtube.com/channel/UC9yH2AvG2IxvsWQkQoLqL0g\n\nConnect with ElevenLabs\n• Subscribe → https://www.youtube.com/@Elevenlabs?sub_confirmation=1\n• Instagram → https://www.instagram.com/elevenlabs\n• TikTok → https://www.tiktok.com/@elevenlabs\n• X → https://x.com/elevenlabs\n\nRequest Early Access → https://elevenlabs.io/elevenai?utm_source=youtube&utm_medium=organic&utm_campaign=launch&utm_content=introducing_elevenai\n\nAbout ElevenLabs\nElevenLabs is the leading AI voice platform for realistic, context-aware speech generation. Creators, developers, and enterprises use our tools to design voices, dub content, and build expressive AI video and audio workflows.",
+    "author": {
+      "name": "ElevenLabs",
+      "handle": "elevenlabs"
+    },
+    "posterUrl": "https://i.ytimg.com/vi/DBbOIG3m3Sc/hqdefault.jpg",
+    "duration": null,
+    "width": 16,
+    "height": 9,
+    "brands": [],
+    "square": false,
+    "publishedAt": "2026-12-09T16:03:41.000Z",
+    "categories": [
+      "AI",
+      "Developer",
+      "Design",
+      "Consumer"
+    ],
+    "classification": "rules"
+  },
+  {
+    "id": "yt-FS0qdw5rO4M",
+    "source": "youtube",
+    "sourceUrl": "https://www.youtube.com/watch?v=FS0qdw5rO4M",
+    "title": "Introducing Memory and Routines in ElevenAgents",
+    "description": "Agents that remember returning customers and keep working after the conversation ends.\n\nBuild Voice and Chat Agents → https://elevenlabs.io/agents?utm_source=youtube&utm_medium=organic&utm_campaign=launch&utm_content=introducing_memory_and_routines_in_elevenagents\n\nThis video introduces Memory and Routines, two new features in ElevenAgents. Memory lets an AI agent pick up context from what each customer says and carry it into later conversations, so returning customers don't have to repeat themselves. Routines handles the work around a conversation, before it starts and after it ends, such as collecting documents, confirming appointments and following up when something is missing.\n\nKey takeaways:\n• Memory in ElevenAgents captures details from what each customer says, such as a preferred language, the best time to reach them or an upcoming move.\n• ElevenAgents Memory is off by default, is enabled per agent and applies to authenticated customers. You set how long memories are kept, and admins can export or delete a customer's record.\n• Routines in ElevenAgents runs the steps before and after a conversation, such as collecting documents, confirming appointments and following up when something is missing.\n• Routines can be built in a visual editor or with ElevenAgents Architect. Each step follows the rules you define, and run history shows what each step did.\n\nQuestions this video answers:\n• How can an AI agent remember returning customers? Turn on Memory for that agent in ElevenAgents, and it builds context for authenticated customers from what they say in each conversation.\n• Can an AI agent follow up with a customer after the conversation ends? Yes, Routines in ElevenAgents handles follow-ups, document collection and appointment confirmations before and after conversations.\n• Are Memory and Routines available now? Routines is in public beta, and Memory is in private beta.\n\nBuild Voice and Chat Agents → https://elevenlabs.io/agents?utm_source=youtube&utm_medium=organic&utm_campaign=launch&utm_content=introducing_memory_and_routines_in_elevenagents\nRead the blog → https://elevenlabs.io/blog/memory-and-routines?utm_source=youtube&utm_medium=organic&utm_campaign=launch&utm_content=introducing_memory_and_routines_in_elevenagents\nRoutines documentation → https://elevenlabs.io/docs/eleven-agents/o",
+    "author": {
+      "name": "ElevenLabs",
+      "handle": "elevenlabs"
+    },
+    "posterUrl": "https://i.ytimg.com/vi/FS0qdw5rO4M/hqdefault.jpg",
+    "duration": null,
+    "width": 16,
+    "height": 9,
+    "brands": [],
+    "square": false,
+    "publishedAt": "2026-12-08T16:15:33.000Z",
+    "categories": [
+      "AI"
+    ],
+    "classification": "rules"
+  },
+  {
+    "id": "yt-OeY-ZfQWKOc",
+    "source": "youtube",
+    "sourceUrl": "https://www.youtube.com/watch?v=OeY-ZfQWKOc",
+    "title": "Announcing Storage Versioning for Launch Week Day 1!",
+    "description": "Turn on versioning for a bucket, and Storage keeps earlier versions of files that are deleted or overwritten. \n\nYou can then restore older versions from the dashboard or using the client libraries.",
+    "author": {
+      "name": "Supabase",
+      "handle": "supabase"
+    },
+    "posterUrl": "https://i.ytimg.com/vi/OeY-ZfQWKOc/hqdefault.jpg",
+    "duration": null,
+    "width": 16,
+    "height": 9,
+    "brands": [],
+    "square": false,
+    "publishedAt": "2026-12-07T17:45:07.000Z",
+    "categories": [
+      "Developer"
+    ],
+    "classification": "rules"
   },
   {
     "id": "x-2128920994689454100",
@@ -296,6 +650,28 @@
     ]
   },
   {
+    "id": "yt--myejXOjk7k",
+    "source": "youtube",
+    "sourceUrl": "https://www.youtube.com/watch?v=-myejXOjk7k",
+    "title": "Build & launch in Webflow Campaigns",
+    "description": "Follow a webinar campaign from brief to launch in Webflow Campaigns. See how to capture your brand from a marketing site, write a brief, and use it to create and refine an on-brand landing page. Then tailor pages and ads for different audiences, connect a HubSpot form, test on staging, publish, and review results once the campaign is live.\n\nFind a starter brief on Webflow university →  https://university.webflow.com/videos/build-launch-webflow-campaigns\n\n0:00 — Introduction and overview\n1:06 — Capture and review your brand\n2:46 — Write and refine your campaign brief\n5:33 — Refine the landing page and connect a form\n8:57 — Create page variations for your audiences\n10:24 — Create ads that match your landing pages\n12:56 — Set up tracking, test on staging, and publish\n16:24 — Drive traffic to your campaign pages\n17:45 — Review results and decide what to try next\n\n----------\nGet started with Webflow: https://wfl.io/2r7cVUW\nJoin the Webflow Community: https://webflow.com/community\n\nhttps://webflow.com\nhttps://university.webflow.com/\nhttps://x.com/webflow\nhttps://www.instagram.com/webflow\nhttps://www.tiktok.com/@webflow\nhttps://facebook.com/webflow",
+    "author": {
+      "name": "Webflow",
+      "handle": "webflow"
+    },
+    "posterUrl": "https://i.ytimg.com/vi/-myejXOjk7k/hqdefault.jpg",
+    "duration": null,
+    "width": 16,
+    "height": 9,
+    "brands": [],
+    "square": false,
+    "publishedAt": "2026-12-03T15:37:09.000Z",
+    "categories": [
+      "Consumer"
+    ],
+    "classification": "rules"
+  },
+  {
     "id": "creator-framer-carousel-effect",
     "source": "creator",
     "sourceUrl": "https://www.framer.com/updates/carousel-effect",
@@ -318,6 +694,29 @@
     "square": false,
     "publishedAt": "2026-12-03T00:00:00.000Z",
     "classification": "reviewed"
+  },
+  {
+    "id": "yt-cpGUz4a8W1A",
+    "source": "youtube",
+    "sourceUrl": "https://www.youtube.com/watch?v=cpGUz4a8W1A",
+    "title": "Introducing Notion Notetaker",
+    "description": "Capture every idea, decision, and next step right where your team already works. Notion Notetaker takes perfect notes and turns them into shared project plans, strategy docs, or PRDs before you’re even back at your desk. And because it’s built into Notion, your meetings live alongside your tasks and projects so your team and agents can always use them. \n\nMore reasons to use Notion Notetaker: \n- Works with any agent: Claude, Grok Bot, Dots, Muse, ChatGPT, or whatever agent you use.\n- Works with any meeting tool: Google Meet, Teams, Zoom, and more.\n- Secure for enterprise: SOC 2 (Type 2), GDPR, and HIPAA compliant, with SSO, TLS encryption, and custom transcript retention. Your meetings are never used to train AI models.\n- Keeps meeting organized: Syncs with your calendar and follows your preferences, so every meeting is easy to find later.\n\nGet started at https://www.notion.com/product/notetaker",
+    "author": {
+      "name": "Notion",
+      "handle": "notion"
+    },
+    "posterUrl": "https://i.ytimg.com/vi/cpGUz4a8W1A/hqdefault.jpg",
+    "duration": null,
+    "width": 16,
+    "height": 9,
+    "brands": [],
+    "square": false,
+    "publishedAt": "2026-12-01T17:41:10.000Z",
+    "categories": [
+      "AI",
+      "Consumer"
+    ],
+    "classification": "rules"
   },
   {
     "id": "x-2127810930700386391",
@@ -502,6 +901,31 @@
     "classification": "rules"
   },
   {
+    "id": "yt-c7ZVocz4sag",
+    "source": "youtube",
+    "sourceUrl": "https://www.youtube.com/watch?v=c7ZVocz4sag",
+    "title": "Introducing Raycast MCP: control Raycast from Claude and ChatGPT",
+    "description": "Raycast is powerful, but setting it up takes effort: hotkeys, Snippets, properly named Quicklinks. Now you can just ask Raycast to do it for you, in natural language, from Quick AI or AI Chat.\n\nAlmost anything you'd do by hand in Raycast, you can now do by asking: create Snippets and Quicklinks, add hotkeys, set up Auto Quit, search and create notes, fill in your contacts, or browse your Clipboard History and Dictation history.\n\nAnd it doesn't stop there. All of this is also exposed through the new Raycast MCP, so you can connect Claude, ChatGPT or any other agent to Raycast and use it from anywhere: pull your notes or Dictation history into your agent, or let it set up Quicklinks, Snippets, Dictation styles and memory in Raycast for you.\n\nThe Raycast MCP runs locally on your Mac. You choose exactly what external tools can access, and on teams, admins control the MCP setup for everyone in the organization. Find example prompts in the Raycast MCP settings.\n\nRaycast MCP and the new AI tools are part of Raycast Pro: https://raycast.com/pro\n\n00:00 Intro\n00:35 Ask Raycast to set itself up\n01:17 What Raycast AI can do for you\n01:57 The Raycast MCP\n02:55 Runs locally\n03:07 Examples\n04:16 Memory and notes\n05:01 Pro, privacy and teams\n05:48 Outro",
+    "author": {
+      "name": "Raycast",
+      "handle": "raycast"
+    },
+    "posterUrl": "https://i.ytimg.com/vi/c7ZVocz4sag/hqdefault.jpg",
+    "duration": null,
+    "width": 16,
+    "height": 9,
+    "brands": [],
+    "square": false,
+    "publishedAt": "2026-11-18T15:58:16.000Z",
+    "categories": [
+      "AI",
+      "Developer",
+      "Productivity",
+      "Consumer"
+    ],
+    "classification": "rules"
+  },
+  {
     "id": "x-2122785177135096053",
     "source": "x",
     "sourceUrl": "https://x.com/perplexity_ai/status/2122785177135096053",
@@ -655,6 +1079,29 @@
     "creatorLinks": [
       "https://www.framer.com/updates/image-shader-generation"
     ]
+  },
+  {
+    "id": "yt-G9O1Ex3EXno",
+    "source": "youtube",
+    "sourceUrl": "https://www.youtube.com/watch?v=G9O1Ex3EXno",
+    "title": "Introducing image and shader generation in Framer",
+    "description": "Introducing image and shader generation in Framer. Ask the Agent for a custom image, texture, or illustration, or a shader like a halftone, bokeh blur, CRT, or pencil effect. Combine them by setting a generated image as the input of a shader. \n\nRead more about image and shader generation: https://www.framer.com/updates/image-shader-generation\n\nSign up: https://framer.link/yt\nFollow: https://framer.link/yt-x\nLearn: https://framer.link/yt-academy",
+    "author": {
+      "name": "Framer",
+      "handle": "framer"
+    },
+    "posterUrl": "https://i.ytimg.com/vi/G9O1Ex3EXno/hqdefault.jpg",
+    "duration": null,
+    "width": 16,
+    "height": 9,
+    "brands": [],
+    "square": false,
+    "publishedAt": "2026-11-12T16:02:42.000Z",
+    "categories": [
+      "AI",
+      "Design"
+    ],
+    "classification": "rules"
   },
   {
     "id": "x-2120216592395174382",
@@ -867,6 +1314,53 @@
     ]
   },
   {
+    "id": "yt-GWEAJtdENvU",
+    "source": "youtube",
+    "sourceUrl": "https://www.youtube.com/watch?v=GWEAJtdENvU",
+    "title": "Launching TypeSafe AI's site in 4 days with the Framer Agent",
+    "description": "Fuzzco had four days to launch TypeSafe AI's new site, with videos arriving the night before and two teams working in one Framer project. Once the pages were built, she handed the Framer Agent the tedious finishing work: generating responsive states across four breakpoints, then auditing the whole site for loose ends.\n\nThe Agent flagged text that wasn't tied to styles, cleared out old hidden content, and produced a list of the top eight changes to cut bandwidth. One of those fixes was a font loaded just for a few icons, which the team swapped for SVGs. Small moments that added up to a clean, fast launch on a very lean timeline.\n\n0:00 Four days, two teams, one Framer project\n0:15 Choosing between video, image and SVG for each animation\n1:10 Prompting the Agent to build responsive states\n1:25 Auditing unstyled text and hidden content\n1:50 Asking for the top 8 ways to reduce bandwidth\n2:10 Swapping a single-use font for SVG icons\n\nFeaturing: Rachel Higgins from Fuzzco: https://fuzzco.com\nClient: TypeSafe AI https://typesafe.ai\n\nGet started with the Framer Agent: https://www.framer.com\n\nSign up: https://framer.link/yt\nFollow: https://framer.link/yt-x\nLearn: https://framer.link/yt-academy",
+    "author": {
+      "name": "Framer",
+      "handle": "framer"
+    },
+    "posterUrl": "https://i.ytimg.com/vi/GWEAJtdENvU/hqdefault.jpg",
+    "duration": null,
+    "width": 16,
+    "height": 9,
+    "brands": [],
+    "square": false,
+    "publishedAt": "2026-11-02T13:49:00.000Z",
+    "categories": [
+      "AI",
+      "Design"
+    ],
+    "classification": "rules"
+  },
+  {
+    "id": "yt-2j1x68LOic4",
+    "source": "youtube",
+    "sourceUrl": "https://www.youtube.com/watch?v=2j1x68LOic4",
+    "title": "Introducing the Raycast Primary Keyboard for iOS",
+    "description": "The Raycast Keyboard for iOS can now be your primary keyboard. No more switching keyboards to get to your Raycast features.\n\nIt's a full typing experience with autocorrect, emoji and swipe typing, plus everything you know from Raycast: snippet expansion (for the first time on iOS), AI commands like Quick Fix and Improve Writing, dictation with your Mac's dictation styles, GIF search, AI emoji search, Quicklinks, a customizable action row, handy gestures and themes.\n\nDownload Raycast for iOS: https://raycast.com/ios\n\n00:00 Intro\n01:10 What's new\n03:58 Limitations and what's next\n\nEnglish is the only language supported for now, and more are on the way. Tell us which one you need in the comments or with the Send Feedback command.",
+    "author": {
+      "name": "Raycast",
+      "handle": "raycast"
+    },
+    "posterUrl": "https://i.ytimg.com/vi/2j1x68LOic4/hqdefault.jpg",
+    "duration": null,
+    "width": 16,
+    "height": 9,
+    "brands": [],
+    "square": false,
+    "publishedAt": "2026-10-29T12:17:39.000Z",
+    "categories": [
+      "AI",
+      "Productivity",
+      "Consumer"
+    ],
+    "classification": "rules"
+  },
+  {
     "id": "x-2115571121622073355",
     "source": "x",
     "sourceUrl": "https://x.com/vercel/status/2115571121622073355",
@@ -943,6 +1437,28 @@
     "square": false,
     "publishedAt": "2026-10-26T18:58:07.000Z",
     "classification": "reviewed"
+  },
+  {
+    "id": "yt-W2t7CbNpZ8M",
+    "source": "youtube",
+    "sourceUrl": "https://www.youtube.com/watch?v=W2t7CbNpZ8M",
+    "title": "Introducing App Studio | Runway",
+    "description": "Explore the apps and build your own: https://runway.com/app-studio\n\nBuild the creative app you wish existed, just by describing it. It generates images, video and audio with Runway’s models and your Brand Kits, ready for you or your whole team. No code required.",
+    "author": {
+      "name": "Runway",
+      "handle": "runway"
+    },
+    "posterUrl": "https://i.ytimg.com/vi/W2t7CbNpZ8M/hqdefault.jpg",
+    "duration": null,
+    "width": 16,
+    "height": 9,
+    "brands": [],
+    "square": false,
+    "publishedAt": "2026-10-26T17:56:52.000Z",
+    "categories": [
+      "Developer"
+    ],
+    "classification": "rules"
   },
   {
     "id": "x-2113732628025319739",
