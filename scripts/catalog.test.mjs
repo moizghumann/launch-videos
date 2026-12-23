@@ -12,7 +12,7 @@ test('the live catalog contains real, uniquely sourced launch records',async()=>
     if (v.source === 'creator') {
       assert(/^creator-[\w-]+$/.test(v.id))
       assert(new URL(v.sourceUrl).protocol === 'https:')
-      assert(new URL(v.posterUrl).protocol === 'https:')
+      assert(v.startup ? v.posterUrl === '/posters/' + v.id + '.jpg' : new URL(v.posterUrl).protocol === 'https:')
       assert(v.title && v.author.name && v.categories.length)
       continue
     }
@@ -27,7 +27,7 @@ test('the live catalog contains real, uniquely sourced launch records',async()=>
     assert(v.title&&v.description&&v.author.handle&&v.duration>0)
     assert(v.sourceUrl.endsWith('/status/'+v.id.slice(2)))
     assert(new URL(v.posterUrl).hostname==='pbs.twimg.com')
-    assert(new URL(v.videoUrl).hostname==='video.twimg.com')
+    assert(/^video(-cf)?\.twimg\.com$/.test(new URL(v.videoUrl).hostname))
     assert(v.categories.length&&v.categories.every(tag=>categories.includes(tag)))
   }
 })

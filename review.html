@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Review films · Launch Videos</title>
+    <link rel="stylesheet" href="/style.css">
+    <style>
+      .review { max-width: 960px; margin-inline: auto }
+      .review-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-block-end: 16px }
+      .review-text { margin-block: 16px; font-size: .875rem; line-height: 1.6; color: var(--ink); max-height: 9.6em; overflow: auto }
+      .review-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
+      .review-actions button { min-height: 44px; padding-inline: 20px }
+      #keep { background: var(--ink); color: var(--surface) }
+      .review-actions label { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: .875rem }
+      kbd { font: inherit; opacity: .6; margin-inline-start: 6px }
+      @media (hover: none) { kbd { display: none } }
+    </style>
+    <script type="module" src="/review.js"></script>
+  </head>
+  <body>
+    <main class="review">
+      <div class="review-top"><a class="back-link" href="/">Launch Videos</a><p id="left" role="status"></p></div>
+      <section id="film" hidden>
+        <div class="detail-media"></div>
+        <h1 id="video-title" style="margin-block-start:16px"></h1>
+        <p id="meta"></p>
+        <p class="review-text"></p>
+        <div class="review-actions">
+          <button id="keep" type="button">Keep<kbd>K</kbd></button>
+          <button id="drop" type="button">Drop<kbd>D</kbd></button>
+          <button id="undo" type="button">Undo<kbd>U</kbd></button>
+          <label><input id="founder" type="checkbox"> Founder-led<kbd>F</kbd></label>
+          <a id="source" target="_blank" rel="noopener noreferrer">Open on X</a>
+        </div>
+      </section>
+      <p id="empty" hidden>No films left to review. Run <code>npm run films</code> for the next batch.</p>
+      <button id="undo-last" type="button" hidden>Undo last choice</button>
+      <p id="error" role="alert"></p>
+    </main>
+  </body>
+</html>

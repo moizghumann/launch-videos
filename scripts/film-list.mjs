@@ -1,0 +1,87 @@
+import { playback } from './playback-source.mjs'
+
+const EMOJI = /\p{Emoji_Presentation}|\p{Emoji_Modifier}|[\u2190-\u21ff\u2700-\u27bf\u2b00-\u2bff\ufe0f\u200d]/gu
+const OPENER = /^(introducing|meet|announcing|presenting|say hello to|this is|today,? (we.re|we are|i.m) (launching|introducing|announcing|releasing))\b/i
+const ASIDE = /^(get started|try (it|now)|available (now|today|in)|download|link|learn more|sign up|read (more|the)|more (below|soon|info)|watch|check (it )?out|what do you think|join|apply|comment|retweet|rt |like |follow|credits?\b|thread|details|see more|now live)/i
+
+// One or two sentences on what the film is for, taken from the post it was launched with.
+export function noteFor(text, name) {
+  const lines = text
+    .replace(/https?:\/\/\S+/g, '')
+    .replace(EMOJI, '')
+    .replace(/(^|\s)#\w+(?=\s*($|\n|#))/g, '$1')
+    .split(/\n+/)
+    .map(line => line.replace(/\s+/g, ' ').trim())
+    .filter(line => /\p{L}{2}/u.test(line) && !/^([-–—•*·>+]|\d+[.):]|@\w+\s*$)/.test(line))
+    .map(line => line.replace(/\s*:$/, '.').replace(/([^.!?…,;”"])$/, '$1.'))
+  let sentences = lines.join(' ').split(/(?<=[.!?…][”"’)]?)\s+(?=["“‘@$\p{Lu}\d])/u).map(s => s.trim()).filter(Boolean)
+  const same = (a, b) => a.replace(/\W/g, '').toLowerCase() === b.replace(/\W/g, '').toLowerCase()
+  sentences = sentences.filter(sentence => !/^(\S+ ){0,2}(by|to|with|for|from|and|at)\.$/i.test(sentence))
+  const useful = sentences.filter(sentence => !ASIDE.test(sentence))
+  if (useful.length) sentences = useful
+  while (sentences.length > 1 && OPENER.test(sentences[0]) && sentences[0].split(' ').length <= 7) sentences.shift()
+  if (sentences[0] && same(sentences[0], name)) sentences.shift()
+  let note = ''
+  for (const sentence of sentences) {
+    if (note && note.length + sentence.length > 190) break
+    note += (note && ' ') + sentence
+    if (note.length > 90) break
+  }
+  if (note.length > 230) note = note.slice(0, 220).replace(/[\s,;:–—-]+\S*$/, '') + '…'
+  return note
+}
+
+// The same picture in the sizes its host offers, smallest first.
+function shotsOf(url) {
+  if (url.startsWith('https://pbs.twimg.com/')) {
+    const plain = url.replace(/\?.*$/, '').replace(/\.\w+$/, '')
+    return [plain + '?format=webp&name=small', plain + '?format=webp&name=medium', plain + '?format=jpg&name=large']
+  }
+  if (/^https:\/\/i\.ytimg\.com\/.+\/maxresdefault\.jpg$/.test(url)) return [url.replace('maxresdefault', 'hqdefault'), url]
+  return [url]
+}
+
+// The catalog as the site needs it: only films that play, newest first, without anything internal.
+export function filmList(videos, sources = {}) {
+  const month = video => (video.dateApproximate ? video.publishedAt.slice(0, 4) + '-00' : video.publishedAt.slice(0, 7))
+  const films = videos.filter(video => !video.excludedFromCatalog && playback(video, sources))
+  // Where only the year is known, a film goes after that year's dated ones.
+  films.sort((a, b) => month(b).localeCompare(month(a)) || b.publishedAt.localeCompare(a.publishedAt))
+  return films.map((video, i) => ({
+    id: video.id,
+    number: 'N°' + String(films.length - i).padStart(3, '0'),
+    name: video.title,
+    note: noteFor(video.description ?? '', video.title) || 'By ' + video.author.name + '.',
+    types: video.categories.filter(category => category !== 'Founder-led'),
+    founder: video.categories.includes('Founder-led'),
+    by: video.author?.name ?? '',
+    handle: video.author?.handle ?? '',
+    source: video.source,
+    url: video.sourceUrl,
+    post: video.launchPostUrl,
+    date: video.publishedAt,
+    month: month(video),
+    seconds: Math.round(video.duration) || 0,
+    ratio: video.width > 0 && video.height > 0 ? video.width / video.height : 16 / 9,
+    shots: shotsOf(video.posterUrl || '/posters/' + video.id + '.webp'),
+    play: playback(video, sources),
+  }))
+}
+
+const escape = text => text.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
+const about = count => `Launch films from startups, studios and a few giants, picked for how they move. ${count} films, newest first. No feature demos.`
+const when = film => (film.month.endsWith('00') ? film.month.slice(0, 4) : film.date.slice(0, 10))
+const typesOf = film => [...(film.founder ? ['Founder-led'] : []), ...film.types].join(', ')
+
+// The same list for machines: as Markdown, as JSON, and as a page without the wall.
+export function machinePages(films) {
+  const list = films.map(({ id, number, name, note, by, url, seconds, ...film }) => ({ id, number, name, note, by, types: typesOf(film).split(', '), date: when(film), seconds, url, page: '/videos/' + id }))
+  return {
+    'films.json': JSON.stringify({ name: 'Launch Videos', description: about(films.length), count: films.length, films: list }, null, 2),
+    'llms.txt': `# Launch Videos\n\n> ${about(films.length)}\n\n## Films\n\n` + list.map(film => `- [${film.name}](${film.url}) (${film.number}, by ${film.by}): ${film.note} Type: ${film.types.join(', ')}. ${film.date}. Page: ${film.page}`).join('\n') + '\n',
+    'ai.html': `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Launch Videos, for machines</title><meta name="theme-color" content="#11100f"><style>
+body{margin:0 auto;max-width:720px;padding:32px 20px 96px;background:#11100f;color:#f2efe8;font:16px/1.6 -apple-system,BlinkMacSystemFont,Inter,sans-serif;color-scheme:dark}
+h1{font-size:24px;line-height:1.3;margin:0 0 16px}h2{font-size:18px;margin:48px 0 0}h3{font-size:16px;margin:32px 0 4px}p{margin:0 0 12px}.meta{color:#b3aea6;font-size:14px}a{color:#f08266;text-underline-offset:3px}
+</style></head><body><h1>Launch Videos</h1><p>${about(films.length)}</p><p>The same list as Markdown: <a href="/llms.txt">llms.txt</a>. As JSON: <a href="/films.json">films.json</a>. For people: <a href="/">the wall</a>.</p><h2>Films</h2>${list.map(film => `<h3>${film.number}: <a href="${escape(film.url)}">${escape(film.name)}</a></h3><p>${escape(film.note)}</p><p class="meta">By ${escape(film.by)}. Type: ${escape(film.types.join(', '))}. ${film.date}. <a href="${film.page}">Its page</a></p>`).join('')}</body></html>`,
+  }
+}

@@ -9,9 +9,9 @@ if (cloudBuild) {
     if (source.url.startsWith('/media/')) delete playbackSources[id]
   }
 }
-import { nativePlaybackSource, isApifyRecordSource } from './scripts/playback-source.mjs'
+import { playback } from './scripts/playback-source.mjs'
 
-const videos = (cloudBuild || liveVideos.length ? liveVideos : fixtures).filter(video => !video.excludedFromCatalog)
+const videos = (cloudBuild || liveVideos.length ? liveVideos : fixtures).filter(video => !video.excludedFromCatalog && playback(video, playbackSources))
 const routes = cloudBuild ? liveVideos.filter(video => !video.excludedFromCatalog) : [...liveVideos, ...fixtures]
 
 const catalog = document.querySelector('#catalog')
@@ -25,10 +25,7 @@ const template = document.querySelector('#preview')
 let category = 'All'
 let catalogScroll = 0
 let catalogFocus = null
-let playableOnly = true
 let activeMediaRequest = 0
-let activeMediaFetch = null
-let activeMediaObject = null
 
 function videoPath(video) {
   return '/videos/' + video.id
@@ -94,39 +91,25 @@ function renderCatalog() {
   for (const button of filters.children) {
     button.setAttribute('aria-pressed', button.textContent === category)
   }
-  const results = videos.filter(video => (category === 'All' || video.categories.includes(category)) && (!playableOnly || nativePlaybackSource(video, playbackSources)))
-  const nativeCount = videos.filter(video => nativePlaybackSource(video, playbackSources)).length
-  document.querySelector('#playable-only').setAttribute('aria-pressed', String(playableOnly))
-  document.querySelector('#playable-only').textContent = `Playable only (${nativeCount})`
+  const results = videos.filter(video => (category === 'All' || video.categories.includes(category)))
   if (sort.value === 'Oldest') results.reverse()
   list.replaceChildren(...results.map(preview))
   status.textContent = results.length + ' videos'
   const empty = document.querySelector('.catalog-empty')
   empty.hidden = Boolean(results.length)
-  empty.querySelector('p').textContent = playableOnly ? 'No playable videos in this category.' : 'No videos in this category.'
-  empty.querySelector('button').hidden = !playableOnly
+  empty.querySelector('p').textContent = 'No videos in this category yet.'
   layout(list)
 }
 
 function relatedVideos(video) {
   const others = videos.filter(item => item.id !== video.id)
-  const playable = others.filter(item => nativePlaybackSource(item, playbackSources))
-  const available = playable.length ? playable : others
-  const matches = available.filter(item => item.categories.some(tag => video.categories.includes(tag)))
-  const remaining = available.filter(item => !matches.includes(item))
+  const matches = others.filter(item => item.categories.some(tag => video.categories.includes(tag)))
+  const remaining = others.filter(item => !matches.includes(item))
   return [...matches, ...remaining].slice(0, 4)
-}
-
-function releaseMediaObject() {
-  activeMediaFetch?.abort()
-  activeMediaFetch = null
-  if (activeMediaObject) URL.revokeObjectURL(activeMediaObject)
-  activeMediaObject = null
 }
 
 function resetPlayer() {
   activeMediaRequest++
-  releaseMediaObject()
   const media = detail.querySelector('video')
   media.pause()
   media.onerror = null
@@ -135,15 +118,31 @@ function resetPlayer() {
   media.load()
   media.hidden = true
   media.controls = false
+  detail.querySelector('.detail-embed')?.remove()
   detail.querySelector('.detail-poster').hidden = false
   const retry = detail.querySelector('.play-video')
   retry.hidden = true
   retry.onclick = null
 }
 
+// X and YouTube supply their own video-only players, sized by our frame.
+function connectEmbed(video, url) {
+  const frame = document.createElement('iframe')
+  frame.className = 'detail-embed'
+  frame.title = video.title + ' video'
+  frame.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture'
+  frame.allowFullscreen = true
+  frame.referrerPolicy = 'strict-origin-when-cross-origin'
+  frame.src = url
+  // Our thumbnail stays in place until the platform's player is ready.
+  const poster = detail.querySelector('.detail-poster')
+  poster.hidden = false
+  frame.onload = () => frame.classList.add('ready')
+  detail.querySelector('.detail-media').append(frame)
+}
+
 function connectPlayer(video, sourceUrl) {
   const request = ++activeMediaRequest
-  releaseMediaObject()
   const media = detail.querySelector('video')
   const poster = detail.querySelector('.detail-poster')
   const note = detail.querySelector('.playback-note')
@@ -154,56 +153,19 @@ function connectPlayer(video, sourceUrl) {
   media.hidden = false
   media.controls = true
   media.poster = posterPath(video)
-  const fail = () => {
+  media.onerror = () => {
     if (request !== activeMediaRequest) return
-    releaseMediaObject()
-    media.pause()
-    media.onerror = null
-    media.onloadedmetadata = null
-    media.removeAttribute('src')
-    media.load()
-    media.hidden = true
-    media.controls = false
-    poster.hidden = false
+    resetPlayer()
     note.textContent = 'Video could not be loaded. Try again or open the original source.'
     note.hidden = false
     retry.hidden = false
     retry.onclick = () => connectPlayer(video, sourceUrl)
   }
-  media.onerror = fail
   media.onloadedmetadata = () => {
     if (request !== activeMediaRequest || !media.videoWidth || !media.videoHeight) return
     setPlayerAspect(media.videoWidth, media.videoHeight)
   }
-  if (!isApifyRecordSource(sourceUrl)) {
-    media.src = sourceUrl
-    return
-  }
-
-  media.controls = false
-  note.hidden = false
-  note.textContent = 'Loading video…'
-  const controller = new AbortController()
-  activeMediaFetch = controller
-  const timeout = setTimeout(() => controller.abort(), 90_000)
-  fetch(sourceUrl, { credentials: 'omit', signal: controller.signal })
-    .then(response => {
-      if (!response.ok) throw new Error('Video unavailable')
-      return response.blob()
-    })
-    .then(blob => {
-      if (request !== activeMediaRequest) return
-      if (!blob.size || blob.type !== 'video/mp4') throw new Error('Invalid video file')
-      activeMediaObject = URL.createObjectURL(blob)
-      media.controls = true
-      media.src = activeMediaObject
-      note.hidden = true
-    })
-    .catch(fail)
-    .finally(() => {
-      clearTimeout(timeout)
-      if (activeMediaFetch === controller) activeMediaFetch = null
-    })
+  media.src = sourceUrl
 }
 
 function setPlayerAspect(width, height) {
@@ -219,35 +181,39 @@ function renderDetail(video) {
   media.setAttribute('aria-label', video.title)
   const poster = detail.querySelector('.detail-poster')
   poster.src = posterPath(video)
-  setPlayerAspect(video.width, video.height)
   const notice = detail.querySelector('.preview-notice')
   const note = detail.querySelector('.playback-note')
   const metadata = detail.querySelector('.detail-metadata')
   const source = detail.querySelector('.detail-source')
   const description = detail.querySelector('.detail-description')
-  const playableSource = nativePlaybackSource(video, playbackSources)
+  const player = playback(video, playbackSources)
+  // X's player shows tall films inside a square.
+  const square = player?.type === 'embed' && video.source === 'x' && video.height > video.width
+  setPlayerAspect(square ? 1 : video.width, square ? 1 : video.height)
   const youtube = video.source === 'youtube'
-  notice.hidden = Boolean(playableSource)
-  note.hidden = Boolean(playableSource)
+  notice.hidden = Boolean(player)
+  note.hidden = Boolean(player)
   note.textContent = video.sourceUrl ? 'In-page playback is unavailable. Watch this video at its original source.' : 'Video preview. Playback will be available when a video source is connected.'
-  if (playableSource) connectPlayer(video, playableSource)
+  if (player?.type === 'native') connectPlayer(video, player.url)
+  else if (player) connectEmbed(video, player.url)
   metadata.hidden = !video.author
   source.hidden = !video.sourceUrl
   description.hidden = !video.description
   if (video.author) {
-    const date = new Intl.DateTimeFormat(undefined, {dateStyle:'medium'}).format(new Date(video.publishedAt))
+    const date = new Intl.DateTimeFormat(undefined, video.dateApproximate ? {year:'numeric'} : {dateStyle:'medium'}).format(new Date(video.publishedAt))
     const parts = [video.author.name, date]
     if (Number.isFinite(video.duration) && video.duration > 0) parts.push(Math.floor(video.duration / 60) + ':' + String(video.duration % 60).padStart(2,'0'))
     metadata.textContent = parts.join(' · ')
   }
   if (video.sourceUrl) {
     source.href = video.sourceUrl
-    source.firstChild.textContent = youtube ? 'Watch on YouTube ' : video.source === 'x' ? 'View original post on X ' : 'View original video '
+    source.firstChild.textContent = youtube ? 'Watch on YouTube ' : video.source === 'x' ? 'View original post on X ' : video.startup ? 'Visit startup’s site ' : 'View original video '
   }
   description.textContent = video.description?.replace(/https?:\/\/t\.co\/\S+/g,'').trim() || ''
   const creatorSource = detail.querySelector('.detail-video-source')
-  const independentSource = playbackSources[video.id]?.sourceUrl
+  const independentSource = playbackSources[video.id]?.sourceUrl || video.launchPostUrl
   creatorSource.hidden = !independentSource
+  creatorSource.textContent = video.launchPostUrl ? 'View launch post on X' : 'Creator’s video source'
   if (independentSource) creatorSource.href = independentSource
   const license = detail.querySelector('.detail-license:not(.detail-video-source)')
   license.hidden = !video.licenseUrl
@@ -299,7 +265,7 @@ document.addEventListener('click', event => {
   showRoute({ focus: true })
 })
 
-for (const name of ['All', 'AI', 'Developer', 'Design', 'Productivity', 'Consumer', 'Hardware']) {
+for (const name of ['All', 'AI', 'Developer', 'Design', 'Productivity', 'Consumer', 'Hardware', 'iOS', 'Founder-led']) {
   const button = document.createElement('button')
   button.textContent = name
   button.onclick = () => {
@@ -308,8 +274,6 @@ for (const name of ['All', 'AI', 'Developer', 'Design', 'Productivity', 'Consume
   }
   filters.append(button)
 }
-document.querySelector('#playable-only').onclick = () => { playableOnly = !playableOnly; renderCatalog() }
-document.querySelector('.catalog-empty button').onclick = () => { playableOnly = false; renderCatalog() }
 sort.onchange = renderCatalog
 renderCatalog()
 history.scrollRestoration = 'manual'

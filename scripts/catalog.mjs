@@ -1,7 +1,7 @@
 import { readFile, writeFile, rename } from 'node:fs/promises'
 import { creatorLinks } from './creator-links.mjs'
 
-export const categories = ['AI', 'Developer', 'Design', 'Productivity', 'Consumer', 'Hardware']
+export const categories = ['AI', 'Developer', 'Design', 'Productivity', 'Consumer', 'Hardware', 'iOS', 'Founder-led']
 const catalogPath = new URL('../live-videos.json', import.meta.url)
 
 function xMediaUrl(value, host) {
