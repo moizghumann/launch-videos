@@ -1,7 +1,7 @@
 import fixtures from './videos.json'
 import liveVideos from './live-videos.json'
 import playbackSources from './playback-sources.json'
-import { configuredPlaybackSource } from './scripts/playback-source.mjs'
+import { nativePlaybackSource } from './scripts/playback-source.mjs'
 
 const videos = liveVideos.length ? liveVideos : fixtures
 const routes = [...liveVideos, ...fixtures]
@@ -17,8 +17,8 @@ const template = document.querySelector('#preview')
 let category = 'All'
 let catalogScroll = 0
 let catalogFocus = null
-let embedRequest = 0
-let widgetPromise
+let playableOnly = true
+let activeMediaRequest = 0
 
 function videoPath(video) {
   return '/videos/' + video.id
@@ -84,161 +84,82 @@ function renderCatalog() {
   for (const button of filters.children) {
     button.setAttribute('aria-pressed', button.textContent === category)
   }
-  const results = videos.filter(video => category === 'All' || video.categories.includes(category))
+  const results = videos.filter(video => (category === 'All' || video.categories.includes(category)) && (!playableOnly || nativePlaybackSource(video, playbackSources)))
+  const nativeCount = videos.filter(video => nativePlaybackSource(video, playbackSources)).length
+  document.querySelector('#playable-only').setAttribute('aria-pressed', String(playableOnly))
+  document.querySelector('#playable-only').textContent = `Playable only (${nativeCount})`
   if (sort.value === 'Oldest') results.reverse()
   list.replaceChildren(...results.map(preview))
   status.textContent = results.length + ' videos'
+  const empty = document.querySelector('.catalog-empty')
+  empty.hidden = Boolean(results.length)
+  empty.querySelector('p').textContent = playableOnly ? 'No playable videos in this category.' : 'No videos in this category.'
+  empty.querySelector('button').hidden = !playableOnly
   layout(list)
 }
 
 function relatedVideos(video) {
   const others = videos.filter(item => item.id !== video.id)
-  const matches = others.filter(item => item.categories.some(tag => video.categories.includes(tag)))
-  const remaining = others.filter(item => !matches.includes(item))
+  const playable = others.filter(item => nativePlaybackSource(item, playbackSources))
+  const available = playable.length ? playable : others
+  const matches = available.filter(item => item.categories.some(tag => video.categories.includes(tag)))
+  const remaining = available.filter(item => !matches.includes(item))
   return [...matches, ...remaining].slice(0, 4)
 }
 
-function loadXVideoWidget() {
-  if (window.twttr?.widgets?.createVideo) return Promise.resolve(window.twttr.widgets)
-  if (!widgetPromise) {
-    widgetPromise = new Promise((resolve, reject) => {
-      const script = document.createElement('script')
-      script.src = 'https://platform.x.com/widgets.js'
-      script.async = true
-      const timer = setTimeout(() => reject(new Error('Video player request timed out')), 12000)
-      script.onload = () => {
-        clearTimeout(timer)
-        if (window.twttr?.widgets?.createVideo) resolve(window.twttr.widgets)
-        else reject(new Error('Video player unavailable'))
-      }
-      script.onerror = () => { clearTimeout(timer); reject(new Error('Video player unavailable')) }
-      document.head.append(script)
-    }).catch(error => { widgetPromise = undefined; throw error })
-  }
-  return widgetPromise
-}
-
-async function playXVideo(video) {
-  const request = ++embedRequest
-  const media = detail.querySelector('video')
-  const embed = detail.querySelector('.x-embed')
-  const button = detail.querySelector('.play-video')
-  const note = detail.querySelector('.playback-note')
-  button.disabled = true
-  note.hidden = false
-  note.textContent = 'Loading video…'
-  let timer
-  try {
-    const widgets = await loadXVideoWidget()
-    if (request !== embedRequest) return
-    const container = document.createElement('div')
-    container.className = 'x-video-container'
-    embed.replaceChildren(container)
-    embed.classList.add('video-only-embed')
-    embed.hidden = false
-    const result = await Promise.race([
-      widgets.createVideo(video.id.slice(2), container, { align:'center', status:'hidden', dnt:true, width:Math.min(550, Math.round(embed.getBoundingClientRect().width)), mediaMaxWidth:560 }),
-      new Promise((_,reject) => { timer = setTimeout(() => reject(new Error('Video unavailable')),12000) }),
-    ])
-    if (request !== embedRequest) return
-    if (!result) throw new Error('Video unavailable')
-    media.hidden = true
-    embed.classList.add('video-embed-loaded')
-    button.hidden = true
-    note.hidden = true
-  } catch {
-    if (request !== embedRequest) return
-    embed.replaceChildren()
-    embed.hidden = true
-    embed.classList.remove('video-only-embed', 'video-embed-loaded')
-    media.hidden = false
-    handlePlaybackFailure()
-  } finally { clearTimeout(timer) }
-}
-
-function playYouTube(video) {
-  const embed = detail.querySelector('.x-embed')
-  const iframe = document.createElement('iframe')
-  iframe.src = 'https://www.youtube.com/embed/' + video.id.slice(3) + '?autoplay=1'
-  iframe.title = video.title + ' – YouTube video player'
-  iframe.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture'
-  iframe.allowFullscreen = true
-  embed.replaceChildren(iframe)
-  embed.classList.add('youtube-embed')
-  embed.hidden = false
-  detail.querySelector('video').hidden = true
-  detail.querySelector('.play-video').hidden = true
-  detail.querySelector('.playback-note').hidden = true
-  iframe.focus()
-}
-
-async function playVideo(video, sourceUrl = video.videoUrl) {
-  const media = detail.querySelector('video')
-  const button = detail.querySelector('.play-video')
-  const note = detail.querySelector('.playback-note')
-  const request = ++embedRequest
-  button.disabled = true
-  note.hidden = false
-  note.textContent = 'Loading video…'
-  media.controls = true
-  media.src = sourceUrl
-  let timer
-  try {
-    await Promise.race([
-      media.play(),
-      new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('Video request timed out')),8000)}),
-    ])
-    if (request !== embedRequest) return
-    button.hidden = true
-    note.hidden = true
-    media.onerror = () => {
-      if(request === embedRequest) {
-        media.pause()
-        media.removeAttribute('src')
-        media.load()
-        media.controls = false
-        handlePlaybackFailure()
-      }
-    }
-  } catch {
-    if (request !== embedRequest) return
-    media.pause()
-    media.onerror = null
-    media.removeAttribute('src')
-    media.load()
-    media.controls = false
-    await handlePlaybackFailure()
-  } finally {
-    clearTimeout(timer)
-  }
-}
-
-function handlePlaybackFailure() {
-  const button = detail.querySelector('.play-video')
-  const note = detail.querySelector('.playback-note')
-  button.disabled = false
-  button.hidden = false
-  note.hidden = false
-  note.textContent = 'This video is unavailable for in-page playback. Try again or watch it from the original source.'
-}
-
 function resetPlayer() {
-  embedRequest++
+  activeMediaRequest++
   const media = detail.querySelector('video')
   media.pause()
   media.onerror = null
+  media.onloadedmetadata = null
   media.removeAttribute('src')
   media.load()
+  media.hidden = true
   media.controls = false
+  detail.querySelector('.detail-poster').hidden = false
+  const retry = detail.querySelector('.play-video')
+  retry.hidden = true
+  retry.onclick = null
+}
+
+function connectPlayer(video, sourceUrl) {
+  const request = ++activeMediaRequest
+  const media = detail.querySelector('video')
+  const poster = detail.querySelector('.detail-poster')
+  const note = detail.querySelector('.playback-note')
+  const retry = detail.querySelector('.play-video')
+  retry.hidden = true
+  note.hidden = true
+  poster.hidden = true
   media.hidden = false
-  const embed = detail.querySelector('.x-embed')
-  embed.replaceChildren()
-  embed.classList.remove('youtube-embed', 'video-only-embed', 'video-embed-loaded')
-  embed.hidden = true
-  const button = detail.querySelector('.play-video')
-  button.disabled = false
-  button.hidden = true
-  button.onclick = null
+  media.controls = true
+  media.poster = posterPath(video)
+  media.onerror = () => {
+    if (request !== activeMediaRequest) return
+    media.pause()
+    media.onerror = null
+    media.onloadedmetadata = null
+    media.removeAttribute('src')
+    media.load()
+    media.hidden = true
+    media.controls = false
+    poster.hidden = false
+    note.textContent = 'Video could not be loaded. Try again or open the original source.'
+    note.hidden = false
+    retry.hidden = false
+    retry.onclick = () => connectPlayer(video, sourceUrl)
+  }
+  media.onloadedmetadata = () => {
+    if (request !== activeMediaRequest || !media.videoWidth || !media.videoHeight) return
+    setPlayerAspect(media.videoWidth, media.videoHeight)
+  }
+  media.src = sourceUrl
+}
+
+function setPlayerAspect(width, height) {
+  const ratio = Number.isFinite(width / height) && width > 0 && height > 0 ? width / height : 16 / 9
+  detail.querySelector('.detail-media').style.setProperty('--detail-ratio', String(ratio))
 }
 
 function renderDetail(video) {
@@ -246,27 +167,21 @@ function renderDetail(video) {
   const media = detail.querySelector('video')
   title.textContent = video.title
   resetPlayer()
-  media.controls = false
-  media.poster = posterPath(video)
   media.setAttribute('aria-label', video.title)
-  media.closest('.detail-media').classList.toggle('square-media', Boolean(video.square))
+  const poster = detail.querySelector('.detail-poster')
+  poster.src = posterPath(video)
+  setPlayerAspect(video.width, video.height)
   const notice = detail.querySelector('.preview-notice')
   const note = detail.querySelector('.playback-note')
   const metadata = detail.querySelector('.detail-metadata')
   const source = detail.querySelector('.detail-source')
   const description = detail.querySelector('.detail-description')
-  const play = detail.querySelector('.play-video')
-  const directSource = configuredPlaybackSource(video, playbackSources)
-  const playableSource = directSource || video.videoUrl
-  const youtube = video.source === 'youtube' && /^yt-[\w-]{11}$/.test(video.id)
-  const canPlay = Boolean(playableSource || youtube)
-  play.hidden = !canPlay
-  if (directSource) play.onclick = () => playVideo(video, directSource)
-  else if (video.source === 'x') play.onclick = () => playXVideo(video)
-  else if (playableSource) play.onclick = () => playVideo(video, playableSource)
-  else if (youtube) play.onclick = () => playYouTube(video)
-  notice.hidden = canPlay
-  note.hidden = canPlay
+  const playableSource = nativePlaybackSource(video, playbackSources)
+  const youtube = video.source === 'youtube'
+  notice.hidden = Boolean(playableSource)
+  note.hidden = Boolean(playableSource)
+  note.textContent = video.sourceUrl ? 'In-page playback is unavailable. Watch this video at its original source.' : 'Video preview. Playback will be available when a video source is connected.'
+  if (playableSource) connectPlayer(video, playableSource)
   metadata.hidden = !video.author
   source.hidden = !video.sourceUrl
   description.hidden = !video.description
@@ -281,10 +196,13 @@ function renderDetail(video) {
     source.firstChild.textContent = youtube ? 'Watch on YouTube ' : video.source === 'x' ? 'View original post on X ' : 'View original video '
   }
   description.textContent = video.description?.replace(/https?:\/\/t\.co\/\S+/g,'').trim() || ''
-  const license = detail.querySelector('.detail-license')
+  const creatorSource = detail.querySelector('.detail-video-source')
+  const independentSource = playbackSources[video.id]?.sourceUrl
+  creatorSource.hidden = !independentSource
+  if (independentSource) creatorSource.href = independentSource
+  const license = detail.querySelector('.detail-license:not(.detail-video-source)')
   license.hidden = !video.licenseUrl
   if (video.licenseUrl) license.href = video.licenseUrl
-  note.textContent = 'Playback will be available when the video source is connected.'
   renderBadges(video, detail.querySelector('.detail-brands'))
   const categories = video.categories.map(category => {
     const tag = document.createElement('span')
@@ -295,7 +213,6 @@ function renderDetail(video) {
   detail.querySelector('.detail-categories').replaceChildren(...categories)
   relatedList.replaceChildren(...relatedVideos(video).map(preview))
   layout(relatedList)
-  if (video.source === 'x' && !directSource) playXVideo(video)
 }
 
 function showRoute({ focus = false } = {}) {
@@ -342,6 +259,8 @@ for (const name of ['All', 'AI', 'Developer', 'Design', 'Productivity', 'Consume
   }
   filters.append(button)
 }
+document.querySelector('#playable-only').onclick = () => { playableOnly = !playableOnly; renderCatalog() }
+document.querySelector('.catalog-empty button').onclick = () => { playableOnly = false; renderCatalog() }
 sort.onchange = renderCatalog
 renderCatalog()
 history.scrollRestoration = 'manual'

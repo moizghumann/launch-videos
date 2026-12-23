@@ -16,6 +16,7 @@
       </header>
       <div class="toolbar">
         <div class="filters" role="group" aria-label="Filter by category"></div>
+        <button id="playable-only" type="button" aria-pressed="true">Playable</button>
         <label class="sort">
           <span class="sr-only">Sort videos</span>
           <select>
@@ -26,6 +27,7 @@
         </label>
       </div>
       <div role="status" class="sr-only"></div>
+      <div class="catalog-empty" hidden><p></p><button type="button">Show all videos</button></div>
       <ul aria-label="Launch videos"></ul>
     </main>
     <main id="detail" hidden>
@@ -38,9 +40,9 @@
       <div class="detail-content">
         <section class="detail-feature" aria-labelledby="video-title">
           <div class="detail-media">
-            <video class="detail-video" preload="none" playsinline aria-label="Launch video"></video>
-            <button class="play-video" type="button" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5l12 7-12 7Z" fill="currentColor" stroke="none"/></svg><span class="sr-only">Play video</span></button>
-            <div class="x-embed" hidden></div>
+            <img class="detail-poster" alt="" hidden>
+            <video class="detail-video" preload="metadata" playsinline aria-label="Launch video" hidden></video>
+            <button class="play-video" type="button" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5l12 7-12 7Z" fill="currentColor" stroke="none"/></svg><span class="sr-only">Retry video</span></button>
             <div class="preview-notice">
               <svg aria-hidden="true" viewBox="0 0 20 20"><path d="m7 5 8 5-8 5V5Z" fill="currentColor" stroke="none"/></svg>
               Video preview
@@ -52,6 +54,7 @@
             <p class="detail-metadata" hidden></p>
             <p class="detail-description" hidden></p>
             <p class="playback-note" role="status">Playback will be available when the video source is connected.</p>
+            <a class="detail-video-source detail-license" target="_blank" rel="noopener noreferrer" hidden>Creator’s video source</a>
             <a class="detail-license" target="_blank" rel="noopener noreferrer" hidden>View media license</a>
             <div class="detail-categories"></div>
             <a class="detail-source" target="_blank" rel="noopener noreferrer" hidden>View original post on X <span aria-hidden="true">↗</span></a>

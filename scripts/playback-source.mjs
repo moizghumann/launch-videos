@@ -9,3 +9,8 @@ export function configuredPlaybackSource(video, sources) {
   } catch {}
   return null
 }
+
+// Native playback is limited to independently configured media or an official creator file.
+export function nativePlaybackSource(video, sources) {
+  return configuredPlaybackSource(video, sources) || (video.source === 'creator' && video.videoUrl ? configuredPlaybackSource(video, { [video.id]: { url: video.videoUrl } }) : null)
+}

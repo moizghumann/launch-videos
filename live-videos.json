@@ -293,6 +293,30 @@
     "classification": "reviewed"
   },
   {
+    "id": "creator-framer-carousel-effect",
+    "source": "creator",
+    "sourceUrl": "https://www.framer.com/updates/carousel-effect",
+    "title": "Framer Carousel Effect",
+    "description": "Framer introduces carousel and slideshow interactions directly in the canvas. Official product demo.",
+    "categories": [
+      "Design"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Framer",
+      "handle": "framer",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/2001241755329376257/sVbl4dmW_400x400.jpg"
+    },
+    "posterUrl": "https://framerusercontent.com/images/9ABuRh7sHozOYXEJP7OHbD0G0.webp?width=2048&height=1150",
+    "videoUrl": "https://framerusercontent.com/assets/3qPEAhMqUbwIVeflziSUgch6ag.mp4",
+    "duration": 7,
+    "width": 1920,
+    "height": 1078,
+    "square": false,
+    "publishedAt": "2026-12-03T00:00:00.000Z",
+    "classification": "reviewed"
+  },
+  {
     "id": "x-2127810930700386391",
     "source": "x",
     "sourceUrl": "https://x.com/NotionHQ/status/2127810930700386391",
@@ -915,6 +939,32 @@
     "classification": "rules"
   },
   {
+    "id": "creator-linear-slack-github-loops",
+    "source": "creator",
+    "sourceUrl": "https://linear.app/changelog/2026-10-22-slack-and-github-loops",
+    "title": "Linear Loops — Slack and GitHub triggers",
+    "description": "New triggers, reusable templates and reasoning settings for Linear Loops. Official changelog video.",
+    "categories": [
+      "AI",
+      "Developer",
+      "Productivity"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Linear",
+      "handle": "linear",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1882353118530224128/l8meBvMg_400x400.jpg"
+    },
+    "posterUrl": "https://webassets.linear.app/images/ornj730p/production/2de4d32335588139d6e122a64b89bed3e2ff9076-1920x1080.png?q=95&auto=format&dpr=2",
+    "videoUrl": "https://webassets.linear.app/files/ornj730p/production/9e1278d821662e7bea1b814dc3cbb89f28671943.mp4",
+    "duration": 30,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-10-22T00:00:00.000Z",
+    "classification": "reviewed"
+  },
+  {
     "id": "x-2112269722075242887",
     "source": "x",
     "sourceUrl": "https://x.com/NotionHQ/status/2112269722075242887",
@@ -1363,6 +1413,31 @@
     "classification": "reviewed"
   },
   {
+    "id": "creator-linear-product-loops",
+    "source": "creator",
+    "sourceUrl": "https://linear.app/changelog/2026-09-14-loops-for-product-management",
+    "title": "Linear Loops for product management",
+    "description": "Linear Loops can respond to activity across projects and initiatives, and update documents and Slack. Official changelog video.",
+    "categories": [
+      "AI",
+      "Productivity"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Linear",
+      "handle": "linear",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1882353118530224128/l8meBvMg_400x400.jpg"
+    },
+    "posterUrl": "https://webassets.linear.app/images/ornj730p/production/b3ef54a4552ef1ca313902a05ffba24c609bf33e-3840x2160.jpg?q=95&auto=format&dpr=2",
+    "videoUrl": "https://webassets.linear.app/files/ornj730p/production/80f59b063433c661b3aeae3f613f0cf2a58d3a35.mp4",
+    "duration": 28,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-09-14T00:00:00.000Z",
+    "classification": "reviewed"
+  },
+  {
     "id": "x-2098162488013455784",
     "source": "x",
     "sourceUrl": "https://x.com/build/status/2098162488013455784",
@@ -1557,6 +1632,31 @@
     "height": 2160,
     "square": false,
     "publishedAt": "2026-08-25T15:10:24.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "creator-linear-coding-environments",
+    "source": "creator",
+    "sourceUrl": "https://linear.app/changelog/2026-08-20-coding-environments",
+    "title": "Linear coding sessions — environments and browser use",
+    "description": "Linear Agent can set up and test code in a running environment. Official product update video.",
+    "categories": [
+      "AI",
+      "Developer"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Linear",
+      "handle": "linear",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1882353118530224128/l8meBvMg_400x400.jpg"
+    },
+    "posterUrl": "https://webassets.linear.app/images/ornj730p/production/f7ae17745a2aae2e14f3cc80a4aaa72fe3633c44-1200x800.png?q=95&auto=format&dpr=2",
+    "videoUrl": "https://webassets.linear.app/files/ornj730p/production/3922f252288414570e31823dbfc947723a2e59a2.mp4",
+    "duration": 17,
+    "width": 1920,
+    "height": 1440,
+    "square": false,
+    "publishedAt": "2026-08-20T00:00:00.000Z",
     "classification": "reviewed"
   },
   {
@@ -1782,6 +1882,31 @@
     "height": 2160,
     "square": false,
     "publishedAt": "2026-07-20T15:53:34.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "creator-linear-loops-workflow-demo",
+    "source": "creator",
+    "sourceUrl": "https://linear.app/changelog/2026-07-20-introducing-loops",
+    "title": "Linear Loops — workflow demonstration",
+    "description": "A second product demonstration published in the Linear Loops launch announcement.",
+    "categories": [
+      "AI",
+      "Productivity"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Linear",
+      "handle": "linear",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1882353118530224128/l8meBvMg_400x400.jpg"
+    },
+    "posterUrl": "https://webassets.linear.app/images/ornj730p/production/f7b4a24a414f8ff6513a45f85978e48684cb3c10-1920x1080.jpg?q=95&auto=format&dpr=2",
+    "videoUrl": "https://webassets.linear.app/files/ornj730p/production/7eea0fd4bd8d2f019cb4f846cdb4b57ac444e1a4.mp4",
+    "duration": 29,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-07-20T00:00:00.000Z",
     "classification": "reviewed"
   },
   {
@@ -3096,8 +3221,8 @@
     },
     "posterUrl": "https://video.blender.org/lazy-static/thumbnails/54d6fd2e-5501-4c20-b446-0cf9fb2ed16f.jpg",
     "duration": 100,
-    "width": 1920,
-    "height": 1080,
+    "width": 1280,
+    "height": 720,
     "square": false,
     "publishedAt": "2024-07-17T00:49:03.945Z",
     "classification": "reviewed",
