@@ -5,7 +5,7 @@ import creatorSources from './creator-playback-sources.json'
 const playbackSources = { ...creatorSources, ...configuredSources }
 import { nativePlaybackSource } from './scripts/playback-source.mjs'
 
-const videos = liveVideos.length ? liveVideos : fixtures
+const videos = (liveVideos.length ? liveVideos : fixtures).filter(video => !video.excludedFromCatalog)
 const routes = [...liveVideos, ...fixtures]
 
 const catalog = document.querySelector('#catalog')

@@ -55,6 +55,8 @@ This source provides native in-page playback. The source plays in the existing n
 
 ## YouTube discovery
 
+While playback coverage is being resolved, the local schedule has `CATALOG_DISCOVERY_PAUSED=1` in `.env.local`. The sync continues processing existing media and creator source matches. Explicit `npm run sync -- --discover` resumes discovery for a single run. Discovery screens for genuine launches and rejects feature demos, roundups, routine updates and integration announcements. Ten previously collected non-launch entries are excluded from catalog browsing while their original records remain stored.
+
 The scheduled sync also polls the public YouTube Atom feeds for 25 verified product and technology channels, including OpenAI, Figma, Anthropic, Framer, Linear, Notion, Raycast, ElevenLabs, and Google DeepMind. Set `YOUTUBE_CHANNEL_IDS` to a comma-separated list of official channel IDs in `.env.local` to customize the feed. `npm run youtube:sync` runs discovery independently. YouTube records retain source attribution and are visible in the full catalog; native playback requires a separately authorized file. Atom feeds omit video duration, so this field is left blank. Feed failures leave the catalog intact. The expanded feed scan returned 27 launch records, adding 22 to the catalog without paid API usage.
 
 ## Native media automation

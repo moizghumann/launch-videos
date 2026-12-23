@@ -1,7 +1,7 @@
 import { XMLParser } from 'fast-xml-parser'
 import { existsSync, realpathSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
-import { classify, mergeCatalog } from './catalog.mjs'
+import { classify, mergeCatalog, launchEligibility } from './catalog.mjs'
 
 // Public channel IDs, resolved and checked against each channel's displayed name.
 export const defaultChannels = [
@@ -47,9 +47,7 @@ export function parseFeed(xml, channel) {
     const name = String(entry.author?.name || feed.title || '').trim()
     if (!name) return []
     const video = { id:'yt-' + id, source:'youtube', sourceUrl:'https://www.youtube.com/watch?v=' + id, title, description: description || title, author:{ name, handle:name.toLowerCase().replace(/\W/g,'') }, posterUrl:'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg', duration:null, width:16, height:9, brands:[], square:false, publishedAt:publishedAt.toISOString() }
-    const launchTitle = /\b(introducing|announcing|launch(?:ing|ed)?|release(?:d)?|now available|what[’']s new|meet the new|new (?:model|feature|app|product))\b/i
-    const otherFormat = /\b(podcast|interview|tutorial|webinar|keynote|for beginners|case study|how to|livestream|behind the scenes)\b/i
-    if (!launchTitle.test(title) || otherFormat.test(title) || /^(how|why)\b/i.test(title)) return []
+    if (!launchEligibility(video)) return []
     const decision = classify({ ...video, description:title + '\n' + description }, true)
     return decision ? [{...video, categories:decision.categories, classification:'rules'}] : []
   })

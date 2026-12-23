@@ -20,7 +20,8 @@
       "AI",
       "Consumer"
     ],
-    "classification": "rules"
+    "classification": "rules",
+    "excludedFromCatalog": true
   },
   {
     "id": "x-2135390209458184644",
@@ -136,7 +137,8 @@
       "AI",
       "Developer"
     ],
-    "classification": "rules"
+    "classification": "rules",
+    "excludedFromCatalog": true
   },
   {
     "id": "x-2133618005741645871",
@@ -375,7 +377,8 @@
       "Design",
       "Productivity"
     ],
-    "classification": "rules"
+    "classification": "rules",
+    "excludedFromCatalog": true
   },
   {
     "id": "x-2132557293476823050",
@@ -669,7 +672,8 @@
     "categories": [
       "Consumer"
     ],
-    "classification": "rules"
+    "classification": "rules",
+    "excludedFromCatalog": true
   },
   {
     "id": "creator-framer-carousel-effect",
@@ -818,7 +822,8 @@
     "height": 1080,
     "square": false,
     "publishedAt": "2026-11-20T23:30:01.000Z",
-    "classification": "rules"
+    "classification": "rules",
+    "excludedFromCatalog": true
   },
   {
     "id": "x-2123914296673304790",
@@ -898,7 +903,8 @@
     "height": 2160,
     "square": false,
     "publishedAt": "2026-11-18T20:04:23.000Z",
-    "classification": "rules"
+    "classification": "rules",
+    "excludedFromCatalog": true
   },
   {
     "id": "yt-c7ZVocz4sag",
@@ -1050,7 +1056,8 @@
     "height": 2160,
     "square": false,
     "publishedAt": "2026-11-12T18:56:24.000Z",
-    "classification": "rules"
+    "classification": "rules",
+    "excludedFromCatalog": true
   },
   {
     "id": "x-2120910234550145337",
@@ -1334,7 +1341,8 @@
       "AI",
       "Design"
     ],
-    "classification": "rules"
+    "classification": "rules",
+    "excludedFromCatalog": true
   },
   {
     "id": "yt-2j1x68LOic4",
@@ -1560,7 +1568,8 @@
     "height": 1080,
     "square": false,
     "publishedAt": "2026-10-16T21:00:00.000Z",
-    "classification": "rules"
+    "classification": "rules",
+    "excludedFromCatalog": true
   },
   {
     "id": "x-2110793639727358422",
@@ -1760,7 +1769,8 @@
     "height": 720,
     "square": false,
     "publishedAt": "2026-09-30T15:31:41.000Z",
-    "classification": "rules"
+    "classification": "rules",
+    "excludedFromCatalog": true
   },
   {
     "id": "x-2104984504133918973",

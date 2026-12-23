@@ -33,33 +33,37 @@ catch (error) {
 }
 await lock.writeFile(String(process.pid))
 try {
-  await syncYouTube().catch(error => console.error('YouTube sync deferred:', error.message))
   await syncMedia().catch(error => console.error('Media sync deferred:', error.message))
-  console.log('Free-credit usage before sync:', await budget())
-  const backfill = process.argv.includes('--backfill')
-  const since = new Date(Date.now()-(backfill ? 90 : 7)*86400000).toISOString().slice(0,10)
-  const discovery = await startRun(ACTORS.lance,{searchQueries:launchQueries(since),sort:'latest',maxResults:backfill ? 140 : 19})
-  const run = await waitForRun(discovery.id)
-  const rows = await dataset(run)
-  const seen = await loadSeen()
-  const existing = new Set((await loadCatalog()).map(v=>v.id))
-  const ids = [...new Set(rows.filter(r=>r.success && /^\d{12,24}$/.test(r.tweetId??'') && !existing.has('x-'+r.tweetId) && !seen.has(r.tweetId)).map(r=>r.tweetId))]
-  if (!ids.length) console.log('No new candidate posts; existing catalog retained.')
-  else {
-    const lookup = await startRun(ACTORS.videoLookup,{tweets:ids,videoOnly:true,skipMissing:false,threadDepth:0})
-    const enriched = await dataset(await waitForRun(lookup.id))
-    const valid = enriched.map(normalize).filter(Boolean)
-    const classified = await classifyBatch(valid)
-    const accepted = classified.filter(r=>r.decision).map(({video,decision})=>({...video,...decision}))
-    const catalog = await mergeCatalog(accepted)
-    for (const result of enriched) {
-      const id = result.id || result.input
-      if (['OK','NO_VIDEO'].includes(result.status) && /^\d{12,24}$/.test(id??'')) seen.add(id)
+  if (process.env.CATALOG_DISCOVERY_PAUSED === '1' && !process.argv.includes('--discover')) {
+    console.log('Catalog discovery paused; syncing existing playback sources only.')
+  } else {
+    await syncYouTube().catch(error => console.error('YouTube sync deferred:', error.message))
+    console.log('Free-credit usage before sync:', await budget())
+    const backfill = process.argv.includes('--backfill')
+    const since = new Date(Date.now()-(backfill ? 90 : 7)*86400000).toISOString().slice(0,10)
+    const discovery = await startRun(ACTORS.lance,{searchQueries:launchQueries(since),sort:'latest',maxResults:backfill ? 140 : 19})
+    const run = await waitForRun(discovery.id)
+    const rows = await dataset(run)
+    const seen = await loadSeen()
+    const existing = new Set((await loadCatalog()).map(v=>v.id))
+    const ids = [...new Set(rows.filter(r=>r.success && /^\d{12,24}$/.test(r.tweetId??'') && !existing.has('x-'+r.tweetId) && !seen.has(r.tweetId)).map(r=>r.tweetId))]
+    if (!ids.length) console.log('No new candidate posts; existing catalog retained.')
+    else {
+      const lookup = await startRun(ACTORS.videoLookup,{tweets:ids,videoOnly:true,skipMissing:false,threadDepth:0})
+      const enriched = await dataset(await waitForRun(lookup.id))
+      const valid = enriched.map(normalize).filter(Boolean)
+      const classified = await classifyBatch(valid)
+      const accepted = classified.filter(r=>r.decision).map(({video,decision})=>({...video,...decision}))
+      const catalog = await mergeCatalog(accepted)
+      for (const result of enriched) {
+        const id = result.id || result.input
+        if (['OK','NO_VIDEO'].includes(result.status) && /^\d{12,24}$/.test(id??'')) seen.add(id)
+      }
+      await saveSeen(seen)
+      console.log({discovered:rows.length,uniqueNew:ids.length,validVideos:valid.length,accepted:accepted.length,catalog:catalog.length})
     }
-    await saveSeen(seen)
-    console.log({discovered:rows.length,uniqueNew:ids.length,validVideos:valid.length,accepted:accepted.length,catalog:catalog.length})
+    console.log('Free-credit usage after sync:', await budget())
   }
-  console.log('Free-credit usage after sync:', await budget())
 } finally {
   await syncCreatorSources().catch(error => console.error('Creator source sync deferred:', error.message))
   await lock.close()

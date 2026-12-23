@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {normalize,classify,categories} from './catalog.mjs'
+import {normalize,classify,categories,launchEligibility} from './catalog.mjs'
 import {readFile} from 'node:fs/promises'
 
 test('the live catalog contains real, uniquely sourced launch records',async()=>{
@@ -44,4 +44,22 @@ test('local classifier excludes interviews, URL-only launch keywords and timesta
   assert.equal(classify({author,description:'What would you do?\n7:52 Introducing a topic'}),null)
   assert.equal(classify({author,description:'Introducing a new AI model.'}).title,'a new AI model')
   assert(classify({author,description:'Introducing our new design toolkit.'}).categories.includes('Design'))
+})
+
+test('discovery rejects weekly roundups, integration demos and routine feature announcements', () => {
+  const author = { name: 'Replit', handle: 'replit' }
+  for (const description of [
+    'This Week in Replit\nIntroducing Replit Missions.',
+    'Launch @GoogleAds with your Replit Agent.',
+    'Introducing our new integration.',
+    'Introducing our new creator program.',
+    'What’s new in the Webflow MCP',
+    'Introducing a new feature in Agent',
+  ]) {
+    const video = { author, description }
+    assert.equal(launchEligibility(video), false, description)
+    assert.equal(classify(video), null, description)
+  }
+  assert.equal(launchEligibility({ author, description: 'Introducing Replit Desktop, our new app.' }), true)
+  assert.equal(launchEligibility({ author, description: 'Introducing a new AI model.' }), true)
 })

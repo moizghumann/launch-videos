@@ -51,14 +51,24 @@ export function normalize(row) {
   }
 }
 
+// Discovery requires an actual launch announcement, with obvious demo and roundup formats excluded.
+export function launchEligibility(video) {
+  const text = String(video.description ?? '').replace(/https?:\/\/\S+/g, '')
+  const heading = [video.title, ...text.split(/\n/).map(line => line.trim()).filter(Boolean).slice(0, 2)].filter(Boolean).join(' ')
+  const exclusion = /\b(podcast|case stud(?:y|ies)|webinar|conference|early bird|interview|researchers? discuss|meet the people|meet the scientists|behind the scenes|we sat down|join us at|register now|tutorial|walkthrough|feature demo|product demo|this week in|what[’']s new|weekly (?:update|roundup)|roundup|changelog|how to|creator program)\b/i
+  const minorUpdate = /\b(new feature|new integration|new connector|now available (?:in|on|for)|rolling out|now supports?|now you can|launch (?:your|@)|with your agent)\b/i
+  const launch = /\b(introduc(?:ing|e)|launch(?:ing|ed)|announc(?:ing|e)|releas(?:ing|ed)|now available|generally available|new (?:model|app|product)|meet the new)\b/i
+  return launch.test(heading) && !exclusion.test(heading) && !minorUpdate.test(heading) &&
+    !/^(?:how|why)\b/i.test(heading) && !/(?:^|\n)\s*\d{1,2}:\d{2}\s/m.test(text)
+}
+
 // Local fallback when a free cloud model is unavailable. Only explicit announcements pass.
 export function classify(video, reviewed = false) {
   const text = video.description.replace(/https?:\/\/\S+/g, '')
   const lines = text.split(/\n/).map(line => line.trim()).filter(Boolean)
   const first = lines[0] ?? ''
-  const exclusion = /\b(podcast|case study|webinar|conference|early bird|interview|researchers? discuss|meet the people|meet the scientists|behind the scenes|we sat down|join us at|register now|meet @)\b/i
   const launch = /\b(introduc(?:ing|e)|launch(?:ing|ed)|announc(?:ing|e)|releas(?:ing|ed)|now available|generally available|now in beta|new (?:model|feature|product|app|way)|meet your|rolling out)\b/i
-  if (!reviewed && (!launch.test(lines.slice(0,2).join(' ')) || exclusion.test(text) || /(?:^|\n)\s*\d{1,2}:\d{2}\s/m.test(text))) return null
+  if (!reviewed && !launchEligibility(video)) return null
   const handle = video.author.handle.toLowerCase()
   const tags = new Set()
   if (/\b(ai|agent|model|claude|gpt|llm|machine learning)\b/i.test(text) || ['openai','anthropicai','perplexity_ai','build','cursor_ai','elevenlabsio','googledeepmind','runwayml'].includes(handle)) tags.add('AI')
