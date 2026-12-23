@@ -12,10 +12,10 @@ const root = fileURLToPath(new URL('../', import.meta.url))
 const inbox = join(root, 'media-inbox')
 const registry = join(root, 'playback-sources.json')
 
-export function mediaPlan(catalog, approved, sources = {}) {
+export function mediaPlan(catalog, approved, sources = {}, target = 'local') {
   return catalog.map(video => ({
     id: video.id,
-    status: sources[video.id] ? 'connected' : approved.has(video.id) ? 'ready' : 'awaiting-source',
+    status: sources[video.id] && !(target === 'r2' && approved.has(video.id) && sources[video.id].url.startsWith('/media/')) ? 'connected' : approved.has(video.id) ? 'ready' : 'awaiting-source',
     estimatedBytes: Math.ceil((video.duration || 0) * 1_200_000 / 8),
   }))
 }
@@ -88,7 +88,7 @@ async function runMedia(audit) {
     const id = name.slice(0, -5)
     if (typeof approval.attribution === 'string' && approval.attribution.trim() && approval.authorized === true) approvals.set(id, approval)
   }
-  const plan = mediaPlan(catalog, approvals, sources)
+  const plan = mediaPlan(catalog, approvals, sources, process.env.MEDIA_STORAGE)
   console.log('Media audit:', { catalog: plan.length, connected: plan.filter(v => v.status === 'connected').length, ready: plan.filter(v => v.status === 'ready').length, awaitingSource: plan.filter(v => v.status === 'awaiting-source').length, estimatedBytes: plan.reduce((sum, video) => sum + video.estimatedBytes, 0) })
   if (audit || !plan.some(v => v.status === 'ready')) return
   const storage = process.env.MEDIA_STORAGE === 'r2' ? await r2Storage() : await localStorage()

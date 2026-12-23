@@ -98,20 +98,20 @@ function relatedVideos(video) {
   return [...matches, ...remaining].slice(0, 4)
 }
 
-function loadXWidgets() {
-  if (window.twttr?.widgets) return Promise.resolve(window.twttr.widgets)
+function loadXVideoWidget() {
+  if (window.twttr?.widgets?.createVideo) return Promise.resolve(window.twttr.widgets)
   if (!widgetPromise) {
     widgetPromise = new Promise((resolve, reject) => {
       const script = document.createElement('script')
-      script.src = 'https://platform.twitter.com/widgets.js'
+      script.src = 'https://platform.x.com/widgets.js'
       script.async = true
-      const timer = setTimeout(() => reject(new Error('Player request timed out')), 12000)
+      const timer = setTimeout(() => reject(new Error('Video player request timed out')), 12000)
       script.onload = () => {
         clearTimeout(timer)
-        if (window.twttr?.widgets) resolve(window.twttr.widgets)
-        else reject(new Error('Player unavailable'))
+        if (window.twttr?.widgets?.createVideo) resolve(window.twttr.widgets)
+        else reject(new Error('Video player unavailable'))
       }
-      script.onerror = () => { clearTimeout(timer); reject(new Error('Player unavailable')) }
+      script.onerror = () => { clearTimeout(timer); reject(new Error('Video player unavailable')) }
       document.head.append(script)
     }).catch(error => { widgetPromise = undefined; throw error })
   }
@@ -120,36 +120,40 @@ function loadXWidgets() {
 
 async function playXVideo(video) {
   const request = ++embedRequest
+  const media = detail.querySelector('video')
   const embed = detail.querySelector('.x-embed')
   const button = detail.querySelector('.play-video')
   const note = detail.querySelector('.playback-note')
-  const media = detail.querySelector('video')
   button.disabled = true
   note.hidden = false
   note.textContent = 'Loading video…'
+  let timer
   try {
-    const widgets = await loadXWidgets()
+    const widgets = await loadXVideoWidget()
     if (request !== embedRequest) return
+    const container = document.createElement('div')
+    container.className = 'x-video-container'
+    embed.replaceChildren(container)
+    embed.classList.add('video-only-embed')
     embed.hidden = false
-    const tweet = await Promise.race([
-      widgets.createTweet(video.id.slice(2), embed, {theme:'light',conversation:'none',align:'center',dnt:true}),
-      new Promise((_,reject)=>setTimeout(()=>reject(new Error('Player request timed out')),12000)),
+    const result = await Promise.race([
+      widgets.createVideo(video.id.slice(2), container, { align:'center', status:'hidden', dnt:true, width:Math.min(550, Math.round(embed.getBoundingClientRect().width)), mediaMaxWidth:560 }),
+      new Promise((_,reject) => { timer = setTimeout(() => reject(new Error('Video unavailable')),12000) }),
     ])
     if (request !== embedRequest) return
-    if (!tweet) throw new Error('Video unavailable')
+    if (!result) throw new Error('Video unavailable')
     media.hidden = true
+    embed.classList.add('video-embed-loaded')
     button.hidden = true
     note.hidden = true
-    embed.closest('.detail-media').classList.add('embedded')
   } catch {
     if (request !== embedRequest) return
     embed.replaceChildren()
     embed.hidden = true
-    button.disabled = false
-    button.hidden = false
-    note.hidden = false
-    note.textContent = 'The X player is unavailable. View the original post to watch the video.'
-  }
+    embed.classList.remove('video-only-embed', 'video-embed-loaded')
+    media.hidden = false
+    handlePlaybackFailure()
+  } finally { clearTimeout(timer) }
 }
 
 function playYouTube(video) {
@@ -193,7 +197,7 @@ async function playVideo(video, sourceUrl = video.videoUrl) {
         media.removeAttribute('src')
         media.load()
         media.controls = false
-        handlePlaybackFailure(video, sourceUrl)
+        handlePlaybackFailure()
       }
     }
   } catch {
@@ -203,20 +207,19 @@ async function playVideo(video, sourceUrl = video.videoUrl) {
     media.removeAttribute('src')
     media.load()
     media.controls = false
-    await handlePlaybackFailure(video, sourceUrl)
+    await handlePlaybackFailure()
   } finally {
     clearTimeout(timer)
   }
 }
 
-function handlePlaybackFailure(video, attemptedSource) {
-  if (video.sourceUrl && attemptedSource === video.videoUrl) return playXVideo(video)
+function handlePlaybackFailure() {
   const button = detail.querySelector('.play-video')
   const note = detail.querySelector('.playback-note')
   button.disabled = false
   button.hidden = false
   note.hidden = false
-  note.textContent = 'Unable to play this video source. Try again or check its availability.'
+  note.textContent = 'This video is unavailable for in-page playback. Try again or watch it from the original source.'
 }
 
 function resetPlayer() {
@@ -230,9 +233,8 @@ function resetPlayer() {
   media.hidden = false
   const embed = detail.querySelector('.x-embed')
   embed.replaceChildren()
-  embed.classList.remove('youtube-embed')
+  embed.classList.remove('youtube-embed', 'video-only-embed', 'video-embed-loaded')
   embed.hidden = true
-  embed.closest('.detail-media').classList.remove('embedded')
   const button = detail.querySelector('.play-video')
   button.disabled = false
   button.hidden = true
@@ -259,7 +261,9 @@ function renderDetail(video) {
   const youtube = video.source === 'youtube' && /^yt-[\w-]{11}$/.test(video.id)
   const canPlay = Boolean(playableSource || youtube)
   play.hidden = !canPlay
-  if (playableSource) play.onclick = () => playVideo(video, playableSource)
+  if (directSource) play.onclick = () => playVideo(video, directSource)
+  else if (video.source === 'x') play.onclick = () => playXVideo(video)
+  else if (playableSource) play.onclick = () => playVideo(video, playableSource)
   else if (youtube) play.onclick = () => playYouTube(video)
   notice.hidden = canPlay
   note.hidden = canPlay
@@ -274,9 +278,12 @@ function renderDetail(video) {
   }
   if (video.sourceUrl) {
     source.href = video.sourceUrl
-    source.firstChild.textContent = youtube ? 'Watch on YouTube ' : 'View original post on X '
+    source.firstChild.textContent = youtube ? 'Watch on YouTube ' : video.source === 'x' ? 'View original post on X ' : 'View original video '
   }
   description.textContent = video.description?.replace(/https?:\/\/t\.co\/\S+/g,'').trim() || ''
+  const license = detail.querySelector('.detail-license')
+  license.hidden = !video.licenseUrl
+  if (video.licenseUrl) license.href = video.licenseUrl
   note.textContent = 'Playback will be available when the video source is connected.'
   renderBadges(video, detail.querySelector('.detail-brands'))
   const categories = video.categories.map(category => {
@@ -288,6 +295,7 @@ function renderDetail(video) {
   detail.querySelector('.detail-categories').replaceChildren(...categories)
   relatedList.replaceChildren(...relatedVideos(video).map(preview))
   layout(relatedList)
+  if (video.source === 'x' && !directSource) playXVideo(video)
 }
 
 function showRoute({ focus = false } = {}) {

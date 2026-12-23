@@ -280,10 +280,18 @@ li svg {
 .play-video svg { position: static; width: 24px; height: 24px }
 .play-video:disabled { cursor: wait; opacity: .6 }
 @media (hover: hover) { .play-video:not(:disabled):hover { background: rgb(0 0 0 / 85%) } }
-.detail-media.embedded { aspect-ratio: auto; min-height: 240px; background: var(--subtle); display: grid; place-items: center; padding: 16px }
 .x-embed { width: 100%; display: grid; place-items: center; }
 .x-embed iframe { max-width: 100%; }
 
 .youtube-embed { position: absolute; inset: 0; }
 .youtube-embed iframe { border: 0; width: 100%; height: 100%; min-height: 200px; }
 .detail-media:has(.youtube-embed:not([hidden])) { min-height: 200px; }
+
+.detail-license { display: inline-block; margin-block-start: 8px; color: inherit; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
+
+.video-only-embed { position: absolute; inset: 0; background: #111; display: grid; place-items: center; }
+.x-video-container { width: 100%; display: grid; place-items: center; }
+.video-only-embed iframe { max-width: 100%; }
+
+.detail-media:has(.video-embed-loaded) { display: grid; aspect-ratio: auto; min-height: 0; background: #111; }
+.video-embed-loaded { position: relative; inset: auto; }

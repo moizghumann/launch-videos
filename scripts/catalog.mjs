@@ -54,7 +54,7 @@ export function classify(video, reviewed = false) {
   const lines = text.split(/\n/).map(line => line.trim()).filter(Boolean)
   const first = lines[0] ?? ''
   const exclusion = /\b(podcast|case study|webinar|conference|early bird|interview|researchers? discuss|meet the people|meet the scientists|behind the scenes|we sat down|join us at|register now|meet @)\b/i
-  const launch = /\b(introduc(?:ing|e)|launch(?:ing|ed)?|announc(?:ing|e)|releas(?:ing|ed)|now available|generally available|now in beta|new (?:model|feature|product|app|way)|meet your|rolling out)\b/i
+  const launch = /\b(introduc(?:ing|e)|launch(?:ing|ed)|announc(?:ing|e)|releas(?:ing|ed)|now available|generally available|now in beta|new (?:model|feature|product|app|way)|meet your|rolling out)\b/i
   if (!reviewed && (!launch.test(lines.slice(0,2).join(' ')) || exclusion.test(text) || /(?:^|\n)\s*\d{1,2}:\d{2}\s/m.test(text))) return null
   const handle = video.author.handle.toLowerCase()
   const tags = new Set()

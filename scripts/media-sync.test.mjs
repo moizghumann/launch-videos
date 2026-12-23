@@ -25,3 +25,10 @@ test('private media gateway supports bytes ranges and uses one R2 read', async (
   assert.deepEqual([...new Uint8Array(await res.arrayBuffer())],[2,3,4])
   assert.equal(reads,1)
 })
+
+test('a locally connected authorized file remains eligible for R2 migration when requested', () => {
+  const catalog = [{id:'x-1',duration:10}]
+  const sources = {'x-1':{url:'/media/example.mp4'}}
+  assert.equal(mediaPlan(catalog,new Set(['x-1']),sources,'local')[0].status,'connected')
+  assert.equal(mediaPlan(catalog,new Set(['x-1']),sources,'r2')[0].status,'ready')
+})

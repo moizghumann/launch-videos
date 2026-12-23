@@ -11,9 +11,9 @@ npm run build
 
 ## Live catalog
 
-`live-videos.json` is the normalized catalog, sorted newest first. It currently contains 102 X launch posts and five YouTube launch videos. The earlier prototype records in `videos.json` remain available by their original routes.
+`live-videos.json` is the normalized catalog, sorted newest first. It currently contains 119 X launch posts, five YouTube launch videos, and one creator-licensed launch reel (125 total). The earlier prototype records in `videos.json` remain available by their original routes.
 
-Each live record contains its original source URL, author, date, description, categories and thumbnail. X entries also include a direct video URL and duration. The detail page attempts playback from the source and uses X's official embed if native playback fails. The original post link remains available. Media files are streamed from their source.
+Each live record contains its original source URL, author, date, description, categories and thumbnail. X entries also include a direct video URL and duration. The detail page uses native video playback for configured independent sources. Other X entries load X Publish’s official video-only widget, with no surrounding post card. The source link remains available. The original post link remains available. Media files are streamed from their source.
 
 ## Free ingestion
 
@@ -21,6 +21,7 @@ Save an Apify API token in the ignored `.env.local` file as `APIFY_TOKEN=...`. T
 
 ```sh
 npm run sync       # Discover, enrich, classify and merge new videos
+npm run sync -- --backfill # Search the past 90 days within the same free-credit caps
 npm run sync:watch # Sync immediately, then every 12 hours while running
 ```
 
@@ -28,7 +29,7 @@ LanceAPI discovers public video posts from a curated list of X handles using lau
 
 Rules provide conservative classification without additional API costs. To optionally use AI classification, configure `OPENROUTER_API_KEY` locally for the free router. Requests are restricted to zero-priced providers and fall back to local rules on failure. No paid model is configured.
 
-The initial validation inspected 178 returned video records, manually selected 100 distinct product/feature announcements, and got HTTP 200 with video/mp4 for all 100 source URLs via HEAD requests. A separate incremental run discovered 27 posts, enriched 7 unique new posts, and added 2 genuine launches after review. Headless Chrome verified the X embedded post and source-link fallback. Native MP4 playback returned HTTP 403 in that browser, despite valid HEAD responses, so embedded playback remains subject to X's media availability.
+The initial validation inspected 178 returned video records, manually selected 100 distinct product/feature announcements, and got HTTP 200 with video/mp4 for all 100 source URLs via HEAD requests. A separate incremental run discovered 27 posts, enriched 7 unique new posts, and added 2 genuine launches after review. The current implementation uses the official X video-only widget and was verified against the Framer Claude 5.6 launch. Native MP4 playback returned HTTP 403 in that browser, despite valid HEAD responses, so native playback remains subject to the media source's availability.
 
 At the end of the live sync the Apify API reported approximately $0.08 in used free credits and $4.92 remaining, with a $0 monthly base price.
 
@@ -63,3 +64,7 @@ The same 12-hour sync checks the ignored `media-inbox/` folder before X discover
 Local storage is the default and incurs no cloud charges. R2 support is prepared, with S3-compatible upload and a streaming, byte-range Worker in `workers/media.mjs`. Live hosting requires an activated R2 subscription and a dedicated private Standard bucket named `launch-videos-media`, a bucket-scoped object read/write token, and the Worker deployed on the Workers Free plan using `wrangler.media.jsonc`. Keep bucket public access disabled so each playback request passes through the free Worker request ceiling. Only the sync machine should write to the bucket. Do not share quotas with another R2 workload without accounting for its usage.
 
 R2 settings go in `.env.local`: `MEDIA_STORAGE=r2`, `R2_ACCOUNT_ID`, `R2_BUCKET`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_PLAYER_URL` (the deployed `https://...workers.dev` root). R2 is metered above its free allowance, so the application cap and the Worker free request limit are intended to keep usage within the allowance, but Cloudflare does not provide an account-wide hard $0 ceiling for R2. No cloud subscription or bucket has been activated. The initial audit showed 102 catalog videos and zero authorized files supplied, with approximately 0.82 GB estimated compressed size. The synthetic FFmpeg MP4 played inside the native browser player, and the local Wrangler R2 runtime uploaded the encoded file and returned verified full and partial byte responses. Mobile YouTube detail checks also passed. Cloud upload and playback of the existing X videos remain unverified.
+
+The current deployment uses local storage by request. The creator-authorized Blender 4.2 LTS showcase was fetched from its explicitly enabled download link on Blender’s PeerTube instance, compressed to H.264/AAC and verified in the native detail player. Its original source and CC BY 4.0 license are linked on the detail page. The 102 original X assets are streamed through the official video-only widget and retain their source links. X access restrictions are respected; the Apify integration handles discovery and metadata. The original X videos have not been copied into local storage.
+
+The original 102 X videos were tested through the video-only player in real Chrome. All 102 exposed a playable control. Playback was confirmed for all 102, including 38 controls that required a retry with elapsed-time checks. The backfill introduced 17 accepted X videos after reviewing the results. Apify reported $0.1171 of its included $5 free usage after discovery.

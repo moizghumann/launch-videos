@@ -293,6 +293,30 @@
     "classification": "reviewed"
   },
   {
+    "id": "x-2127810930700386391",
+    "source": "x",
+    "sourceUrl": "https://x.com/NotionHQ/status/2127810930700386391",
+    "title": "Notion Notetaker",
+    "description": "Introducing Notion Notetaker!\n\nCapture every idea, decision, and next step from your team’s meetings. The more you use it, the better long-term memory for you, your team, and your agents, too.\n\nPlus, it’s built right into Notion.",
+    "categories": [
+      "Productivity"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Notion",
+      "handle": "NotionHQ",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1903224093476077568/OCclsw4c_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2127809013073027072/img/u6sg7V0DV3krKxFc.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2127809013073027072/vid/avc1/1280x720/Ir5Z5RXm0fXjAnfi.mp4?tag=29",
+    "duration": 74,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-12-01T17:03:53.000Z",
+    "classification": "rules"
+  },
+  {
     "id": "x-2125252590875373858",
     "source": "x",
     "sourceUrl": "https://x.com/framer/status/2125252590875373858",
@@ -319,6 +343,81 @@
     "classification": "reviewed"
   },
   {
+    "id": "x-2124927673109762185",
+    "source": "x",
+    "sourceUrl": "https://x.com/figma/status/2124927673109762185",
+    "title": "The Figma agent is now available in FigJam and Slides",
+    "description": "The Figma agent is now available in FigJam and Slides \n\n→ Bring info from other tools into the canvas with connectors and attachments\n→ Turn your discussion into clear next steps with Specs\n→ Generate a presentation from existing documents and refine it based on your brand",
+    "categories": [
+      "AI",
+      "Design"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Figma",
+      "handle": "figma",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/2068849889753333760/YE3KJq___400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2124920790965436416/img/N2So7RXG1kRNIrfu.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2124920790965436416/vid/avc1/1280x720/DeP1ZfAPdNqKkcMq.mp4?tag=29",
+    "duration": 52,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-11-23T18:06:51.000Z",
+    "classification": "rules"
+  },
+  {
+    "id": "x-2123921837729919179",
+    "source": "x",
+    "sourceUrl": "https://x.com/Replit/status/2123921837729919179",
+    "title": "1) Introducing Replit Missions. You define the outcome, and Replit coordinates a swarm of agents to ",
+    "description": "This Week in Replit\n\n1) Introducing Replit Missions. You define the outcome, and Replit coordinates a swarm of agents to plan, build, test, and iterate toward it, within the budget and boundaries you set. Try it with something like \"get me my first 10 customers.\"\n\n→ http://replit.com/blog/introducing-replit-missions\n\n2) More ways to build with Replit and Microsoft, announced at Microsoft Ignite. Replit's Microsoft Fabric integration is now generally available: turn governed data into tools your team can use, and deploy directly into your organization's Fabric tenant. Plus Replit in Microsoft Teams, and early access to publishing apps into your company's Azure tenant.\n\n→ http://replit.com/blog/build-where-your-business-works-replit-at-microsoft-ignite\n\n3) Local Work in Replit Desktop is now generally available on Windows, Mac, and Linux. Choose which folders Replit can access, describe what you want to build or change, and review the results locally. Each build runs in its own sandbox powered by Microsoft Execution Containers.\n\n→ http://replit.com/desktop\n\nFull replay of today's show, with Samuel Spitz (@samuel_spitz) and Jon Hollander from the Missions team on how Missions works, plus early Missions tester Deirdre Sommerkamp (@sommerkamp), whose one $35 mission led to a $25K deal in five days: http://youtu.be/VKbQ9TDttvg",
+    "categories": [
+      "Developer"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Replit ⠕",
+      "handle": "Replit",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/2117359211873226752/qh9X21Gw_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2123920247447015424/img/6pRElGH_Mb1DZ59y.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2123920247447015424/vid/avc1/1280x720/8Oi9r5MIvvLabYyM.mp4?tag=29",
+    "duration": 348,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-11-20T23:30:01.000Z",
+    "classification": "rules"
+  },
+  {
+    "id": "x-2123914296673304790",
+    "source": "x",
+    "sourceUrl": "https://x.com/Replit/status/2123914296673304790",
+    "title": "Replit Desktop lets Agent meet your work where it already is",
+    "description": "Replit Desktop lets Agent meet your work where it already is.\n\nHear from Fate on what Agent can do with the local files and tools that cloud agents in the browser can’t reach.\n\nThe model runs in the cloud. The code runs on your computer, in a sandbox powered by @Microsoft Execution Containers. You choose which folders Agent can access.\n\nLearn more: https://replit.com/desktop?utm_source=x&utm_medium=organic_social&utm_campaign=replit_desktop",
+    "categories": [
+      "AI",
+      "Developer",
+      "Consumer"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Replit ⠕",
+      "handle": "Replit",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/2117359211873226752/qh9X21Gw_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2123892595608768512/img/rulhsL42ASucUBk-.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2123892595608768512/vid/avc1/1280x720/7M64XDKSBgGvtW1V.mp4?tag=29",
+    "duration": 116,
+    "width": 3840,
+    "height": 2160,
+    "square": false,
+    "publishedAt": "2026-11-20T23:00:03.000Z",
+    "classification": "rules"
+  },
+  {
     "id": "x-2123234769236619673",
     "source": "x",
     "sourceUrl": "https://x.com/vercel/status/2123234769236619673",
@@ -341,6 +440,30 @@
     "square": false,
     "publishedAt": "2026-11-19T01:59:51.000Z",
     "classification": "reviewed"
+  },
+  {
+    "id": "x-2123145312961466731",
+    "source": "x",
+    "sourceUrl": "https://x.com/Replit/status/2123145312961466731",
+    "title": "Replit & Co., our new creator program",
+    "description": "Introducing Replit & Co., our new creator program.\n\nFor ambitious people turning their expertise into tools, content, and businesses, and helping others do the same.",
+    "categories": [
+      "Developer"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Replit ⠕",
+      "handle": "Replit",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/2117359211873226752/qh9X21Gw_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2123142941837254656/img/NUN7T9B6HdydxIcA.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2123142941837254656/vid/avc1/1280x720/kDAqDs6WmwB99bHX.mp4?tag=29",
+    "duration": 39,
+    "width": 3840,
+    "height": 2160,
+    "square": false,
+    "publishedAt": "2026-11-18T20:04:23.000Z",
+    "classification": "rules"
   },
   {
     "id": "x-2122785177135096053",
@@ -442,6 +565,31 @@
     "classification": "reviewed"
   },
   {
+    "id": "x-2120953876211970282",
+    "source": "x",
+    "sourceUrl": "https://x.com/Replit/status/2120953876211970282",
+    "title": "Launch @GoogleAds with your Replit Agent",
+    "description": "Your idea is live. Now it needs customers.\n\nLaunch @GoogleAds with your Replit Agent.\n\nGive Replit Agent an audience and a budget. Once you approve, it runs ads across channels like Google Search, YouTube, Display, and Discover.",
+    "categories": [
+      "AI",
+      "Developer"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Replit ⠕",
+      "handle": "Replit",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/2117359211873226752/qh9X21Gw_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2120952532935770112/img/jZ4luOhJ4v3KmCee.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2120952532935770112/vid/avc1/1280x720/WDupLC6tVBc0DNNL.mp4?tag=29",
+    "duration": 23,
+    "width": 3840,
+    "height": 2160,
+    "square": false,
+    "publishedAt": "2026-11-12T18:56:24.000Z",
+    "classification": "rules"
+  },
+  {
     "id": "x-2120910234550145337",
     "source": "x",
     "sourceUrl": "https://x.com/framer/status/2120910234550145337",
@@ -490,6 +638,31 @@
     "square": false,
     "publishedAt": "2026-11-10T18:06:42.000Z",
     "classification": "reviewed"
+  },
+  {
+    "id": "x-2118751599312937096",
+    "source": "x",
+    "sourceUrl": "https://x.com/figma/status/2118751599312937096",
+    "title": "Meet your one click wonder",
+    "description": "Meet your one click wonder\n\nSelect an object to isolate or erase it with Figma’s AI image editing tools.\n\nAvailable now on the macOS desktop app.",
+    "categories": [
+      "AI",
+      "Design"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Figma",
+      "handle": "figma",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/2068849889753333760/YE3KJq___400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2118747814817603584/img/FVTP66ghJGZQQNfY.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2118747814817603584/vid/avc1/1280x720/0qipwIxBA95eFRo4.mp4?tag=29",
+    "duration": 24,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-11-06T17:05:20.000Z",
+    "classification": "rules"
   },
   {
     "id": "x-2118390190246879554",
@@ -566,6 +739,56 @@
     "square": false,
     "publishedAt": "2026-11-04T23:35:14.000Z",
     "classification": "reviewed"
+  },
+  {
+    "id": "x-2117715202296648145",
+    "source": "x",
+    "sourceUrl": "https://x.com/figma/status/2117715202296648145",
+    "title": "Build out complex flows in Code Layers with the help of prototype noodles. Now available to everyone",
+    "description": "Build out complex flows in Code Layers with the help of prototype noodles. Now available to everyone.",
+    "categories": [
+      "Developer",
+      "Design"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Figma",
+      "handle": "figma",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/2068849889753333760/YE3KJq___400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2117711571434586112/img/kIBj204LstaXrsS3.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2117711571434586112/vid/avc1/1280x720/fp_3kLUer8Q9avZ9.mp4?tag=29",
+    "duration": 30,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-11-03T20:27:04.000Z",
+    "classification": "rules"
+  },
+  {
+    "id": "x-2117699180198342775",
+    "source": "x",
+    "sourceUrl": "https://x.com/figma/status/2117699180198342775",
+    "title": "Code Layers is now available for everyone to try",
+    "description": "Code Layers is now available for everyone to try",
+    "categories": [
+      "Developer",
+      "Design"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Figma",
+      "handle": "figma",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/2068849889753333760/YE3KJq___400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2110596664105041920/img/eh8t3-Fy64kZRnmf.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2110596664105041920/vid/avc1/1280x720/qDTcovH5n2KaW9Z_.mp4?tag=29",
+    "duration": 35,
+    "width": 3840,
+    "height": 2160,
+    "square": false,
+    "publishedAt": "2026-11-03T19:23:24.000Z",
+    "classification": "rules"
   },
   {
     "id": "x-2117634827327557886",
@@ -668,6 +891,82 @@
     "classification": "reviewed"
   },
   {
+    "id": "x-2113732628025319739",
+    "source": "x",
+    "sourceUrl": "https://x.com/figma/status/2113732628025319739",
+    "title": "Oh and it’s now available to everyone today (!)",
+    "description": "ICYMI, we brought the power of @payloadcms to Figma so you can now ship websites with a built-in backend in Figma Make\n\nOh and it’s now available to everyone today (!)",
+    "categories": [
+      "Design"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Figma",
+      "handle": "figma",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/2068849889753333760/YE3KJq___400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2113732048573943808/img/PwSfFI6Ktimz3sor.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2113732048573943808/vid/avc1/1280x720/srLKwTslA5jYNbvM.mp4?tag=29",
+    "duration": 339,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-10-23T20:41:44.000Z",
+    "classification": "rules"
+  },
+  {
+    "id": "x-2112269722075242887",
+    "source": "x",
+    "sourceUrl": "https://x.com/NotionHQ/status/2112269722075242887",
+    "title": "Today, Notion AI gets some major upgrades. Introducing",
+    "description": "Today, Notion AI gets some major upgrades. Introducing:\n\n→ More capable Notion Agents\n→ A smarter Auto (frontier results, 90% cheaper)\n→ Bring your own AI (BYOK)\n→ Improved Notion MCP\n→ AI Command Center (coming soon)\n→ A new credit system\n\nLet’s get into it 👇",
+    "categories": [
+      "AI",
+      "Developer",
+      "Productivity"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Notion",
+      "handle": "NotionHQ",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1903224093476077568/OCclsw4c_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2112266387842588672/img/FdAI6h6nXn7OoaT0.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2112266387842588672/vid/avc1/1280x720/OAfpTEpmCNsNd4bW.mp4?tag=29",
+    "duration": 51,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-10-19T19:48:40.000Z",
+    "classification": "rules"
+  },
+  {
+    "id": "x-2111200511915667571",
+    "source": "x",
+    "sourceUrl": "https://x.com/Replit/status/2111200511915667571",
+    "title": "1) Introducing Runway for web design. Connect Runway to Replit to generate images, video, and assets",
+    "description": "This Week in Replit\n\n1) Introducing Runway for web design. Connect Runway to Replit to generate images, video, and assets directly inside your project, from first idea to finished site. Turn a product photo into a commercial, make UGC-style ads and launch videos, or create image and video assets for your website.\n\n→ http://runway.com/mcp#replit\n\n2) Introducing the Replit Solutions Partner Program, for the systems integrators, agencies, and consultancies who turn client briefs into working software on Replit. It brings training and a referral-first partnership model to the work partners are already doing.\n\n→ http://replit.com/blog/introducing-replit-solutions-partners",
+    "categories": [
+      "AI",
+      "Developer",
+      "Design"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Replit ⠕",
+      "handle": "Replit",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/2117359211873226752/qh9X21Gw_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2111196838648832000/img/DD5ZbVaDFKwlBoCV.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2111196838648832000/vid/avc1/1280x720/AaJZm2929oUKvN3f.mp4?tag=29",
+    "duration": 308,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-10-16T21:00:00.000Z",
+    "classification": "rules"
+  },
+  {
     "id": "x-2110793639727358422",
     "source": "x",
     "sourceUrl": "https://x.com/perplexity_ai/status/2110793639727358422",
@@ -717,6 +1016,56 @@
     "classification": "reviewed"
   },
   {
+    "id": "x-2110763820494828020",
+    "source": "x",
+    "sourceUrl": "https://x.com/NotionHQ/status/2110763820494828020",
+    "title": "150+ MCP connections for your agents",
+    "description": "Notion 🤝 your entire stack.\n\nIntroducing 150+ MCP connections for your agents.\n\nBring pipeline data from HubSpot, billing details from Stripe, and insights from Cloudflare together in Notion. And that's just the start.",
+    "categories": [
+      "Developer",
+      "Productivity"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Notion",
+      "handle": "NotionHQ",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1903224093476077568/OCclsw4c_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2110762013945114624/img/tgrfhp52opv0YKjU.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2110762013945114624/vid/avc1/1200x658/psCbbiOJuzEXj8zC.mp4?tag=29",
+    "duration": 6,
+    "width": 1200,
+    "height": 658,
+    "square": false,
+    "publishedAt": "2026-10-15T16:04:45.000Z",
+    "classification": "rules"
+  },
+  {
+    "id": "x-2110606384761069955",
+    "source": "x",
+    "sourceUrl": "https://x.com/figma/status/2110606384761069955",
+    "title": "Specs: a new medium for markdown that brings context into, out of, and across Figma AND it’s collabo",
+    "description": "Introducing Specs: a new medium for markdown that brings context into, out of, and across Figma AND it’s collaborative AND has unique-to-Figma visual features\n\nLive from Config India",
+    "categories": [
+      "Design",
+      "Productivity"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Figma",
+      "handle": "figma",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/2068849889753333760/YE3KJq___400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2110606045416660992/img/htr6XD_83IJf6Qj9.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2110606045416660992/vid/avc1/1280x720/eMNekkqLEky0Sj4P.mp4?tag=29",
+    "duration": 41,
+    "width": 3840,
+    "height": 2160,
+    "square": false,
+    "publishedAt": "2026-10-15T05:39:09.000Z",
+    "classification": "rules"
+  },
+  {
     "id": "x-2110415710073819389",
     "source": "x",
     "sourceUrl": "https://x.com/perplexity_ai/status/2110415710073819389",
@@ -739,6 +1088,80 @@
     "square": false,
     "publishedAt": "2026-10-14T17:01:29.000Z",
     "classification": "reviewed"
+  },
+  {
+    "id": "x-2107183336724836358",
+    "source": "x",
+    "sourceUrl": "https://x.com/figma/status/2107183336724836358",
+    "title": "Text animation and audio are now available in Figma Motion (!!)",
+    "description": "Text animation and audio are now available in Figma Motion (!!)",
+    "categories": [
+      "Design"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Figma",
+      "handle": "figma",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/2068849889753333760/YE3KJq___400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2107174169490472960/img/obRLC6Eu5qtx9oMu.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2107174169490472960/vid/avc1/1280x720/7ZIoi--ZtFc-Xgot.mp4?tag=29",
+    "duration": 45,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-10-05T18:57:11.000Z",
+    "classification": "rules"
+  },
+  {
+    "id": "x-2105832138495176894",
+    "source": "x",
+    "sourceUrl": "https://x.com/NotionHQ/status/2105832138495176894",
+    "title": "ICYMI, we launched token sharing with ChatGPT earlier this week",
+    "description": "ICYMI, we launched token sharing with ChatGPT earlier this week.\n\nStart in ChatGPT. Save the work to Notion where your team can see. Then keep going using your ChatGPT plan in Notion.",
+    "categories": [
+      "Productivity",
+      "Consumer"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Notion",
+      "handle": "NotionHQ",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1903224093476077568/OCclsw4c_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2105832008308187136/img/fzYxKXl8VOkFjcjN.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2105832008308187136/vid/avc1/1280x720/jt5-V2GU6CKEM-Xq.mp4?tag=29",
+    "duration": 40,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-10-02T01:28:00.000Z",
+    "classification": "rules"
+  },
+  {
+    "id": "x-2105319681259147583",
+    "source": "x",
+    "sourceUrl": "https://x.com/Replit/status/2105319681259147583",
+    "title": "Game time. Replit apps are now available in Meta VR",
+    "description": "Game time. Replit apps are now available in Meta VR.",
+    "categories": [
+      "Developer",
+      "Consumer"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Replit ⠕",
+      "handle": "Replit",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/2117359211873226752/qh9X21Gw_400x400.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/ext_tw_video_thumb/2105319661608841216/pu/img/plrXuotsPSANOYaw.jpg",
+    "videoUrl": "https://video.twimg.com/ext_tw_video/2105319661608841216/pu/vid/avc1/1280x720/6608Hw5ookZ6RF66.mp4?tag=12",
+    "duration": 20,
+    "width": 1280,
+    "height": 720,
+    "square": false,
+    "publishedAt": "2026-09-30T15:31:41.000Z",
+    "classification": "rules"
   },
   {
     "id": "x-2104984504133918973",
@@ -2655,5 +3078,29 @@
     "square": false,
     "publishedAt": "2025-10-02T15:53:21.000Z",
     "classification": "reviewed"
+  },
+  {
+    "id": "creator-blender-4-2-showcase",
+    "source": "creator",
+    "sourceUrl": "https://video.blender.org/videos/watch/uYK7X52m2Y7RyahL4wjKaM",
+    "title": "Blender 4.2 LTS — Showcase Reel",
+    "description": "The official Blender 4.2 LTS release showcase highlights work created by the Blender community. Video by Blender, Creative Commons Attribution 4.0. Compressed for playback; original film credits retained.",
+    "categories": [
+      "Design",
+      "Developer"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Blender",
+      "handle": "blender"
+    },
+    "posterUrl": "https://video.blender.org/lazy-static/thumbnails/54d6fd2e-5501-4c20-b446-0cf9fb2ed16f.jpg",
+    "duration": 100,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2024-07-17T00:49:03.945Z",
+    "classification": "reviewed",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
   }
 ]
