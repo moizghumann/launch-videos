@@ -1,6 +1,8 @@
 import fixtures from './videos.json'
 import liveVideos from './live-videos.json'
-import playbackSources from './playback-sources.json'
+import configuredSources from './playback-sources.json'
+import creatorSources from './creator-playback-sources.json'
+const playbackSources = { ...creatorSources, ...configuredSources }
 import { nativePlaybackSource } from './scripts/playback-source.mjs'
 
 const videos = liveVideos.length ? liveVideos : fixtures

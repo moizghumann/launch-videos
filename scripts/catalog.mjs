@@ -1,4 +1,5 @@
 import { readFile, writeFile, rename } from 'node:fs/promises'
+import { creatorLinks } from './creator-links.mjs'
 
 export const categories = ['AI', 'Developer', 'Design', 'Productivity', 'Consumer', 'Hardware']
 const catalogPath = new URL('../live-videos.json', import.meta.url)
@@ -29,12 +30,14 @@ export function normalize(row) {
     handle: row.author.handle,
     avatarUrl: xMediaUrl(row.author.avatarUrl, 'pbs.twimg.com'),
   }
+  const links = creatorLinks(author.handle, row.links ?? [], description)
   return {
     id: 'x-' + row.id,
     source: 'x',
     sourceUrl: 'https://x.com/' + author.handle + '/status/' + row.id,
     title: '',
     description,
+    ...(links.length ? { creatorLinks: links } : {}),
     categories: [],
     brands: [],
     author,

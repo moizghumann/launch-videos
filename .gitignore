@@ -18,3 +18,7 @@ media-inbox/
 playback-sources.json.tmp
 .media-sync.lock
 .wrangler/
+
+.creator-source-attempts.json
+.creator-source-attempts.json.*.tmp
+creator-playback-sources.json.*.tmp

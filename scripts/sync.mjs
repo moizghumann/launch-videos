@@ -4,6 +4,7 @@ import { normalize, loadCatalog, mergeCatalog } from './catalog.mjs'
 import { classifyBatch } from './classifier.mjs'
 import { syncMedia } from './media-sync.mjs'
 import { syncYouTube } from './youtube.mjs'
+import { syncCreatorSources } from './creator-sources.mjs'
 import { open, unlink, readFile, writeFile, rename } from 'node:fs/promises'
 
 const lockPath = new URL('../.sync.lock', import.meta.url)
@@ -60,6 +61,7 @@ try {
   }
   console.log('Free-credit usage after sync:', await budget())
 } finally {
+  await syncCreatorSources().catch(error => console.error('Creator source sync deferred:', error.message))
   await lock.close()
   await unlink(lockPath)
 }
