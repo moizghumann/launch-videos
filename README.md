@@ -11,7 +11,7 @@ npm run build
 
 ## Live catalog
 
-`live-videos.json` is the normalized catalog, sorted newest first. It currently contains 119 X launch posts, five YouTube launch videos, and six creator-hosted or licensed launch videos (130 total). Seven entries currently have native playback, including a matched X launch with the creator’s independent MP4. The earlier prototype records in `videos.json` remain available by their original routes.
+`live-videos.json` is the normalized catalog, sorted newest first. It currently contains 119 X launch posts, five YouTube launch videos, and six creator-hosted or licensed launch videos (130 total). Nine entries currently have native playback, including three matched X launches with independent creator MP4s. The earlier prototype records in `videos.json` remain available by their original routes.
 
 Each live record contains its original source URL, author, date, description, categories and thumbnail. X entries also include a direct video URL and duration. The detail page uses HTML video and browser-native controls for configured independent sources and creator-hosted files. X and YouTube records without an independent source show a poster preview and a link to the source. The catalog defaults to Playable only; toggle it off to browse all saved entries.
 
@@ -71,4 +71,4 @@ The original 102 X videos were tested through the video-only player in real Chro
 
 ## Clean native playback
 
-The reference site uses browser HTML video controls with resolution-specific MP4s on its own CDN. The app now uses the same browser-native playback mechanism with independently available sources. The original Linear Loops X post was matched to its creator-hosted MP4 using the announcement, date, duration and matching visuals. The public creator-hosted Framer and Linear product clips are streamed from the creators’ own sites; the Blender launch reel remains local. Seven native sources were verified in Chrome. Platform-only videos are preserved as previews with source links, and no X or YouTube iframe is loaded.
+The reference site uses browser HTML video controls with resolution-specific MP4s on its own CDN. The app now uses the same browser-native playback mechanism with independently available sources. The original Linear Loops X post was matched to its creator-hosted MP4 using the announcement, date, duration and matching visuals. The Framer image and shader generation and Agent Templates posts were matched to the official announcement pages linked from those posts, with corresponding video durations. The public creator-hosted Framer and Linear product clips are streamed from the creators’ own sites; the Blender launch reel remains local. Nine native sources were verified in Chrome. Platform-only videos are preserved as previews with source links, and no X or YouTube iframe is loaded.
