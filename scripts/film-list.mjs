@@ -36,9 +36,12 @@ export function noteFor(text, name) {
 function shotsOf(url) {
   if (url.startsWith('https://pbs.twimg.com/')) {
     const plain = url.replace(/\?.*$/, '').replace(/\.\w+$/, '')
-    return [plain + '?format=webp&name=small', plain + '?format=webp&name=medium', plain + '?format=jpg&name=large']
+    return [plain + '?format=webp&name=360x360', plain + '?format=webp&name=small', plain + '?format=webp&name=medium', plain + '?format=jpg&name=large']
   }
-  if (/^https:\/\/i\.ytimg\.com\/.+\/maxresdefault\.jpg$/.test(url)) return [url.replace('maxresdefault', 'hqdefault'), url]
+  if (/^https:\/\/i\.ytimg\.com\/.+\/maxresdefault\.jpg$/.test(url)) {
+    const small = url.replace('maxresdefault', 'hqdefault')
+    return [small, small, url]
+  }
   return [url]
 }
 

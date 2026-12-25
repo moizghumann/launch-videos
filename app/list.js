@@ -46,7 +46,7 @@ export class List {
 
   row(film) {
     const image = make('img')
-    Object.assign(image, { alt: '', loading: 'lazy', decoding: 'async', crossOrigin: 'anonymous', draggable: false, src: film.shots[0] })
+    Object.assign(image, { alt: '', loading: 'lazy', decoding: 'async', crossOrigin: 'anonymous', draggable: false })
     film.thumb = make('span', 'row__thumb', image)
     film.nameEl = make('span', 'row__name', film.name)
     film.noteEl = make('span', 'row__note', film.note)
@@ -83,6 +83,14 @@ export class List {
       total.textContent = count(left)
       if (!hits && films.some(film => film.row.parentNode !== rows)) rows.append(...films.map(film => film.row))
     }
+  }
+
+  // Every waiting image is watched by the browser, so they only get their pictures once the list is used.
+  fill() {
+    if (this.filled) return
+    this.filled = true
+    const width = Math.max(...all('.row__thumb', this.el).slice(0, 8).map(thumb => thumb.clientWidth)) * devicePixelRatio
+    for (const film of this.films) one('img', film.thumb).src = (width > 380 && film.shots[1]) || film.shots[0]
   }
 
   // Numbers the rows in sight, so that their words arrive one after the other.

@@ -44,8 +44,11 @@ export class Player {
     // X only plays after a click inside its own player, so that has to be there first.
     this.button.setAttribute('aria-busy', 'true')
     this.label.textContent = 'Loading ' + film.name
-    this.media = this.frame(film, film.play.url + '&theme=dark')
-    this.screen.append(this.media)
+    // Its scripts are heavy, so they wait until you've stayed a moment.
+    this.starting = setTimeout(() => {
+      this.media = this.frame(film, film.play.url + '&theme=dark')
+      this.screen.append(this.media)
+    }, 350)
     this.giveUp = setTimeout(() => {
       this.button.removeAttribute('aria-busy')
       this.label.textContent = 'Watch on X'
@@ -109,6 +112,7 @@ export class Player {
   }
 
   unload() {
+    clearTimeout(this.starting)
     clearTimeout(this.giveUp)
     if (document.activeElement === this.media) one('#stage').focus({ preventScroll: true })
     if (this.media?.pause) {

@@ -366,7 +366,7 @@ export class Gallery {
           over: 0,
           bendX: bend,
           fit: line * (1 - aside),
-          most: aside > 0.5 ? 1 : undefined,
+          most: aside > 0.5 ? 2 : undefined,
         })
       }
     }
@@ -650,7 +650,7 @@ export class Gallery {
     this.prepare(film)
     for (const index of [at + 1, at - 1]) {
       const other = this.filmAt(index)
-      if (other !== undefined) this.scene.want(other, Math.min(1, this.scene.levelFor(1e4, other)))
+      if (other !== undefined) this.scene.want(other, Math.min(2, this.scene.levelFor(1e4, other)))
     }
     this.scene.fetchMore()
     this.wake()

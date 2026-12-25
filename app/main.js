@@ -32,6 +32,7 @@ function build() {
 }
 const gallery = build()
 const drawn = gallery instanceof Gallery
+if (!drawn || root.dataset.view === 'list') list.fill()
 
 const ruler = new Ruler({ slide: index => gallery.slide(index), go: index => go(index) })
 const stage = new Stage(films, gallery, { follow: reel => ruler.follow(reel), close: () => close(), go })
@@ -144,6 +145,7 @@ function view(to) {
   gallery.to(to, () => {
     root.dataset.view = to
     if (to === 'list') {
+      list.fill()
       const row = !home && middle >= 0 ? films[middle].row : null
       if (row) row.scrollIntoView({ block: 'center' })
       else scrollTo(0, 0)

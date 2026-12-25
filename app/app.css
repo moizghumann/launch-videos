@@ -127,7 +127,7 @@ mark { background: rgb(228 57 16 / .45); color: inherit; border-radius: 2px }
 .wall__link { position: absolute; inset: 0 auto auto 0; -webkit-touch-callout: default }
 .wall.is-moving .wall__link { pointer-events: none }
 .wall__ring { position: absolute; z-index: 1; inset: 0 auto auto 0; border-radius: 4px; outline: 2px solid var(--ink); outline-offset: 3px; pointer-events: none }
-[data-dragging], [data-dragging] * { cursor: grabbing !important }
+[data-dragging] :is(.wall, .wall__link, .stage__floor, .stage__picture) { cursor: grabbing !important }
 :root:not([data-scene]) :is(.wall, .scene), [data-view="list"] .wall { display: none }
 
 [data-scene][data-view="gallery"] {
@@ -152,6 +152,8 @@ mark { background: rgb(228 57 16 / .45); color: inherit; border-radius: 2px }
   & .intro__text { display: none }
   /* Out of sight, but still there for the keyboard and screen readers. */
   & .films { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  /* Months out of sight cost nothing per frame, yet can still be focused and read out. */
+  & .month { content-visibility: auto; contain-intrinsic-size: auto 1px }
   & .row__thumb { display: none }
   & .footer { position: fixed; z-index: 3; inset: auto 0 0; height: 80px; padding: 0 var(--side); pointer-events: none; transition: opacity .4s, visibility 0s }
   & .footer::before {

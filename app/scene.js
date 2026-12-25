@@ -4,11 +4,11 @@ import { clamp } from './motion.js'
 const MESH = 16
 const VERTICES = MESH * MESH * 6
 const FADE = 320 // A picture's fade in, in ms.
-const WIDTHS = [700, 1300] // Up to this many device pixels, the small and middle pictures are enough.
-const LEVELS = [0, 1, 2]
-const NEXT_BEST = [[1, 2], [0, 2], [1, 0]]
+const WIDTHS = [380, 700, 1300] // Up to this many device pixels, the tiny, small and middle pictures are enough.
+const LEVELS = [0, 1, 2, 3]
+const NEXT_BEST = [[1, 2, 3], [2, 0, 3], [1, 3, 0], [2, 1, 0]]
 const TOUCH = matchMedia('(pointer: coarse)').matches
-const KEEP = TOUCH ? [48, 20, 3] : [96, 48, 6]
+const KEEP = TOUCH ? [64, 32, 20, 3] : [96, 96, 48, 6]
 const STRIP = 20 // The caption's height.
 
 const vertex = `#version 300 es
@@ -228,7 +228,7 @@ export class Scene {
     this.frame++
     // At most two uploads a frame, and only one of them large, so nothing stutters.
     for (let left = 2; left > 0; left--) {
-      const next = this.arrived.findIndex(({ level }) => level < 2 || !this.hurried)
+      const next = this.arrived.findIndex(({ level }) => level < 3 || !this.hurried)
       if (next < 0) break
       const [{ level, bitmap, texture }] = this.arrived.splice(next, 1)
       texture.ratio = bitmap.width / bitmap.height
@@ -236,7 +236,7 @@ export class Scene {
       texture.state = 'ready'
       texture.since = now
       bitmap.close?.()
-      if (level === 2) break
+      if (level === 3) break
     }
     gl.viewport(0, 0, this.canvas.width, this.canvas.height)
     gl.clear(gl.COLOR_BUFFER_BIT)
@@ -254,8 +254,8 @@ export class Scene {
 
   levelFor(width, film) {
     const pixels = width * this.scale
-    const level = pixels <= WIDTHS[0] ? 0 : pixels <= WIDTHS[1] ? 1 : 2
-    return Math.min(level, (this.films[film]?.shots.length ?? 3) - 1)
+    const level = WIDTHS.filter(most => pixels > most).length
+    return Math.min(level, (this.films[film]?.shots.length ?? LEVELS.length) - 1)
   }
 
   want(film, level) {
@@ -340,10 +340,10 @@ export class Scene {
     const { gl } = this
     const shown = t => (t?.state === 'ready' ? clamp((this.now - t.since) / FADE) : 0)
 
-    const wanted = Math.min(this.levelFor(w, film), card.most ?? 2)
-    // In a hurry, a film nobody has seen yet starts with its smallest picture.
-    const known = LEVELS.some(level => this.textures[level].get(film)?.state === 'ready')
-    let top = this.want(film, this.hurried && !known ? 0 : wanted)
+    const wanted = Math.min(this.levelFor(w, film), card.most ?? 3)
+    // In a hurry, a card on the wall makes do with the picture it has, or its smallest. The sharp one waits until it slows.
+    const have = [wanted, ...NEXT_BEST[wanted]].find(level => this.textures[level].get(film)?.state === 'ready')
+    let top = this.want(film, !this.hurried || (wanted > 1 && have !== undefined) ? wanted : have ?? 0)
     let base = null
     for (const level of NEXT_BEST[wanted]) {
       if (shown(top) === 1) break
