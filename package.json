@@ -15,6 +15,7 @@
     "films": "node --env-file-if-exists=.env.local scripts/films.mjs",
     "startups": "node --env-file-if-exists=.env.local scripts/startups.mjs",
     "creator:sync": "node scripts/creator-sources.mjs",
+    "share": "node scripts/share.mjs",
     "site:deploy": "node scripts/deploy-site.mjs",
     "media:archive": "node --env-file-if-exists=.env.local scripts/archive-staged.mjs"
   },
