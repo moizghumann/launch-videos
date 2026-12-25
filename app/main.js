@@ -32,6 +32,7 @@ function build() {
 }
 const gallery = build()
 const drawn = gallery instanceof Gallery
+if (drawn) gallery.nearby = () => list.near().map(film => film.index)
 if (!drawn || root.dataset.view === 'list') list.fill()
 
 const ruler = new Ruler({ slide: index => gallery.slide(index), go: index => go(index) })
@@ -145,13 +146,14 @@ function view(to) {
   gallery.to(to, () => {
     root.dataset.view = to
     if (to === 'list') {
-      list.fill()
       const row = !home && middle >= 0 ? films[middle].row : null
       if (row) row.scrollIntoView({ block: 'center' })
       else scrollTo(0, 0)
-      list.stagger()
+      list.fill()
+      list.arrive()
       return
     }
+    list.settle()
     scrollTo(0, 0)
     if (!drawn || wall.grid) return
     const cell = top || middle === null ? null : wall.nearest(middle)
@@ -359,4 +361,8 @@ else {
   }
 }
 root.dataset.ready = 'true'
+if (drawn) {
+  list.calm = () => !gallery.raf
+  list.measure(300)
+}
 if (drawn) (window.requestIdleCallback ?? setTimeout)(() => gallery.stock())

@@ -43,6 +43,7 @@ export class Gallery {
   hanging = []
   lines = null
   landable = true
+  nearby = () => this.order // The films whose rows are in or near the window.
   titled = true
   patient = false
   parting = { x: 0, y: 0 }
@@ -373,12 +374,15 @@ export class Gallery {
     return cards
   }
 
-  // The thumbnails in the list, where flights begin and end.
+  // The thumbnails in the list, where flights begin and end. Those far out of sight never fly.
   inLines() {
-    this.lines ??= this.order.map(film => ({ film, box: boxOf(this.films[film].thumb), at: scrollY })).filter(({ box }) => box.w > 0)
+    // Read once: asking the page where it is, for every row, is slow.
+    const top = scrollY
+    const height = innerHeight
+    this.lines ??= this.nearby().map(film => ({ film, box: boxOf(this.films[film].thumb), at: top })).filter(({ box }) => box.w > 0)
     return this.lines.map(({ film, box, at }) => ({
       key: 'line:' + film, film, rank: 0, ...box,
-      y: clamp(box.y + at - scrollY, -box.h * 2, innerHeight + box.h * 2),
+      y: clamp(box.y + at - top, -box.h * 2, height + box.h * 2),
       lens: 0, alpha: 1, light: 1, caption: 0, over: 0,
     }))
   }
@@ -583,7 +587,11 @@ export class Gallery {
     if (navigator.connection?.saveData) return
     const urls = this.films.map(film => film.shots[0])
     const next = async () => {
-      while (urls.length) await fetch(urls.shift(), { priority: 'low' }).then(r => r.blob()).catch(() => {})
+      while (urls.length) {
+        // Flights come first.
+        while (this.flights.size) await new Promise(done => setTimeout(done, 200))
+        await fetch(urls.shift(), { priority: 'low' }).then(r => r.blob()).catch(() => {})
+      }
     }
     await Promise.all([next(), next(), next(), next()])
   }

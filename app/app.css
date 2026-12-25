@@ -96,10 +96,17 @@ mark { background: rgb(228 57 16 / .45); color: inherit; border-radius: 2px }
 @media (hover: hover) { .row__link:hover::before { opacity: 1; transition-duration: .1s } }
 
 /* Words follow the films in, row after row. */
-[data-scene] :is(.row__number, .row__name, .row__types, .row__note, .row__when, .month__title > *, .intro__text) {
-  transition: opacity .52s ease calc(var(--i, 0) * 30ms + .24s), transform .82s var(--out) calc(var(--i, 0) * 30ms + .24s);
+[data-scene] .is-arriving :is(.row__number, .row__name, .row__types, .row__note, .row__when), .month__title.is-arriving > * {
+  animation: show .52s ease, rise .82s var(--out);
+  animation-delay: calc(var(--i, 0) * 30ms + .24s);
+  animation-fill-mode: backwards;
 }
-[data-scene][data-view="gallery"] :is(.row__number, .row__name, .row__types, .row__note, .row__when, .month__title > *) { opacity: 0; transform: translateY(18px); transition: none }
+[data-scene][data-view="list"] .intro__text { animation: show .52s ease .4s backwards, rise .82s var(--out) .4s backwards }
+@keyframes show { from { opacity: 0 } }
+@keyframes rise { from { transform: translateY(18px) } }
+/* Months out of sight aren't laid out or drawn. Their height is known, so the page never jumps. */
+[data-scene] .month { margin-inline: -16px; padding-inline: 16px } /* Room for a row's highlight, which would be cut off otherwise. */
+[data-scene] .month.is-measured { content-visibility: auto; contain-intrinsic-height: var(--tall) }
 
 @media (width < 1100px) {
   .month { display: block; margin-block-end: 48px }
@@ -151,10 +158,9 @@ mark { background: rgb(228 57 16 / .45); color: inherit; border-radius: 2px }
   & .intro__lead { font-size: clamp(21px, 2.08vw, 30px) }
   & .intro__text { display: none }
   /* Out of sight, but still there for the keyboard and screen readers. */
-  & .films { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
-  /* Months out of sight cost nothing per frame, yet can still be focused and read out. */
-  & .month { content-visibility: auto; contain-intrinsic-size: auto 1px }
-  & .row__thumb { display: none }
+  /* It keeps the width it has in the list, so that switching doesn't lay every row out again. */
+  & .films { position: absolute; width: calc(100vw - 2 * var(--side)); height: 1px; padding-block-start: 8px; overflow: hidden; clip-path: inset(50%) }
+  & .month:not(.is-measured) { content-visibility: auto; contain-intrinsic-height: 1px }
   & .footer { position: fixed; z-index: 3; inset: auto 0 0; height: 80px; padding: 0 var(--side); pointer-events: none; transition: opacity .4s, visibility 0s }
   & .footer::before {
     content: "";
