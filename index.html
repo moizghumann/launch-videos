@@ -2,86 +2,157 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#11100f">
     <title>Launch Videos</title>
-    <link rel="preload" href="/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/style.css">
-    <script type="module" src="/main.js"></script>
+    <meta name="description" content="Launch films from startups, studios and a few giants, picked for how they move.">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="alternate" type="text/plain" title="Launch Videos for agents" href="/llms.txt">
+    <link rel="alternate" type="application/json" title="Launch Videos as JSON" href="/films.json">
+    <link rel="preconnect" href="https://pbs.twimg.com" crossorigin>
+    <link rel="preconnect" href="https://platform.twitter.com">
+    <script>
+      // Decide the view before anything is drawn, and whether this browser can draw the wall.
+      (root => {
+        let view = new URLSearchParams(location.search).get('view')
+        let plain = matchMedia('(prefers-reduced-motion: reduce)').matches || !window.WebGL2RenderingContext
+        try {
+          view ||= localStorage.getItem('films:view')
+          plain ||= sessionStorage.getItem('films:plain') === '1'
+        } catch {}
+        root.dataset.view = view === 'list' ? 'list' : 'gallery'
+        if (!plain) root.dataset.scene = 'on'
+      })(document.documentElement)
+    </script>
+    <link rel="stylesheet" href="/app/app.css">
+    <script type="module" src="/app/main.js"></script>
   </head>
   <body>
-    <main id="catalog">
-      <header>
-        <h1>Launch Videos</h1>
-        <p>Product launches, trailers and announcement films.</p>
-      </header>
-      <div class="toolbar">
-        <div class="filters" role="group" aria-label="Filter by category"></div>
-        <button id="playable-only" type="button" aria-pressed="true">Playable</button>
-        <label class="sort">
-          <span class="sr-only">Sort videos</span>
-          <select>
-            <option>Recent</option>
-            <option>Oldest</option>
-          </select>
-          <svg aria-hidden="true" viewBox="0 0 16 16"><path d="m5.33 6.67 2.67 2.66 2.67-2.66"/></svg>
-        </label>
-      </div>
-      <div role="status" class="sr-only"></div>
-      <div class="catalog-empty" hidden><p></p><button type="button">Show all videos</button></div>
-      <ul aria-label="Launch videos"></ul>
-    </main>
-    <main id="detail" hidden>
-      <nav class="detail-nav" aria-label="Breadcrumb">
-        <a class="back-link" href="/" data-catalog>
-          <svg aria-hidden="true" viewBox="0 0 20 20"><path d="m12 5-5 5 5 5M7 10h9"/></svg>
-          Launch Videos
-        </a>
+    <a class="skip" href="#films" data-skip>Skip to the list</a>
+
+    <header class="top">
+      <a class="mark" href="/" aria-label="Launch Videos, home"><span>Launch</span><span>videos</span></a>
+      <nav class="version glass" aria-label="Page version">
+        <span class="version__option" aria-current="page">Human</span>
+        <a class="version__option" href="/ai">Machine</a>
       </nav>
-      <div class="detail-content">
-        <section class="detail-feature" aria-labelledby="video-title">
-          <div class="detail-media">
-            <img class="detail-poster" alt="" hidden>
-            <video class="detail-video" preload="metadata" playsinline aria-label="Launch video" hidden></video>
-            <button class="play-video" type="button" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5l12 7-12 7Z" fill="currentColor" stroke="none"/></svg><span class="sr-only">Retry video</span></button>
-            <div class="preview-notice">
-              <svg aria-hidden="true" viewBox="0 0 20 20"><path d="m7 5 8 5-8 5V5Z" fill="currentColor" stroke="none"/></svg>
-              Video preview
-            </div>
-          </div>
-          <div class="detail-info">
-            <div class="detail-brands"></div>
-            <h1 id="video-title" tabindex="-1"></h1>
-            <p class="detail-metadata" hidden></p>
-            <p class="detail-description" hidden></p>
-            <p class="playback-note" role="status">Playback will be available when the video source is connected.</p>
-            <a class="detail-video-source detail-license" target="_blank" rel="noopener noreferrer" hidden>Creator’s video source</a>
-            <a class="detail-license" target="_blank" rel="noopener noreferrer" hidden>View media license</a>
-            <div class="detail-categories"></div>
-            <a class="detail-source" target="_blank" rel="noopener noreferrer" hidden>View original post on X <span aria-hidden="true">↗</span></a>
-          </div>
-        </section>
-        <section class="related" aria-labelledby="related-title">
-          <header class="related-header">
-            <h2 id="related-title">Related videos</h2>
-            <a href="/" data-catalog>View all</a>
-          </header>
-          <ul aria-label="Related videos"></ul>
-        </section>
+    </header>
+
+    <main class="page" id="main">
+      <div class="intro" data-intro>
+        <div class="intro__line" data-intro-part>
+          <svg class="camera" viewBox="0 0 124 112" fill="none" aria-hidden="true">
+            <defs><linearGradient id="dial" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f2603c"/><stop offset="1" stop-color="#e43910"/></linearGradient></defs>
+            <g class="camera__reel">
+              <circle cx="34" cy="26" r="23" fill="#1b1917" stroke="#3a3633" stroke-width="2"/>
+              <circle cx="34" cy="13.5" r="5.5" fill="#0c0b0a"/><circle cx="23.2" cy="32.2" r="5.5" fill="#0c0b0a"/><circle cx="44.8" cy="32.2" r="5.5" fill="#0c0b0a"/>
+              <circle cx="34" cy="26" r="3" fill="#6f6a63"/>
+            </g>
+            <g class="camera__reel">
+              <circle cx="78" cy="31" r="18" fill="#1b1917" stroke="#3a3633" stroke-width="2"/>
+              <circle cx="78" cy="21.5" r="4.2" fill="#0c0b0a"/><circle cx="69.8" cy="35.8" r="4.2" fill="#0c0b0a"/><circle cx="86.2" cy="35.8" r="4.2" fill="#0c0b0a"/>
+              <circle cx="78" cy="31" r="2.5" fill="#6f6a63"/>
+            </g>
+            <path d="M94 74l23-11.5v41L94 92z" fill="#23211f" stroke="#34312e" stroke-width="2" stroke-linejoin="round"/>
+            <rect x="8" y="51" width="87" height="58" rx="10" fill="#1b1917" stroke="#3a3633" stroke-width="2"/>
+            <rect x="16" y="59" width="71" height="42" rx="6" fill="#0c0b0a" stroke="#2c2926" stroke-width="2"/>
+            <circle cx="36" cy="80" r="12" fill="url(#dial)" stroke="#b42c0b" stroke-width="1.5"/>
+            <path d="M32.8 74.6v10.8l8.8-5.4z" fill="#0c0b0a"/>
+            <rect class="camera__bar" x="55" y="71" width="25" height="6" rx="3" fill="#f2efe8"/>
+            <rect x="55" y="83" width="14" height="6" rx="3" fill="#6f6a63"/>
+            <rect class="camera__light" x="73" y="83" width="7" height="6" rx="3" fill="#6f6a63"/>
+          </svg>
+        </div>
+        <div class="intro__lead">
+          <h1 class="intro__line" data-intro-part>Launch Videos</h1>
+          <p><span class="intro__line" data-intro-part>The films teams make</span> <span class="intro__line" data-intro-part>for the day it ships.</span></p>
+        </div>
+        <p class="intro__text">Launch films from startups, studios and a few giants, picked for how they move. No feature demos. Play any of them here, then go and tell whoever made it.</p>
       </div>
+
+      <section class="films" id="films" aria-labelledby="films-title" tabindex="-1">
+        <h2 class="unseen" id="films-title">The films</h2>
+        <ol class="films__best" role="list" data-best hidden></ol>
+      </section>
+
+      <footer class="footer">
+        <p>Every film belongs to the people who made it.</p>
+        <time class="footer__clock" data-clock></time>
+      </footer>
     </main>
-    <template id="preview">
-      <li>
-        <a class="preview-link">
-          <img class="poster">
-          <div class="brands"></div>
-        <svg class="arrow" aria-hidden="true" viewBox="0 0 28 28">
-          <path d="m10 18 8-8m-6.5 0H18v6.5"/>
-        </svg>
-        <svg class="bookmark" aria-hidden="true" viewBox="0 0 28 28">
-          <path d="M9 19.3V9q0-1 1-1h8q1 0 1 1v10.3q0 1.2-1 .55L14 17l-4 2.85q-1 .65-1-.55Z"/>
-        </svg>
-        </a>
-      </li>
-    </template>
+
+    <div class="wall" aria-hidden="true" data-wall></div>
+    <canvas class="scene" aria-hidden="true" data-canvas></canvas>
+
+    <section class="stage" id="stage" aria-labelledby="stage-name" tabindex="-1">
+      <div class="stage__floor" data-floor>
+        <a class="stage__picture stage__beside stage__beside--before" draggable="false" data-beside="-1"><img alt="" draggable="false" crossorigin="anonymous" hidden><span class="stage__beside-name"></span></a>
+        <div class="stage__picture stage__shot" data-shot>
+          <img alt="" draggable="false" crossorigin="anonymous" hidden>
+          <div class="stage__screen" data-screen></div>
+          <button class="stage__play glass" type="button" data-play><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M8.5 5.6v12.8a.6.6 0 0 0 .92.5l9.9-6.4a.6.6 0 0 0 0-1L9.42 5.1a.6.6 0 0 0-.92.5z" fill="currentColor"/></svg><span class="unseen" data-play-label>Play</span></button>
+        </div>
+        <a class="stage__picture stage__beside stage__beside--after" draggable="false" data-beside="1"><img alt="" draggable="false" crossorigin="anonymous" hidden><span class="stage__beside-name"></span></a>
+      </div>
+      <div class="stage__words">
+        <div class="stage__lead" data-part data-lead><h2 id="stage-name" data-name></h2> <p data-note></p></div>
+        <div class="stage__side">
+          <div class="stage__facts" data-part>
+            <ul class="stage__types" role="list" aria-label="Type" data-types></ul>
+            <p class="stage__added" data-added></p>
+          </div>
+          <div class="stage__actions" data-part>
+            <a class="button" target="_blank" rel="noopener" data-visit aria-keyshortcuts="v"></a>
+            <button class="button button--pale" type="button" data-copy aria-keyshortcuts="c">Copy link</button>
+          </div>
+        </div>
+      </div>
+      <p class="unseen" role="status" aria-live="polite" data-said></p>
+    </section>
+
+    <div class="dock" data-dock data-mode="browse">
+      <span class="dock__glass glass" aria-hidden="true" data-glass></span>
+      <div class="dock__bar dock__bar--browse" role="group" aria-label="Looking around" data-bar="browse">
+        <button class="dock__home" type="button" data-home aria-label="Back to the start">
+          <svg viewBox="0 0 30 30" width="28" height="28" fill="none" aria-hidden="true">
+            <circle cx="15" cy="15" r="13" fill="#0c0b0a" stroke="#6b665f"/>
+            <g class="dock__reel" data-hand>
+              <circle cx="15" cy="15" r="10" fill="#e43910"/>
+              <circle cx="15" cy="9.4" r="2.5" fill="#0c0b0a"/><circle cx="10.1" cy="17.8" r="2.5" fill="#0c0b0a"/><circle cx="19.9" cy="17.8" r="2.5" fill="#0c0b0a"/>
+              <circle cx="15" cy="15" r="1.2" fill="#0c0b0a"/>
+            </g>
+          </svg>
+        </button>
+        <div class="switch" role="group" aria-label="View">
+          <span class="switch__thumb" aria-hidden="true"></span>
+          <button class="switch__option" type="button" data-to="gallery" aria-pressed="true">Gallery</button>
+          <button class="switch__option" type="button" data-to="list" aria-pressed="false">List</button>
+        </div>
+        <button class="dock__button" type="button" aria-expanded="false" aria-controls="types" data-filter>Filter <span class="dock__badge" data-filter-count hidden></span></button>
+        <div class="tray" id="types" role="group" aria-label="Filter by type" data-tray inert>
+          <ul class="tray__types" role="list" data-tray-types></ul>
+          <p class="tray__foot"><span data-found></span><button class="tray__clear" type="button" data-types-clear>Clear</button></p>
+        </div>
+        <form class="search" role="search" action="/" data-search-form>
+          <label class="search__label" for="search">
+            <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.75"/><path d="m10.5 10.5 3 3"/></svg>
+            <span class="unseen">Search the films</span>
+          </label>
+          <input class="search__input" id="search" name="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="Search films…" aria-keyshortcuts="/" data-search>
+          <kbd class="search__key" aria-hidden="true">/</kbd>
+          <span class="search__end"><span class="search__count" aria-hidden="true" data-search-count></span><button class="search__clear" type="button" data-search-clear>Cancel</button></span>
+        </form>
+      </div>
+      <div class="dock__bar dock__bar--stage" role="group" aria-label="Along the films" data-bar="stage" inert>
+        <button class="dock__button" type="button" data-step="-1" aria-keyshortcuts="ArrowLeft">Previous</button>
+        <div class="ruler" role="slider" tabindex="0" aria-label="Place among the films" aria-valuemin="1" aria-valuenow="1" data-ruler></div>
+        <button class="dock__button" type="button" data-step="1" aria-keyshortcuts="ArrowRight">Next</button>
+        <button class="dock__button dock__button--on" type="button" data-close aria-keyshortcuts="Escape">Close</button>
+      </div>
+    </div>
+
+    <p class="unseen" role="status" aria-live="polite" data-status></p>
+    <div class="none" data-none hidden><p data-none-text></p><button class="button" type="button" data-none-clear>See every film</button></div>
+    <p class="toast" role="status" aria-live="polite"></p>
   </body>
 </html>

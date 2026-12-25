@@ -24,3 +24,12 @@ export function isApifyRecordSource(value) {
       Boolean(url.searchParams.get('signature'))
   } catch { return false }
 }
+
+// Every catalog film plays: the startup's own file first, then the platform's video-only player.
+export function playback(video, sources) {
+  const native = nativePlaybackSource(video, sources)
+  if (native && !isApifyRecordSource(native)) return { type: 'native', url: native }
+  if (video.source === 'x' && /^x-\d{12,24}$/.test(video.id)) return { type: 'embed', url: 'https://platform.twitter.com/embed/Tweet.html?id=' + video.id.slice(2) + '&maxWidth=1920' }
+  if (video.source === 'youtube' && /^yt-[\w-]{11}$/.test(video.id)) return { type: 'embed', url: 'https://www.youtube-nocookie.com/embed/' + video.id.slice(3) + '?rel=0&playsinline=1' }
+  return null
+}

@@ -11,9 +11,9 @@ npm run build
 
 ## Live catalog
 
-`live-videos.json` is the normalized catalog, sorted newest first. It currently contains 119 X launch posts, 27 YouTube launch videos, and six creator-hosted or licensed launch videos (152 total). Three of the curated X launch entries currently have native playback from independent creator MP4s. Six supplemental creator demos and showcases remain stored but are excluded from browsing. The earlier prototype records in `videos.json` remain available by their original routes.
+`live-videos.json` is the normalized catalog, sorted newest first. It shows 341 launch films (304 from X, 20 from YouTube and 17 hosted by the startups themselves), including 116 of the 118 on recent.design/launch-videos as of 26 December 2026. The other two were removed by their owners. Another 138 records that are feature updates, talking heads or demos stay stored with `excludedFromCatalog: true` and are hidden. Remove that field to show one again. The earlier prototype records in `videos.json` remain available by their original routes.
 
-Each live record contains its original source URL, author, date, description, categories and thumbnail. X entries also include a direct video URL and duration. The detail page uses HTML video and browser-native controls for configured independent sources and creator-hosted files. X and YouTube records without an independent source show a poster preview and a link to the source. The catalog defaults to Playable only; toggle it off to browse all saved entries.
+Each live record contains its original source URL, author, date, description, categories and thumbnail. Every film in the catalog plays on its detail page: from the creator's own file in the browser's video player when there is one, otherwise in X's video-only player or YouTube's player. `scripts/playback-source.mjs` makes that choice, and a record with no way to play is left out. Players fill a responsive frame that follows the film's shape; X shows tall films inside a square. The X player address (`platform.twitter.com/embed/Tweet.html`) is where X's own video link redirects, not a documented API, so it could change.
 
 ## Free ingestion
 
@@ -41,6 +41,21 @@ The initial visual reference and static fixtures are from [Recent](https://recen
 
 A macOS LaunchAgent named `com.moiz.launch-videos.sync` is registered in the current login session to run every 12 hours. Its ignored configuration is `.sync-agent.plist`. The local API token stays outside GitHub. The schedule runs only while this login session is available and may need to be reloaded after logout or reboot. To stop it, use `launchctl bootout gui/$(id -u)/com.moiz.launch-videos.sync`. Manual sync and watch mode remain available.
 
+## Find and review films
+
+```sh
+npm run films          # Search X for the last 3 weeks, then fill the review page
+npm run films -- deep  # Search the last year, week by week
+npm run films -- show  # Refill the review page without searching
+npm run films -- show x-123 x-456  # Put specific finds on the review page
+```
+
+The search looks for launches that went big: at least a million views, or 300,000 from a small account. It also checks the startups and founders in `launch-accounts.json` and the founder profiles linked from YC's public company pages (cached in the ignored `.founders.json`), where 150,000 views is enough. It skips large established accounts, sports, entertainment, politics, tokens and tutorials. Views can be bought, so a very low like rate counts against a film and is shown during review. X sometimes drops a group of searches without an error; those are asked again up to three times.
+
+Finds wait in the ignored `.review-queue.json` and nothing is added automatically. The search uses the free Apify credit (`APIFY_TOKEN`) with the same spending cap as the sync.
+
+With `npm run dev` running, open `/review` to watch up to 20 finds and keep (K), drop (D) or undo (U) each one. The Founder-led box (F) sets that category. It is pre-ticked when the Mac's own face detection sees someone close up in at least 3 of 10 sampled frames, which is only a hint: actors count too. Kept films join the catalog. The review page exists only on the local server.
+
 ## Independent native video sources
 
 X's CDN returned HTTP 403 for actual browser MP4 and HLS requests even though HEAD requests succeeded. A free playback library cannot resolve that upstream restriction.
@@ -53,11 +68,23 @@ npm run video:source -- x-2135390209458184644 /media/creator-video.mp4 "Creator-
 
 This source provides native in-page playback. The source plays in the existing native player and the catalog's original attribution is retained. Local media files are excluded from Git; serve them from the local machine for free. For a public deployment, an authorized, publicly reachable video URL is required.
 
+## Startup launch films
+
+`npm run startups` finds launch films that startups host on their own sites. It reads the YC directory, Launch HN and, when `APIFY_TOKEN` is set, X posts with high views for their follower count. Films are checked in Chrome and queued in the ignored `.startup-queue.json`; nothing is added automatically.
+
+```sh
+npm run startups                    # Find new films
+npm run startups list               # Show the queue
+npm run startups approve <id> <id>  # Add films to the catalog
+```
+
+Films stream from the startup's site and are not copied, so a film stops working if the startup removes it. Dates come from the YC or Launch HN listing unless the film is matched to an X post.
+
 ## YouTube discovery
 
 While playback coverage is being resolved, the local schedule has `CATALOG_DISCOVERY_PAUSED=1` in `.env.local`. The sync continues processing existing media and creator source matches. Explicit `npm run sync -- --discover` resumes discovery for a single run. Discovery screens for genuine launches and rejects feature demos, roundups, routine updates and integration announcements. Sixteen previously collected non-launch or supplemental demonstration entries are excluded from catalog browsing while their original records remain stored.
 
-The scheduled sync also polls the public YouTube Atom feeds for 25 verified product and technology channels, including OpenAI, Figma, Anthropic, Framer, Linear, Notion, Raycast, ElevenLabs, and Google DeepMind. Set `YOUTUBE_CHANNEL_IDS` to a comma-separated list of official channel IDs in `.env.local` to customize the feed. `npm run youtube:sync` runs discovery independently. YouTube records retain source attribution and are visible in the full catalog; native playback requires a separately authorized file. Atom feeds omit video duration, so this field is left blank. Feed failures leave the catalog intact. The expanded feed scan returned 27 launch records, adding 22 to the catalog without paid API usage.
+The scheduled sync also polls the public YouTube Atom feeds for 25 verified product and technology channels, including OpenAI, Figma, Anthropic, Framer, Linear, Notion, Raycast, ElevenLabs, and Google DeepMind. Set `YOUTUBE_CHANNEL_IDS` to a comma-separated list of official channel IDs in `.env.local` to customize the feed. `npm run youtube:sync` runs discovery independently. YouTube records retain source attribution and play in YouTube's player. Atom feeds omit video duration, so this field is left blank. Feed failures leave the catalog intact. The expanded feed scan returned 27 launch records, adding 22 to the catalog without paid API usage.
 
 ## Native media automation
 
@@ -67,13 +94,13 @@ Local storage is the default and incurs no cloud charges. R2 support is prepared
 
 R2 settings go in `.env.local`: `MEDIA_STORAGE=r2`, `R2_ACCOUNT_ID`, `R2_BUCKET`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_PLAYER_URL` (the deployed `https://...workers.dev` root). R2 is metered above its free allowance, so the application cap and the Worker free request limit are intended to keep usage within the allowance, but Cloudflare does not provide an account-wide hard $0 ceiling for R2. No cloud subscription or bucket has been activated. The initial audit showed 102 catalog videos and zero authorized files supplied, with approximately 0.82 GB estimated compressed size. The synthetic FFmpeg MP4 played inside the native browser player, and the local Wrangler R2 runtime uploaded the encoded file and returned verified full and partial byte responses. Mobile YouTube detail checks also passed. Live R2 upload remains unverified.
 
-The current deployment uses local storage by request. The creator-authorized Blender 4.2 LTS showcase was fetched from its explicitly enabled download link on Blender’s PeerTube instance, compressed to H.264/AAC and verified in the native detail player. Its original source and CC BY 4.0 license are linked on the detail page. The original X entries retain their source links; the platform widget has been removed. X access restrictions are respected; the Apify integration handles discovery and metadata. The original X videos have not been copied into local storage.
+The current deployment uses local storage by request. The creator-authorized Blender 4.2 LTS showcase was fetched from its explicitly enabled download link on Blender’s PeerTube instance, compressed to H.264/AAC and verified in the native detail player. Its original source and CC BY 4.0 license are linked on the detail page. The original X entries retain their source links. X access restrictions are respected; the Apify integration handles discovery and metadata. The original X videos have not been copied into local storage.
 
 The original 102 X videos were tested through the video-only player in real Chrome. All 102 exposed a playable control. Playback was confirmed for all 102, including 38 controls that required a retry with elapsed-time checks. The backfill introduced 17 accepted X videos after reviewing the results. Apify reported $0.1171 of its included $5 free usage after discovery.
 
 ## Clean native playback
 
-The reference site uses browser HTML video controls with resolution-specific MP4s on its own CDN. The app now uses the same browser-native playback mechanism with independently available sources. The original Linear Loops X post was matched to its creator-hosted MP4 using the announcement, date, duration and matching visuals. The Framer image and shader generation and Agent Templates posts were matched to the official announcement pages linked from those posts, with corresponding video durations. The public creator-hosted Framer and Linear product clips are streamed from the creators’ own sites; the Blender launch reel remains local. Nine native sources were verified in Chrome. Platform-only videos are preserved as previews with source links, and no X or YouTube iframe is loaded.
+The reference site uses browser HTML video controls with resolution-specific MP4s on its own CDN. The app now uses the same browser-native playback mechanism with independently available sources. The original Linear Loops X post was matched to its creator-hosted MP4 using the announcement, date, duration and matching visuals. The Framer image and shader generation and Agent Templates posts were matched to the official announcement pages linked from those posts, with corresponding video durations. The public creator-hosted Framer and Linear product clips are streamed from the creators’ own sites; the Blender launch reel remains local. Nine native sources were verified in Chrome. Films without an independent source play in X's or YouTube's own player.
 
 ### Automatic creator-source discovery
 

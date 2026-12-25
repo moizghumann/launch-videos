@@ -27,3 +27,14 @@ creator-playback-sources.json.*.tmp
 .creator-page-index.json.tmp
 
 .site-build/
+
+.startup-queue.json
+.startup-queue.json.tmp
+
+.review-queue.json
+.review-queue.json.tmp
+.founders.json
+.founders.json.tmp
+
+# The front end from before the wall redesign, kept until the new one is approved.
+.previous-ui/

@@ -1,0 +1,358 @@
+import films from 'virtual:films'
+import { Dock, Ruler } from './dock.js'
+import { all, count, one, plainClick, root, toast, typing } from './dom.js'
+import { Flat } from './flat.js'
+import { Gallery } from './gallery.js'
+import { List } from './list.js'
+import { indexOf, search } from './search.js'
+import { Stage } from './stage.js'
+
+films.forEach((film, index) => Object.assign(film, { index, path: '/videos/' + film.id }))
+const everything = films.map(film => film.index)
+const byPath = new Map(films.map(film => [film.path, film.index]))
+const words = indexOf(films)
+const input = one('[data-search]')
+const status = one('[data-status]')
+const types = new Set()
+const siteTitle = document.title
+let keyboard = false // Whether the last thing used was the keyboard.
+
+history.scrollRestoration = 'manual'
+const list = new List(films)
+
+function build() {
+  if (root.dataset.scene) {
+    try { return new Gallery(films, one('[data-canvas]'), root.dataset.view) } catch (error) {
+      console.warn('The wall can’t be drawn here, so the films are shown in a grid.', error)
+      delete root.dataset.scene
+      one('.wall__ring')?.remove()
+    }
+  }
+  return new Flat(films, root.dataset.view)
+}
+const gallery = build()
+const drawn = gallery instanceof Gallery
+
+const ruler = new Ruler({ slide: index => gallery.slide(index), go: index => go(index) })
+const stage = new Stage(films, gallery, { follow: reel => ruler.follow(reel), close: () => close(), go })
+const dock = new Dock(room => {
+  // Films on the wall keep clear of the dock. The stage only needs the bar, whatever the tray does.
+  if (stage.open || !dock?.open) stage.measure(room)
+  gallery.fit({ top: innerWidth < 600 ? 72 : 84, bottom: room, side: innerWidth < 600 ? 16 : 24 })
+})
+stage.measure()
+
+// ---- Opening, moving along, closing
+
+const addressOf = path => {
+  const query = new URLSearchParams()
+  if (input.value.trim()) query.set('q', input.value.trim())
+  if (types.size) query.set('type', [...types].join(','))
+  const text = query.toString()
+  return path + (text ? '?' + text : '')
+}
+
+function name(film) {
+  document.title = film ? film.name + ' · ' + siteTitle : siteTitle
+}
+
+function present(film, options) {
+  stage.show()
+  dock.show('stage')
+  ruler.measure(gallery.order.length)
+  one('#main').inert = true
+  gallery.open(film, options)
+  announce()
+  one('#stage').focus({ preventScroll: true })
+}
+
+function open(film) {
+  history.pushState({ opened: true }, '', addressOf(films[film].path))
+  present(film)
+}
+
+function announce() {
+  const index = Math.round(gallery.reel.target)
+  const film = films[gallery.filmAt(index)]
+  if (!film) return
+  const total = gallery.order.length
+  const place = ((index % total) + total) % total
+  ruler.say(place, film.name)
+  one('[data-said]').textContent = `${film.name}, ${place + 1} of ${total}`
+  name(film)
+}
+
+function go(index, speed) {
+  if (!stage.open) return
+  // The ruler counts from the first film, but the reel may have gone round a few times.
+  gallery.go(index, speed)
+  announce()
+  const film = films[gallery.filmAt(index)]
+  if (film && location.pathname !== film.path) history.replaceState(history.state, '', addressOf(film.path))
+}
+
+function leave() {
+  if (!stage.open) return
+  const film = gallery.filmAt(Math.round(gallery.reel.target))
+  stage.hide()
+  dock.show('browse')
+  one('#main').inert = false
+  name()
+  gallery.close()
+  if (gallery.view === 'list') {
+    const { top, bottom } = films[film].row.getBoundingClientRect()
+    if (top < 72 || bottom > innerHeight - 96) films[film].row.scrollIntoView({ block: 'center' })
+  }
+  films[film].link.focus({ preventScroll: true })
+}
+
+function close() {
+  if (!stage.open) return
+  if (history.state?.opened) history.back()
+  else history.pushState(null, '', addressOf('/'))
+  leave()
+}
+
+addEventListener('popstate', () => {
+  readFilters()
+  const film = byPath.get(location.pathname)
+  if (film === undefined) return leave()
+  if (!stage.open) return present(film)
+  const at = gallery.order.indexOf(film)
+  const now = Math.round(gallery.reel.target)
+  const total = gallery.order.length
+  const around = total >= 5 ? now + ((((at - now) % total) + total + total / 2) % total) - total / 2 : at
+  go(Math.round(around))
+})
+
+gallery.onopen = open
+list.el.addEventListener('click', event => {
+  const link = event.target.closest('.row__link')
+  if (!link || !plainClick(event)) return
+  event.preventDefault()
+  open(Number(link.dataset.film))
+})
+
+// ---- Gallery and list
+
+function view(to) {
+  if (to === root.dataset.view) return
+  const wall = gallery.wall
+  const home = drawn && (wall.grid || Math.hypot(wall.x.value, wall.y.value) < wall.cardW * 0.6)
+  const middle = drawn && gallery.view === 'gallery' ? wall.at(wall.central() ?? { c: 0, r: 0 }) : list.central()
+  const top = scrollY < 120
+  gallery.to(to, () => {
+    root.dataset.view = to
+    if (to === 'list') {
+      const row = !home && middle >= 0 ? films[middle].row : null
+      if (row) row.scrollIntoView({ block: 'center' })
+      else scrollTo(0, 0)
+      return
+    }
+    scrollTo(0, 0)
+    if (!drawn || wall.grid) return
+    const cell = top || middle === null ? null : wall.nearest(middle)
+    const at = cell ? wall.place(cell) : { x: 0, y: 0 }
+    wall.look(at.x, at.y)
+  })
+  press()
+  try { localStorage.setItem('films:view', to) } catch {}
+}
+
+function press() {
+  for (const button of all('[data-to]')) button.setAttribute('aria-pressed', String(button.dataset.to === root.dataset.view))
+}
+for (const button of all('[data-to]')) button.addEventListener('click', () => view(button.dataset.to))
+one('[data-skip]').addEventListener('click', event => {
+  event.preventDefault()
+  view('list')
+  one('#films').focus()
+})
+
+// ---- Filters and search
+
+const chips = new Map()
+for (const type of ['Founder-led', ...new Set(films.flatMap(film => film.types))]) {
+  const total = films.filter(film => (type === 'Founder-led' ? film.founder : film.types.includes(type))).length
+  if (!total) continue
+  const chip = document.createElement('button')
+  chip.type = 'button'
+  chip.className = 'chip'
+  chip.append(type + ' ', Object.assign(document.createElement('span'), { textContent: total }))
+  chip.addEventListener('click', () => {
+    if (!types.delete(type)) types.add(type)
+    filter()
+  })
+  chips.set(type, chip)
+  const item = document.createElement('li')
+  item.append(chip)
+  one('[data-tray-types]').append(item)
+}
+
+// Any of the chosen types will do, but founder-led narrows them.
+function matches(film) {
+  if (types.has('Founder-led') && !film.founder) return false
+  const chosen = [...types].filter(type => type !== 'Founder-led')
+  return !chosen.length || chosen.some(type => film.types.includes(type))
+}
+
+let shown = ''
+function filter({ address = true } = {}) {
+  const query = input.value.trim()
+  const hits = search(words, query)?.filter(hit => matches(films[hit.film])) ?? null
+  const order = hits ? hits.map(hit => hit.film) : everything.filter(film => matches(films[film]))
+  const narrowed = Boolean(hits) || types.size > 0
+
+  for (const [type, chip] of chips) chip.setAttribute('aria-pressed', String(types.has(type)))
+  const badge = one('[data-filter-count]')
+  badge.hidden = !types.size
+  badge.textContent = types.size
+  one('[data-found]').textContent = count(order.length)
+  one('[data-types-clear]').hidden = !types.size
+  one('[data-search-count]').textContent = query ? order.length : ''
+  one('[data-search-form]').toggleAttribute('data-filled', Boolean(input.value))
+  root.toggleAttribute('data-narrowed', narrowed)
+  one('[data-none]').hidden = order.length > 0
+  one('[data-none-text]').textContent = query ? `No films match “${query}”${types.size ? ' with these filters' : ''}.` : 'No films match these filters.'
+  if (address && !stage.open) history.replaceState(history.state, '', addressOf(location.pathname))
+
+  const key = narrowed + ':' + order.join()
+  if (key === shown) return
+  const first = !shown
+  shown = key
+  list.show(order, hits)
+  if (gallery.view === 'list' && !first) scrollTo(0, 0)
+  if (!first || narrowed) gallery.find(order, { grid: narrowed })
+  if (first && narrowed) gallery.title?.jump(0)
+  if (!first) status.textContent = count(order.length)
+}
+
+function readFilters() {
+  const query = new URLSearchParams(location.search)
+  input.value = query.get('q') ?? ''
+  types.clear()
+  for (const type of (query.get('type') ?? '').split(',')) if (chips.has(type)) types.add(type)
+  filter({ address: false })
+}
+
+function clearFilters() {
+  types.clear()
+  input.value = ''
+  filter()
+}
+
+let typed = 0
+input.addEventListener('input', () => {
+  clearTimeout(typed)
+  one('[data-search-form]').toggleAttribute('data-filled', Boolean(input.value))
+  typed = setTimeout(filter, 90)
+})
+input.addEventListener('focus', () => dock.choose(false))
+one('[data-search-form]').addEventListener('submit', event => {
+  event.preventDefault()
+  clearTimeout(typed)
+  filter()
+  input.blur()
+})
+one('[data-search-clear]').addEventListener('click', () => {
+  input.value = ''
+  filter()
+  input.blur()
+})
+one('[data-types-clear]').addEventListener('click', () => {
+  types.clear()
+  filter()
+})
+one('[data-none-clear]').addEventListener('click', clearFilters)
+function home() {
+  clearFilters()
+  if (gallery.view === 'list') scrollTo({ top: 0, behavior: drawn ? 'smooth' : 'auto' })
+  else gallery.goHome()
+}
+one('[data-home]').addEventListener('click', home)
+one('.mark').addEventListener('click', event => {
+  if (!plainClick(event)) return
+  event.preventDefault()
+  if (stage.open) {
+    history.pushState(null, '', '/')
+    leave()
+  }
+  home()
+})
+
+// ---- Keyboard
+
+for (const button of all('[data-step]')) button.addEventListener('click', () => stage.step(Number(button.dataset.step)))
+one('[data-close]').addEventListener('click', close)
+
+list.el.addEventListener('focusin', event => {
+  const film = event.target.closest('.row__link')?.dataset.film
+  if (film !== undefined && keyboard) gallery.focus(Number(film))
+})
+list.el.addEventListener('focusout', event => { if (!list.el.contains(event.relatedTarget)) gallery.unfocus() })
+addEventListener('pointerdown', () => { keyboard = false }, true)
+
+const ARROWS = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }
+document.addEventListener('keydown', event => {
+  keyboard = true
+  if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return
+  const { key } = event
+  if (typing(event.target)) {
+    if (key !== 'Escape') return
+    if (input.value) {
+      input.value = ''
+      filter()
+    } else input.blur()
+    return
+  }
+  if (stage.open) {
+    const by = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[key]
+    if (by) stage.step(by)
+    else if (key === 'Home' || key === 'End') {
+      const total = gallery.order.length
+      go(Math.floor(Math.round(gallery.reel.target) / total) * total + (key === 'End' ? total - 1 : 0))
+    } else if (key === 'Escape') close()
+    else if (key === 'v') stage.visit.click()
+    else if (key === 'c') stage.copy()
+    else return
+    return event.preventDefault()
+  }
+  if (key === '/') {
+    event.preventDefault()
+    input.focus()
+  } else if (key === 'Escape' && root.hasAttribute('data-narrowed')) clearFilters()
+  else if (drawn && gallery.view === 'gallery' && ARROWS[key] && !event.target.closest('.dock')) {
+    event.preventDefault()
+    const film = gallery.toward(...ARROWS[key])
+    if (film >= 0) films[film].link.focus({ preventScroll: true })
+    else if (film === -1) document.activeElement?.blur?.()
+  }
+})
+
+// ---- The rest of the page
+
+addEventListener('scroll', () => gallery.scrolled(), { passive: true })
+for (const type of ['wheel', 'touchmove']) addEventListener(type, () => gallery.hurry(), { passive: true })
+const clock = one('[data-clock]')
+const tell = () => { clock.textContent = new Intl.DateTimeFormat(undefined, { timeStyle: 'short' }).format(new Date()) }
+tell()
+setInterval(tell, 15000)
+
+press()
+dock.shape()
+readFilters()
+const first = byPath.get(location.pathname)
+if (first !== undefined) present(first, { instant: true })
+else {
+  if (location.pathname !== '/') {
+    history.replaceState(null, '', '/')
+    toast('That film isn’t here any more.', 4000)
+  }
+  if (drawn && gallery.view === 'gallery') {
+    await gallery.warm(1200)
+    // Someone may already have moved on while the pictures loaded.
+    if (!gallery.begun && gallery.view === 'gallery') gallery.arrive()
+  }
+}
+root.dataset.ready = 'true'
+if (drawn) (window.requestIdleCallback ?? setTimeout)(() => gallery.stock())

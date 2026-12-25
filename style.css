@@ -55,8 +55,10 @@ select {
   background: var(--surface);
   color: inherit;
   padding-inline: 11px 21px;
+  white-space: nowrap;
   box-shadow: var(--shadow);
 }
+select::picker-icon { display: none }
 svg {
   position: absolute;
   pointer-events: none;
@@ -177,7 +179,10 @@ li svg {
 .detail-media {
   position: relative;
   aspect-ratio: var(--detail-ratio, 16 / 9);
-  max-height: min(75svh, 720px);
+  /* Cap tall films by width so the frame keeps the film's shape. */
+  max-width: calc(min(75svh, 720px) * var(--detail-ratio, 1.7778));
+  width: 100%;
+  margin-inline: auto;
   background: #111;
   border-radius: 12px;
   overflow: hidden;
@@ -286,7 +291,7 @@ li svg {
 
 
 
-#playable-only { margin-inline-start: auto; white-space: nowrap; }
-#playable-only + .sort { margin-inline-start: 0; }
 .catalog-empty { padding: 32px 0; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-#playable-only[aria-pressed="true"] { background: var(--ink); color: white; }
+
+.detail-embed { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; color-scheme: light; opacity: 0; transition: opacity .2s ease-out }
+.detail-embed.ready { opacity: 1 }
