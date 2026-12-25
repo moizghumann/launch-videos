@@ -36,3 +36,8 @@ Measured on browsing.witharc.co on 26 December 2026 (its code, 40 captures and 1
 - Films play on the stage. YouTube and startup files start on one click anywhere. X's player only starts from a click inside it, so its play button is left open while the rest of the picture still swipes.
 - Films that aren't 16:9 are cropped on the wall and open out to their full shape as they reach the stage.
 - Without WebGL, or with reduced motion, the same films appear in a plain grid with fades.
+
+## Where the code is
+- `app/main.js` ties it together: addresses, views, filters, search and keys. `app/gallery.js` directs the wall, `app/wall.js` places it, `app/scene.js` draws it.
+- `app/stage.js` is one film up close, `app/player.js` plays it, `app/list.js` holds the rows, `app/dock.js` the bar, `app/search.js` the matching.
+- `app/flat.js` stands in for the gallery without WebGL or with reduced motion.

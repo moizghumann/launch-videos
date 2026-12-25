@@ -8,6 +8,7 @@ const ASIDE = /^(get started|try (it|now)|available (now|today|in)|download|link
 export function noteFor(text, name) {
   const lines = text
     .replace(/https?:\/\/\S+/g, '')
+    .replace(/\uf8ff\s*/g, 'Apple ') // Only Apple's own fonts have this logo.
     .replace(EMOJI, '')
     .replace(/(^|\s)#\w+(?=\s*($|\n|#))/g, '$1')
     .split(/\n+/)

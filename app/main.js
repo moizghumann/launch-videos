@@ -38,7 +38,7 @@ const stage = new Stage(films, gallery, { follow: reel => ruler.follow(reel), cl
 const dock = new Dock(room => {
   // Films on the wall keep clear of the dock. The stage only needs the bar, whatever the tray does.
   if (stage.open || !dock?.open) stage.measure(room)
-  gallery.fit({ top: innerWidth < 600 ? 72 : 84, bottom: room, side: innerWidth < 600 ? 16 : 24 })
+  gallery.fit({ top: innerWidth < 600 ? 72 : 84, bottom: room, side: innerWidth < 600 ? 16 : 40 })
 })
 stage.measure()
 
@@ -147,6 +147,7 @@ function view(to) {
       const row = !home && middle >= 0 ? films[middle].row : null
       if (row) row.scrollIntoView({ block: 'center' })
       else scrollTo(0, 0)
+      list.stagger()
       return
     }
     scrollTo(0, 0)
@@ -338,6 +339,7 @@ const tell = () => { clock.textContent = new Intl.DateTimeFormat(undefined, { ti
 tell()
 setInterval(tell, 15000)
 
+input.placeholder = `Search ${count(films.length)}…`
 press()
 dock.shape()
 readFilters()

@@ -8,7 +8,6 @@ const PAUSE = 120 // The wheel has stopped after this many ms.
 const SLIDE = 90 // How far the words slide between films.
 const RISE = 28
 const day = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone: 'UTC' })
-const clock = seconds => Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0')
 
 // One film up close: its player, its words, and every way to move along or leave.
 export class Stage {
@@ -40,13 +39,13 @@ export class Stage {
     this.room = room
     const [width, height] = [innerWidth, innerHeight]
     const phone = width < 700
-    const top = phone ? 72 : 76
-    const words = phone ? 236 : 128
+    const top = phone ? Math.min(84, height * 0.1) : 84
+    const words = phone ? 220 : 136
     const tall = Math.max(height - top - room - words, 120)
-    const w = Math.round(Math.min(phone ? width - 32 : width * 0.7, 1480, tall * 16 / 9))
+    const w = Math.round(Math.min(phone ? width - 48 : width * 0.7, 1480, tall * 16 / 9))
     const h = w * 9 / 16
     const y = Math.round(top + Math.max(0, tall - h) / 2 + h / 2)
-    const gap = clamp(width * 0.0155, 14, 26)
+    const gap = phone ? 12 : clamp(width * 0.0195, 16, 32)
     this.frame = { x: width / 2, y, w, h }
     this.wing = { x: width / 2 + (w + w * 0.9) / 2 + gap, y, w: w * 0.9 }
     const { style } = this.el
@@ -58,7 +57,7 @@ export class Stage {
     set('--wing-w', w * 0.9)
     set('--wing-off', this.wing.x - width / 2)
     // On a very wide or short window the words still need some width.
-    set('--words-w', phone ? width - 32 : clamp(w, Math.min(560, width - 48), width - 48))
+    set('--words-w', phone ? width - 48 : clamp(w, Math.min(640, width - 80), width - 80))
   }
 
   show() {
@@ -93,6 +92,7 @@ export class Stage {
       part.style.opacity = (shown * away).toFixed(3)
       part.style.transform = `translate3d(${(-aside * 2 * SLIDE).toFixed(2)}px, ${(low + (1 - shown) * RISE).toFixed(2)}px, 0)`
     })
+    this.floor.style.setProperty('--shown', (ease(0.7, 1, u) * away).toFixed(3))
     this.player.follow(centre, this.frame, Math.max(Math.abs(aside), 1 - u))
     const settled = resting && this.open && u > 0.99
     if (!settled) {
@@ -111,18 +111,18 @@ export class Stage {
     const film = this.films[index]
     this.film = index
     this.player.unload()
-    one('[data-name]').textContent = film.name
+    one('[data-name]').textContent = /[.!?…]$/.test(film.name) ? film.name : film.name + '.'
     one('[data-note]').textContent = film.note
     one('[data-types]').replaceChildren(...[film.founder && 'Founder-led', ...film.types].filter(Boolean).map(type => {
       const tag = document.createElement('li')
-      tag.className = type === 'Founder-led' ? 'badge' : 'tag'
+      tag.className = type === 'Founder-led' ? 'tag badge' : 'tag'
       tag.textContent = type
       return tag
     }))
     const date = film.month.endsWith('-00') ? film.month.slice(0, 4) : day.format(new Date(film.date))
-    one('[data-added]').textContent = [film.by && 'By ' + film.by, date, film.seconds && clock(film.seconds)].filter(Boolean).join(' · ')
+    one('[data-added]').textContent = [film.by && 'By ' + film.by, date].filter(Boolean).join(' · ')
     this.visit.href = film.post || film.url
-    this.visit.textContent = film.source === 'youtube' ? 'Watch on YouTube' : film.source === 'x' || film.post ? 'View on X' : 'Visit site'
+    this.visit.textContent = film.source === 'youtube' ? 'Watch on YouTube' : film.source === 'x' || film.post ? 'View on X' : 'Visit ' + new URL(film.url).hostname.replace(/^www\./, '')
 
     const at = Math.round(reel)
     this.beside.forEach((link, side) => {
