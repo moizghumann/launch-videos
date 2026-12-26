@@ -38,9 +38,9 @@ if (!drawn || root.dataset.view === 'list') list.fill()
 const ruler = new Ruler({ slide: index => gallery.slide(index), go: index => go(index) })
 const stage = new Stage(films, gallery, { follow: reel => ruler.follow(reel), close: () => close(), go })
 const dock = new Dock(room => {
-  // Films on the wall keep clear of the dock. The stage only needs the bar, whatever the tray does.
-  if (stage.open || !dock?.open) stage.measure(room)
-  gallery.fit({ top: innerWidth < 600 ? 72 : 84, bottom: room, side: innerWidth < 600 ? 16 : 40 })
+  // Films on the wall keep clear of the dock.
+  stage.measure()
+  gallery.fit({ top: innerWidth < 600 ? 72 : 88, bottom: room, side: Math.min(40, Math.max(16, innerWidth * 0.028)) })
 })
 stage.measure()
 
@@ -93,6 +93,12 @@ function go(index, speed) {
   if (film && location.pathname !== film.path) history.replaceState(history.state, '', addressOf(film.path))
 }
 
+// Worked out by hand, because scrollIntoView() can miss in months that aren't drawn yet.
+function centre(row) {
+  const { top, height } = row.getBoundingClientRect()
+  scrollTo(0, scrollY + top + height / 2 - innerHeight / 2)
+}
+
 function leave() {
   if (!stage.open) return
   const film = gallery.filmAt(Math.round(gallery.reel.target))
@@ -103,7 +109,7 @@ function leave() {
   gallery.close()
   if (gallery.view === 'list') {
     const { top, bottom } = films[film].row.getBoundingClientRect()
-    if (top < 72 || bottom > innerHeight - 96) films[film].row.scrollIntoView({ block: 'center' })
+    if (top < 72 || bottom > innerHeight - 96) centre(films[film].row)
   }
   films[film].link.focus({ preventScroll: true })
 }
@@ -128,6 +134,15 @@ addEventListener('popstate', () => {
 })
 
 gallery.onopen = open
+// A type under a film shows every film of that type.
+stage.ontype = type => {
+  history.pushState(null, '', '/')
+  leave()
+  input.value = ''
+  types.clear()
+  types.add(type)
+  filter()
+}
 list.el.addEventListener('click', event => {
   const link = event.target.closest('.row__link')
   if (!link || !plainClick(event)) return
@@ -147,7 +162,7 @@ function view(to) {
     root.dataset.view = to
     if (to === 'list') {
       const row = !home && middle >= 0 ? films[middle].row : null
-      if (row) row.scrollIntoView({ block: 'center' })
+      if (row) centre(row)
       else scrollTo(0, 0)
       list.fill()
       list.arrive()
@@ -177,28 +192,33 @@ one('[data-skip]').addEventListener('click', event => {
 // ---- Filters and search
 
 const chips = new Map()
-for (const type of ['Founder-led', ...new Set(films.flatMap(film => film.types))]) {
-  const total = films.filter(film => (type === 'Founder-led' ? film.founder : film.types.includes(type))).length
-  if (!total) continue
+const has = (film, type) => (type === 'Founder-led' ? film.founder : film.types.includes(type))
+const totals = ['Founder-led', ...new Set(films.flatMap(film => film.types))]
+  .map(type => [type, films.filter(film => has(film, type)).length])
+  .filter(([, total]) => total)
+  .sort((a, b) => b[1] - a[1])
+for (const [i, [type, total]] of totals.entries()) {
   const chip = document.createElement('button')
   chip.type = 'button'
   chip.className = 'chip'
-  chip.append(type + ' ', Object.assign(document.createElement('span'), { textContent: total }))
+  chip.append(type + ' ', Object.assign(document.createElement('span'), { className: 'chip__count', textContent: total }))
   chip.addEventListener('click', () => {
     if (!types.delete(type)) types.add(type)
     filter()
   })
   chips.set(type, chip)
   const item = document.createElement('li')
+  item.style.setProperty('--i', totals.length - i)
   item.append(chip)
   one('[data-tray-types]').append(item)
 }
 
-// Any of the chosen types will do, but founder-led narrows them.
-function matches(film) {
-  if (types.has('Founder-led') && !film.founder) return false
-  const chosen = [...types].filter(type => type !== 'Founder-led')
-  return !chosen.length || chosen.some(type => film.types.includes(type))
+// Each type chosen narrows it further.
+const matches = film => [...types].every(type => has(film, type))
+
+function fillSearch() {
+  one('[data-search-form]').toggleAttribute('data-filled', Boolean(input.value))
+  one('[data-search-clear]').textContent = input.value ? 'Clear' : 'Cancel'
 }
 
 let shown = ''
@@ -208,17 +228,23 @@ function filter({ address = true } = {}) {
   const order = hits ? hits.map(hit => hit.film) : everything.filter(film => matches(films[film]))
   const narrowed = Boolean(hits) || types.size > 0
 
-  for (const [type, chip] of chips) chip.setAttribute('aria-pressed', String(types.has(type)))
+  // Each count is what's left among the films found, and a type with none can't be chosen.
+  for (const [type, chip] of chips) {
+    const left = order.filter(film => has(films[film], type)).length
+    chip.setAttribute('aria-pressed', String(types.has(type)))
+    chip.disabled = !left && !types.has(type)
+    one('.chip__count', chip).textContent = left
+  }
   const badge = one('[data-filter-count]')
   badge.hidden = !types.size
   badge.textContent = types.size
-  one('[data-found]').textContent = count(order.length)
-  one('[data-types-clear]').hidden = !types.size
+  one('[data-found]').textContent = order.length === films.length ? count(films.length) : `${order.length} of ${count(films.length)}`
+  one('[data-types-clear]').classList.toggle('is-on', types.size > 0)
   one('[data-search-count]').textContent = query ? order.length : ''
-  one('[data-search-form]').toggleAttribute('data-filled', Boolean(input.value))
+  fillSearch()
   root.toggleAttribute('data-narrowed', narrowed)
   one('[data-none]').hidden = order.length > 0
-  one('[data-none-text]').textContent = query ? `No films match “${query}”${types.size ? ' with these filters' : ''}.` : 'No films match these filters.'
+  one('[data-none-text]').textContent = query ? `Nothing here matches “${query}”${types.size ? ' with those types' : ''}.` : 'No film has all of those types.'
   if (address && !stage.open) history.replaceState(history.state, '', addressOf(location.pathname))
 
   const key = narrowed + ':' + order.join()
@@ -249,7 +275,7 @@ function clearFilters() {
 let typed = 0
 input.addEventListener('input', () => {
   clearTimeout(typed)
-  one('[data-search-form]').toggleAttribute('data-filled', Boolean(input.value))
+  fillSearch()
   typed = setTimeout(filter, 90)
 })
 input.addEventListener('focus', () => dock.choose(false))
@@ -257,12 +283,21 @@ one('[data-search-form]').addEventListener('submit', event => {
   event.preventDefault()
   clearTimeout(typed)
   filter()
+  if (!input.value.trim() || !one('[data-none]').hidden) return
   input.blur()
+  open(gallery.order[0])
 })
+input.addEventListener('keydown', event => {
+  if (event.key !== 'ArrowDown' || !gallery.order.length) return
+  event.preventDefault()
+  films[gallery.order[0]].link.focus()
+})
+one('[data-search-clear]').addEventListener('mousedown', event => event.preventDefault())
 one('[data-search-clear]').addEventListener('click', () => {
+  if (!input.value) return input.blur()
   input.value = ''
   filter()
-  input.blur()
+  input.focus()
 })
 one('[data-types-clear]').addEventListener('click', () => {
   types.clear()

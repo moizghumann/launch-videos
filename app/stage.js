@@ -22,7 +22,6 @@ export class Stage {
   frame = { x: 0, y: 0, w: 1, h: 1 }
   wing = { x: 0, y: 0, w: 1 }
   film = null
-  room = 92
   open = false
 
   // `follow(reel)` hears where we are, `close()` is asked to leave, `go(index)` to move along.
@@ -35,17 +34,18 @@ export class Stage {
   }
 
   // Where the film goes: 70% of the window, less where the words need the height.
-  measure(room = this.room) {
-    this.room = room
+  measure() {
     const [width, height] = [innerWidth, innerHeight]
-    const phone = width < 700
-    const top = phone ? Math.min(84, height * 0.1) : 84
-    const words = phone ? 220 : 136
-    const tall = Math.max(height - top - room - words, 120)
-    const w = Math.round(Math.min(phone ? width - 48 : width * 0.7, 1480, tall * 16 / 9))
+    const phone = width < 860
+    const low = height < 560 && width >= 560
+    // Kept free above the film, below it for the words, and under those for the dock.
+    const [top, words, dock] = low ? [56, 60, 76] : phone ? [72, 178, 88] : [84, 128, 92]
+    const tall = height - top - words - dock
+    const w = Math.round(Math.max(phone ? 200 : 240, Math.min(phone ? width - 48 : width * 0.7, 1480, tall * 16 / 9)))
     const h = w * 9 / 16
     const y = Math.round(top + Math.max(0, tall - h) / 2 + h / 2)
-    const gap = phone ? 12 : clamp(width * 0.0195, 16, 32)
+    const gap = phone ? 12 : 28
+    const side = 2 * clamp(width * 0.028, 16, 40)
     this.frame = { x: width / 2, y, w, h }
     this.wing = { x: width / 2 + (w + w * 0.9) / 2 + gap, y, w: w * 0.9 }
     const { style } = this.el
@@ -57,7 +57,7 @@ export class Stage {
     set('--wing-w', w * 0.9)
     set('--wing-off', this.wing.x - width / 2)
     // On a very wide or short window the words still need some width.
-    set('--words-w', phone ? width - 48 : clamp(w, Math.min(640, width - 80), width - 80))
+    set('--words-w', low ? Math.min(width - side, 760) : phone ? width - 48 : Math.max(w, Math.min(width - side, 880)))
   }
 
   show() {
@@ -113,11 +113,17 @@ export class Stage {
     this.player.unload()
     one('[data-name]').textContent = /[.!?…]$/.test(film.name) ? film.name : film.name + '.'
     one('[data-note]').textContent = film.note
+    const letters = film.name.length + film.note.length
+    one('[data-lead]').dataset.size = letters > 260 ? 's' : letters > 190 ? 'm' : letters > 112 ? 'l' : 'xl'
     one('[data-types]').replaceChildren(...[film.founder && 'Founder-led', ...film.types].filter(Boolean).map(type => {
-      const tag = document.createElement('li')
+      const item = document.createElement('li')
+      const tag = document.createElement('button')
+      tag.type = 'button'
       tag.className = type === 'Founder-led' ? 'tag badge' : 'tag'
       tag.textContent = type
-      return tag
+      tag.addEventListener('click', () => this.ontype(type))
+      item.append(tag)
+      return item
     }))
     const date = film.month.endsWith('-00') ? film.month.slice(0, 4) : day.format(new Date(film.date))
     one('[data-added]').textContent = [film.by && 'By ' + film.by, date].filter(Boolean).join(' · ')

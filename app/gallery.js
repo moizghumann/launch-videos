@@ -492,11 +492,13 @@ export class Gallery {
     const from = this.asItIs()
     const lines = all('[data-intro-part]', this.intro)
     const start = lines.map(line => line.getBoundingClientRect())
-    const visible = this.titled && start[0].width > 0 && start.at(-1).bottom > 0 && start[0].top < innerHeight
+    const visible = this.titled && start[0].width > 0 && start.at(-1).bottom > 0 && start[0].top < innerHeight && start.some(({ left, right }) => right > 0 && left < innerWidth)
     this.ringed = null
     this.letGo()
     this.leaveStage()
     if (view === 'gallery') this.wall.halt()
+    // The title may be far off to the side. Left there, it would make a phone zoom the page out for a moment.
+    else this.freeTitle()
     apply()
     this.view = view
     this.scene.paused = view === 'list'
@@ -785,12 +787,14 @@ export class Gallery {
     this.out = out
   }
 
-  placeTitle(camera) {
+  freeTitle() {
     const { style } = this.intro
-    if (this.view !== 'gallery') {
-      if (style.transform) style.transform = style.opacity = style.visibility = ''
-      return
-    }
+    if (style.transform) style.transform = style.opacity = style.visibility = ''
+  }
+
+  placeTitle(camera) {
+    if (this.view !== 'gallery') return this.freeTitle()
+    const { style } = this.intro
     const { wall } = this
     const { x, y } = wall.grid ? this.parting : wall.title
     let box = { x, y, w: wall.zoom / this.closeness.value, h: 1 }
