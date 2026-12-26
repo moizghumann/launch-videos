@@ -53,6 +53,8 @@ mark { background: rgb(228 57 16 / .42); color: inherit; border-radius: 2px }
 @media (prefers-reduced-transparency: reduce) {
   .glass { background: #262421; -webkit-backdrop-filter: none; backdrop-filter: none }
 }
+/* The blur is redrawn with every frame, so it's the first thing to go on a slow machine. */
+[data-light] .glass { background: #262421; -webkit-backdrop-filter: none; backdrop-filter: none }
 .tag { display: inline-block; padding: 2px 6px; border-radius: 2px; background: rgb(242 239 232 / .1); font-size: 12px; font-weight: 600; line-height: 16px; text-transform: uppercase; white-space: nowrap }
 .tag.badge { background: var(--accent-deep); color: #fff }
 .tag:is(button) { position: relative; transition: background .12s }
@@ -67,7 +69,7 @@ mark { background: rgb(228 57 16 / .42); color: inherit; border-radius: 2px }
 
 /* ---- Top */
 .top { position: fixed; z-index: 6; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding: max(20px, env(safe-area-inset-top)) var(--side) 20px; pointer-events: none }
-.top::before { content: ""; position: absolute; z-index: -1; inset: 0 0 -28px; background: linear-gradient(rgb(17 16 15 / .94) 10%, rgb(17 16 15 / .62) 52%, transparent); transition: opacity .4s }
+.top::before { content: ""; position: absolute; z-index: -1; inset: 0 0 -28px; background: linear-gradient(rgb(17 16 15 / .94) 10%, rgb(17 16 15 / .62) 52%, transparent); transition: opacity .24s }
 [data-stage="open"] .top::before { opacity: 0 }
 .top > * { pointer-events: auto }
 .mark { display: grid; font-weight: 500; line-height: 16px; letter-spacing: -.01em; text-decoration: none }
@@ -101,37 +103,35 @@ mark { background: rgb(228 57 16 / .42); color: inherit; border-radius: 2px }
 .month__title { position: sticky; top: 88px; align-self: start; display: flex; flex-direction: column; padding-block: 20px 40px; font-size: 15px }
 .month__count { color: var(--faint); font-weight: 400 }
 .films__best { margin-inline-start: 216px }
-.row { position: relative; z-index: 0; border-block-start: 1px solid var(--line) }
-.row:last-child { border-block-end: 1px solid var(--line) }
-.row__link { position: relative; display: grid; grid-template-columns: 52px 176px minmax(0, 1fr) minmax(0, .92fr) 76px; align-items: center; column-gap: 28px; padding: 16px; margin-inline: -16px; text-decoration: none }
-.row__link::before { content: ""; position: absolute; z-index: -1; inset: 0; background: rgb(242 239 232 / .045); opacity: 0; transition: opacity .26s; pointer-events: none }
-.row__link:active::before { opacity: 1 }
+.month__films, .films__best { border-block-end: 1px solid var(--line) }
+/* Every row is as tall, so app/list.js can work out where each one is. */
+.films { --row: 132px }
+/* Months out of sight aren't laid out or drawn. Their height is known, so the page never jumps. */
+[data-scene] .month__films { content-visibility: auto; contain-intrinsic-height: calc(var(--rows, 0) * var(--row) + 1px); margin-inline: -16px; padding-inline: 16px } /* Room for a row's highlight, which would be cut off otherwise. */
+.row { position: relative; z-index: 0; height: var(--row); border-block-start: 1px solid var(--line); contain: layout style }
+.row__link { position: relative; display: grid; grid-template-columns: 52px 176px minmax(0, 1fr) minmax(0, .92fr) 76px; align-content: center; align-items: center; column-gap: 28px; height: 100%; padding: 16px; margin-inline: -16px; text-decoration: none }
+.row__link::before { content: ""; position: absolute; z-index: -1; inset: 0; background: rgb(242 239 232 / .045); opacity: 0; transition: opacity .16s; pointer-events: none }
+.row__link:active::before { opacity: 1; transition: none }
 .row__link:focus-visible { outline-offset: -3px; border-radius: 6px }
-.row__thumb { position: relative; aspect-ratio: 16 / 9; border-radius: 4px; overflow: hidden; background: var(--raised) }
+.row__body { display: contents }
+.row__number { grid-area: 1 / 1 / 3 / 2 }
+.row__thumb { grid-area: 1 / 2 / 3 / 3; position: relative; aspect-ratio: 16 / 9; border-radius: 4px; overflow: hidden; background: var(--raised) }
 .row__thumb img { display: block; width: 100%; height: 100%; object-fit: cover }
 .row__thumb::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgb(242 239 232 / .09) }
-.row__title { min-width: 0 }
-.row__name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; color: rgb(242 239 232 / .92); font-size: clamp(25px, 2.15vw, 32px); font-weight: 500; line-height: 1.1; letter-spacing: -.03em; padding-block-end: .08em }
-.row__types { display: flex; flex-wrap: wrap; gap: 4px; margin-block-start: 9px }
-.row__note { color: var(--muted); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; text-wrap: pretty }
+.row__name { grid-area: 1 / 3 / 2 / 4; align-self: end; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; color: rgb(242 239 232 / .92); font-size: clamp(25px, 2.15vw, 32px); font-weight: 500; line-height: 1.1; letter-spacing: -.03em; padding-block-end: .08em }
+.row__types { grid-area: 2 / 3 / 3 / 4; align-self: start; display: flex; flex-wrap: wrap; gap: 4px; height: 20px; margin-block-start: 9px; overflow: hidden }
+.row__note { grid-area: 1 / 4 / 3 / 5; color: var(--muted); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; text-wrap: pretty }
 .row__number, .row__when { color: var(--faint); font-size: 14px; line-height: 20px; font-variant-numeric: tabular-nums; white-space: nowrap }
-.row__when { text-align: end }
+.row__when { grid-area: 1 / 5 / 3 / 6; text-align: end }
 .row.is-out .row__thumb, [data-view="list"][data-flying] .row__thumb { background: rgb(242 239 232 / .035) }
 .row.is-out .row__thumb img, [data-view="list"][data-flying] .row__thumb img { opacity: 0 }
-@media (hover: hover) { .row__link:hover::before { opacity: 1; transition-duration: .1s } }
+@media (hover: hover) { .row__link:hover::before { opacity: 1; transition-duration: .06s } }
 
-/* Words follow the films in, row after row. */
-[data-scene] .is-arriving :is(.row__number, .row__name, .row__types, .row__note, .row__when), .month__title.is-arriving > * {
-  animation: show .52s ease, rise .82s var(--out);
-  animation-delay: calc(var(--i, 0) * 30ms + .24s);
-  animation-fill-mode: backwards;
-}
-[data-scene][data-view="list"] .intro__text { animation: show .52s ease .4s backwards, rise .82s var(--out) .4s backwards }
+/* The words follow the films in, row after row. */
+[data-scene] .is-arriving { animation: show .26s ease backwards, rise .5s var(--out) backwards; animation-delay: calc(var(--i, 0) * 12ms + 60ms) }
+[data-scene][data-view="list"] .intro__text { animation: show .26s ease .16s backwards, rise .5s var(--out) .16s backwards }
 @keyframes show { from { opacity: 0 } }
-@keyframes rise { from { transform: translateY(18px) } }
-/* Months out of sight aren't laid out or drawn. Their height is known, so the page never jumps. */
-[data-scene] .month { margin-inline: -16px; padding-inline: 16px } /* Room for a row's highlight, which would be cut off otherwise. */
-[data-scene] .month.is-measured { content-visibility: auto; contain-intrinsic-height: var(--tall) }
+@keyframes rise { from { transform: translateY(12px) } }
 
 @media (width < 1180px) {
   .month { display: block }
@@ -140,21 +140,31 @@ mark { background: rgb(228 57 16 / .42); color: inherit; border-radius: 2px }
   .films__best { margin-inline-start: 0 }
 }
 @media (width < 1024px) {
+  .films { --row: 123px }
   .row__link { grid-template-columns: 160px minmax(0, .9fr) minmax(0, 1fr) 72px; column-gap: 20px }
   .row__number { display: none }
+  .row__thumb { grid-column: 1 / 2 }
+  .row__name, .row__types { grid-column: 2 / 3 }
+  .row__note { grid-column: 3 / 4 }
+  .row__when { grid-column: 4 / 5 }
 }
 @media (width < 860px) { .intro { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-block: 120px 56px } }
 @media (width < 760px) {
-  .row__link { grid-template-columns: 116px minmax(0, 1fr) auto; grid-template-rows: auto 1fr; align-items: start; gap: 3px 14px; padding-block: 14px }
-  .row__thumb { grid-row: 1 / 3 }
-  .row__title:has(.badge) { display: grid; grid-template-columns: minmax(0, max-content) auto; justify-content: start; align-items: center; gap: 8px }
-  .row__name { font-size: 17px; line-height: 22px; letter-spacing: -.01em; padding: 0; display: block; white-space: nowrap; text-overflow: ellipsis }
-  .row__note { grid-area: 2 / 2 / 3 / 4; font-size: 14px; line-height: 20px; -webkit-line-clamp: 3 }
-  .row__when { grid-area: 1 / 3; font-size: 13px; line-height: 22px }
-  .row__types { flex: none; margin: 0 }
+  .films { --row: 94px }
+  .row__link { grid-template-columns: 122px fit-content(100%) 1fr auto; grid-template-rows: 22px 1fr; align-content: stretch; align-items: start; gap: 3px 8px; padding-block: 14px }
+  .row__thumb { width: 116px }
+  .row__name { grid-area: 1 / 2; align-self: auto; display: block; min-width: 0; padding: 0; font-size: 17px; line-height: 22px; letter-spacing: -.01em; white-space: nowrap; text-overflow: ellipsis }
+  .row__types { grid-area: 1 / 3; align-self: center; height: auto; margin: 0; overflow: visible } /* Keeps the badge whole: a long name gives way. */
   .row__types:not(:has(.badge)), .row__types .tag:not(.badge) { display: none }
   .row__types .badge { padding: 0 5px; font-size: 10.5px }
+  .row__note { grid-area: 2 / 2 / 3 / 5; font-size: 14px; line-height: 20px; -webkit-line-clamp: 2 }
+  .row__when { grid-area: 1 / 4; font-size: 13px; line-height: 22px }
 }
+@media (width < 560px) {
+  .films { --row: 114px }
+  .row__note { -webkit-line-clamp: 3 }
+}
+@media (width < 360px) { .row__types { display: none } }
 .footer { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 120px 0 calc(max(16px, env(safe-area-inset-bottom)) + 80px); color: var(--muted); font-size: 14px; line-height: 20px }
 .footer__clock { font-variant-numeric: tabular-nums; white-space: nowrap }
 
@@ -191,10 +201,9 @@ mark { background: rgb(228 57 16 / .42); color: inherit; border-radius: 2px }
   & .intro__lead { font-size: clamp(21px, 2.08vw, 44px) }
   & .intro__text { display: none }
   /* Out of sight, but still there for the keyboard and screen readers. */
-  /* It keeps the width it has in the list, so that switching doesn't lay every row out again. */
+  /* It keeps the size it has in the list, so that switching doesn't lay every row out again. */
   & .films { position: absolute; width: calc(min(100vw, 1760px) - 2 * var(--side)); height: 1px; padding-block-start: 8px; overflow: hidden; clip-path: inset(50%) }
-  & .month:not(.is-measured) { content-visibility: auto; contain-intrinsic-height: 1px }
-  & .footer { position: fixed; z-index: 3; inset: auto 0 0; height: 80px; padding: 0 var(--side); pointer-events: none; transition: opacity .4s, visibility 0s }
+  & .footer { position: fixed; z-index: 3; inset: auto 0 0; height: 80px; padding: 0 var(--side); pointer-events: none; transition: opacity .24s, visibility 0s }
   & .footer::before {
     content: "";
     position: absolute;
@@ -202,7 +211,7 @@ mark { background: rgb(228 57 16 / .42); color: inherit; border-radius: 2px }
     inset: -72px 0 0;
     background: radial-gradient(560px 132px at 8% 104%, rgb(17 16 15 / .97) 46%, rgb(17 16 15 / .55) 74%, transparent), radial-gradient(280px 132px at 98% 104%, rgb(17 16 15 / .97) 46%, rgb(17 16 15 / .55) 74%, transparent);
     transform-origin: bottom;
-    transition: transform .4s;
+    transition: transform .24s;
   }
   &[data-fits] .footer::before { transform: scaleY(.6) }
   &[data-stage="open"] .footer { opacity: 0; visibility: hidden; transition: opacity .18s, visibility 0s .18s }
@@ -214,14 +223,13 @@ mark { background: rgb(228 57 16 / .42); color: inherit; border-radius: 2px }
 :root:not([data-scene])[data-view="gallery"] {
   & .month { display: contents }
   & .month__title, & .row__types, & .row__note, & .row__when { display: none }
-  & .row { border: 0 }
+  & .row { height: auto; border: 0 }
   & .films { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 24px 22px }
   & :is(.month__films, .films__best:not([hidden])) { display: contents }
-  & .row__link { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: none; gap: 9px 12px; padding: 0; margin: 0 }
-  & .row__thumb { grid-area: 1 / 1 / 2 / 3 }
-  & .row__title { grid-area: 2 / 1 }
+  & .row__link { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: none; gap: 9px 12px; height: auto; padding: 0; margin: 0 }
+  & .row__thumb { grid-area: 1 / 1 / 2 / 3; width: auto; margin: 0 }
   & .row__number { display: block; grid-area: 2 / 2 }
-  & .row__name { font-size: 14px; line-height: 20px; letter-spacing: 0; padding: 0 }
+  & .row__name { grid-area: 2 / 1; font-size: 14px; line-height: 20px; letter-spacing: 0; padding: 0 }
 }
 
 /* ---- The stage: one film up close */
@@ -250,7 +258,7 @@ mark { background: rgb(228 57 16 / .42); color: inherit; border-radius: 2px }
 .is-ready .stage__screen { opacity: 1 }
 :is(.is-ready, .is-open) .stage__screen { pointer-events: auto }
 .stage__screen > * { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: 4px; background: #000; color-scheme: dark }
-.stage__play { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; opacity: 0; pointer-events: none; transform: scale(.9); transition: opacity .3s, transform .5s var(--out) }
+.stage__play { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; opacity: 0; pointer-events: none; transform: scale(.9); transition: opacity .2s, transform .34s var(--out) }
 .has-film .stage__play { opacity: 1; pointer-events: auto; transform: none }
 .stage__shot:is(.is-ready, .is-open) .stage__play:not([aria-busy]) { opacity: 0; pointer-events: none }
 .stage__play[aria-busy] { pointer-events: none }
@@ -317,17 +325,17 @@ mark { background: rgb(228 57 16 / .42); color: inherit; border-radius: 2px }
 }
 
 /* ---- The dock */
-.dock { position: fixed; z-index: 8; inset: auto 0 max(16px, env(safe-area-inset-bottom)); display: grid; place-items: end center; pointer-events: none; transform: translateY(calc(var(--keyboard) * -1)); transition: transform .3s var(--out), translate 1.1s var(--out) .3s; font-size: 14px; line-height: 20px }
+.dock { position: fixed; z-index: 8; inset: auto 0 max(16px, env(safe-area-inset-bottom)); display: grid; place-items: end center; pointer-events: none; transform: translateY(calc(var(--keyboard) * -1)); transition: transform .24s var(--out), translate .6s var(--out) .1s; font-size: 14px; line-height: 20px }
 .dock > * { grid-area: 1 / 1 }
-.dock__glass { border-radius: 8px; box-shadow: 0 8px 28px rgb(0 0 0 / .2); transform-origin: 50% 100%; transition: opacity .6s .3s }
-.dock__bar { position: relative; display: flex; align-items: center; gap: 2px; max-width: calc(100vw - 24px); padding: 4px; pointer-events: auto; transition: opacity .28s .11s, visibility 0s }
+.dock__glass { border-radius: 8px; box-shadow: 0 8px 28px rgb(0 0 0 / .2); transform-origin: 50% 100%; transition: opacity .3s .1s }
+.dock__bar { position: relative; display: flex; align-items: center; gap: 2px; max-width: calc(100vw - 24px); padding: 4px; pointer-events: auto; transition: opacity .16s .04s, visibility 0s }
 :root:not([data-ready]) .dock { translate: 0 44px }
 :root:not([data-ready]) :is(.dock__glass, .dock__bar) { opacity: 0 }
-.dock__bar > :not(.tray) { transition: translate .52s var(--out) 70ms }
-.dock__bar[inert] { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .11s, visibility 0s .11s }
-.dock__bar[inert] > :not(.tray) { translate: 0 9px; transition: translate 0s .11s }
+.dock__bar > :not(.tray) { transition: translate .34s var(--out) 30ms }
+.dock__bar[inert] { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .08s, visibility 0s .08s }
+.dock__bar[inert] > :not(.tray) { translate: 0 9px; transition: translate 0s .08s }
 
-.dock :is(.dock__home, .dock__button, .switch__option) { height: 40px; border-radius: 4px; font-weight: 500; transition: color .16s, background .16s, translate .52s var(--out) 70ms }
+.dock :is(.dock__home, .dock__button, .switch__option) { height: 40px; border-radius: 4px; font-weight: 500; transition: color .16s, background .16s, translate .34s var(--out) 30ms }
 .dock__home { display: grid; place-items: center; width: 40px }
 .dock__reel { transform-origin: 15px 15px }
 .dock__button { display: flex; align-items: center; gap: 6px; padding: 0 12px; color: rgb(242 239 232 / .76); white-space: nowrap }
@@ -340,7 +348,7 @@ mark { background: rgb(228 57 16 / .42); color: inherit; border-radius: 2px }
 :is(.dock__home, .dock__button):active { background: rgb(242 239 232 / .16) }
 .dock__badge { display: grid; place-items: center; min-width: 18px; height: 18px; padding-inline: 5px; border-radius: 2px; background: var(--ink); color: var(--page); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 18px }
 .switch { position: relative; display: grid; grid-template-columns: 1fr 1fr }
-.switch__thumb { position: absolute; inset: 0 50% 0 0; border-radius: 4px; background: rgb(242 239 232 / .13); transition: transform .56s var(--out) }
+.switch__thumb { position: absolute; inset: 0 50% 0 0; border-radius: 4px; background: rgb(242 239 232 / .13); transition: transform .32s var(--out) }
 [data-view="list"] .switch__thumb { transform: translateX(100%) }
 .switch__option { position: relative; padding: 0 14px; color: rgb(242 239 232 / .66) }
 .switch__option[aria-pressed="true"] { color: var(--ink) }
@@ -367,7 +375,7 @@ mark { background: rgb(228 57 16 / .42); color: inherit; border-radius: 2px }
 .tray__types li, .tray__foot { opacity: 0; translate: 0 10px; transition: opacity .11s, translate 0s .14s }
 [data-choosing] .tray { visibility: visible; transition: none }
 /* The row nearest the bar comes first. */
-[data-choosing] :is(.tray__types li, .tray__foot) { opacity: 1; translate: 0; transition: opacity .24s ease calc(30ms + var(--i, 0) * 11ms), translate .52s var(--out) calc(30ms + var(--i, 0) * 11ms) }
+[data-choosing] :is(.tray__types li, .tray__foot) { opacity: 1; translate: 0; transition: opacity .16s ease calc(var(--i, 0) * 6ms), translate .34s var(--out) calc(var(--i, 0) * 6ms) }
 .tray__foot { display: flex; justify-content: space-between; align-items: center; height: 32px; margin-block-start: 8px; color: rgb(242 239 232 / .66); font-variant-numeric: tabular-nums }
 .tray__clear { margin-inline-end: -8px; opacity: 0; visibility: hidden }
 .tray__clear.is-on { opacity: 1; visibility: visible }
@@ -406,7 +414,7 @@ mark { background: rgb(228 57 16 / .42); color: inherit; border-radius: 2px }
   .search__input { opacity: 0 }
   .search__key { display: none }
   .dock__bar--browse:has(.search:focus-within, .search[data-filled]) > :not(.search, .tray) { opacity: 0; visibility: hidden }
-  .search:is(:focus-within, [data-filled]) { position: absolute; inset: 4px; width: auto; margin: 0; animation: search-in .42s var(--out) }
+  .search:is(:focus-within, [data-filled]) { position: absolute; inset: 4px; width: auto; margin: 0; animation: search-in .26s var(--out) }
   .search:is(:focus-within, [data-filled]) .search__input { opacity: 1 }
   .search:focus-within .search__end { display: flex }
 }

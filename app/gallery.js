@@ -1,13 +1,14 @@
-import { all, one, plainClick, root } from './dom.js'
-import { Spring, boxOf, chase, clamp, ease, mix, mixBox, wrap } from './motion.js'
-import { Scene } from './scene.js'
+import { all, idle, one, plainClick, root } from './dom.js'
+import { Spring, chase, clamp, ease, mix, mixBox, wrap } from './motion.js'
+import { Pacer } from './pacer.js'
+import { STEPS, Scene } from './scene.js'
 import { CAPTION, RATIO, Wall, cellKey } from './wall.js'
 
+// How long things take, in seconds. Every move can be caught or turned round halfway.
+const TEMPO = { arrive: 0.8, open: 0.52, close: 0.44, step: 0.42, view: 0.5, find: 0.4, refit: 0.36 }
 const HOVER = 1.028
 const FLIGHT = [['x', 0.1], ['y', 0.1], ['size', 8e-4], ['alpha', 0.004], ['light', 0.004]]
 const outward = (a, b) => Math.hypot(a.x - b.x, a.y - b.y)
-const middle = () => ({ x: innerWidth / 2, y: innerHeight / 2 })
-const onScreen = c => Math.abs(c.y - innerHeight / 2) < (innerHeight + c.h) / 2 && Math.abs(c.x - innerWidth / 2) < (innerWidth + c.w) / 2
 
 // Directs the wall: what is drawn where in each frame, and how films travel between views.
 // A card is { key, film, rank, x, y, w, h, lens, alpha, light, caption, over, bendX, fit, most }.
@@ -21,9 +22,8 @@ export class Gallery {
   last = 0
   tick = 0
   begun = false
-  pace = []
 
-  press = new Spring(0, 0.3)
+  press = new Spring(0, 0.2)
   closeness = new Spring(1, 0.5)
   title = new Spring(1, 0.5)
   rush = 0 // 0 still, 1 flying.
@@ -41,30 +41,29 @@ export class Gallery {
   arrivals = new Set()
   leaving = []
   hanging = []
-  lines = null
   landable = true
-  nearby = () => this.order // The films whose rows are in or near the window.
   titled = true
   patient = false
   parting = { x: 0, y: 0 }
   before = { x: 0, y: 0 }
 
   stage = null // { at, cell, closing } while a film is up close.
-  u = new Spring(0, 0.8) // 0 on the wall, 1 on the stage.
-  reel = new Spring(0, 0.6) // Which film is in the middle, by its place in the order.
-  pulled = { x: new Spring(0, 0.45), y: new Spring(0, 0.45) }
+  u = new Spring(0, TEMPO.open) // 0 on the wall, 1 on the stage.
+  reel = new Spring(0, TEMPO.step) // Which film is in the middle, by its place in the order.
+  pulled = { x: new Spring(0, 0.34), y: new Spring(0, 0.34) }
   glow = { left: 0, right: 0 }
   pointed = 0
   dimmed = 0
   out = new Set()
   angle = 0
 
-  constructor(films, canvas, view) {
+  constructor(films, canvas, view, list) {
     this.films = films
+    this.list = list
     this.view = view
     this.order = films.map(film => film.index)
     this.scene = new Scene(canvas, films, () => this.wake())
-    this.scene.paused = view === 'list'
+    this.pacer = new Pacer(this.scene.pace, STEPS.length - 1, this.scene.paced)
     this.wallEl = one('[data-wall]')
     this.intro = one('[data-intro]')
     this.page = one('.page')
@@ -76,6 +75,7 @@ export class Gallery {
 
     this.wall.measure(innerWidth, innerHeight)
     this.wall.hang(this.order, { grid: false })
+    this.scene.cardWidth = this.wall.natural
     this.scene.captionWidth = this.wall.cardW
     this.scene.resize(innerWidth, innerHeight)
     addEventListener('resize', () => this.fit())
@@ -86,7 +86,7 @@ export class Gallery {
   // The window or the dock changed size.
   fit(inset = this.wall.inset) {
     const { wall, scene } = this
-    const resized = scene.resize(innerWidth, innerHeight) || innerWidth !== wall.width || innerHeight !== wall.height
+    const resized = innerWidth !== wall.width || innerHeight !== wall.height || scene.scale !== Math.min(devicePixelRatio || 1, scene.most)
     const moved = ['top', 'bottom', 'side'].some(edge => inset[edge] !== wall.inset[edge])
     if (!resized && !moved) return
     wall.inset = inset
@@ -94,17 +94,26 @@ export class Gallery {
     const before = this.hanging
     wall.measure(innerWidth, innerHeight)
     root.toggleAttribute('data-fits', wall.fits)
+    scene.cardWidth = wall.natural
     scene.captionWidth = wall.cardW
-    this.lines = null
-    if (!resized && this.view === 'gallery' && !this.stage) this.fly(before, { response: 0.6 })
+    scene.resize(innerWidth, innerHeight)
+    if (!resized && this.view === 'gallery' && !this.stage) this.fly(before, { response: TEMPO.refit })
     else if (this.begun) this.draw(performance.now(), 0)
     this.uncover()
     this.wake()
   }
 
+  // Asking the page for these makes it work out its layout, so they're kept.
+  get middle() { return { x: this.wall.width / 2, y: this.wall.height / 2 } }
+  sees(card) {
+    const { width, height } = this.wall
+    return Math.abs(card.y - height / 2) < (height + card.h) / 2 && Math.abs(card.x - width / 2) < (width + card.w) / 2
+  }
+
   wake() {
     if (this.raf || this.scene.lost || !this.begun) return
     this.last = performance.now()
+    if (this.scene.canvas.style.visibility) this.scene.canvas.style.visibility = ''
     this.raf = requestAnimationFrame(now => this.loop(now))
   }
 
@@ -113,22 +122,13 @@ export class Gallery {
     const elapsed = now - this.last
     this.last = now
     if (this.scene.lost) return
-    this.keepUp(elapsed)
+    const pace = this.pacer.hear(elapsed)
+    if (pace !== null) this.scene.setPace(pace, this.pacer.done)
     if (this.draw(now, clamp(elapsed, 0, 50))) this.raf ||= requestAnimationFrame(next => this.loop(next))
     else if (!this.raf) {
       this.rest()
       this.lookAround()
     }
-  }
-
-  // If most frames are late, draw with fewer pixels.
-  keepUp(elapsed) {
-    if (elapsed <= 0 || elapsed > 100) return
-    this.pace.push(elapsed)
-    if (this.pace.length < 40) return
-    const late = this.pace.filter(time => time > 24).length
-    this.pace = []
-    if (late > 22) this.scene.relax()
   }
 
   // Draws one frame, and says whether another is needed.
@@ -143,8 +143,8 @@ export class Gallery {
       spring.step(elapsed)
       busy = true
     }
-    if (wall.moving || this.held) {
-      wall.step(elapsed, Boolean(this.held?.moved))
+    if (wall.moving) {
+      wall.step(elapsed)
       busy = true
     }
     if (this.stage?.closing && !this.u.moving(4e-4) && !this.reel.moving(4e-4)) this.land()
@@ -167,7 +167,8 @@ export class Gallery {
     const camera = this.camera()
     const corner = Math.hypot(scene.width, scene.height) / 2
     scene.lens = (0.6 * this.rush * (1 - (camera?.u ?? 0))) / corner ** 2
-    scene.hurried = this.rush > 0.12 || this.flights.size > 0 || Math.abs(this.reel.velocity) > 1.2 || Boolean(camera && camera.u < 0.9 && this.u.moving(4e-4))
+    scene.skims = this.rush > 0.12 || Math.abs(this.reel.velocity) > 3
+    scene.hurried = scene.skims || this.flights.size > 0 || Boolean(camera && camera.u < 0.9 && this.u.moving(4e-4))
     scene.begin(now)
 
     // The title steps aside while films fly across it.
@@ -209,7 +210,7 @@ export class Gallery {
     if (!crossed) this.patient = false
     const showTitle = this.titled && !this.patient ? 1 : 0
     if (showTitle !== this.title.target) {
-      this.title.response = showTitle ? 0.7 : 0.17
+      this.title.response = showTitle ? 0.4 : 0.14
       this.title.target = showTitle
       busy = true
     }
@@ -311,8 +312,7 @@ export class Gallery {
       const size = 1 + (HOVER - 1) * hover.over
       cards.push({
         key, film, rank: hover.over, x: box.x, y: box.y, w: box.w * size, h: box.h * size, lens: 1, alpha, light: 1,
-        caption: this.quiet * (camera ? 1 - ease(0, 0.22, camera.u) : 1), over: hover.over,
-        most: camera ? scene.levelFor(wall.cardW) : undefined,
+        caption: this.quiet * (camera ? 1 - ease(0, 0.22, camera.u) : 1), over: hover.over, close: wall.grid && this.order.length < 4,
       })
     }
     for (const [key, { seen }] of this.hovers) if (seen < this.tick - 2) this.hovers.delete(key)
@@ -327,9 +327,9 @@ export class Gallery {
     const endless = !list && !wall.grid
     const step = wing.x - frame.x
     const gap = step - (frame.w + wing.w) / 2
-    const reach = Math.ceil(endless ? Math.max(from.x, innerWidth - from.x) / (wall.stepX * wall.zoom) : innerWidth / 2 / wing.w) + 1
+    const reach = Math.ceil(endless ? Math.max(from.x, this.wall.width - from.x) / (wall.stepX * wall.zoom) : this.wall.width / 2 / wing.w) + 1
     const most = endless ? reach : Math.min(reach, Math.max(1, Math.floor((this.order.length - 1) / 2)))
-    const bend = clamp(this.reel.velocity * -6, -30, 30) * (frame.w / 900) * line
+    const bend = clamp(this.reel.velocity * -4, -30, 30) * (frame.w / 900) * line
     const nearest = Math.round(reel)
     const seen = new Set()
     const cards = []
@@ -352,7 +352,7 @@ export class Gallery {
           if (wall.at(cell) === -1) alpha = ease(0.25, 0.7, u)
         } else {
           home = this.homeOf(index)
-          if (list && (home.y < -home.h / 2 || home.y > innerHeight + home.h / 2)) alpha = ease(0.2, 0.7, u)
+          if (list && (home.y < -home.h / 2 || home.y > this.wall.height + home.h / 2)) alpha = ease(0.2, 0.7, u)
         }
         const w = mix(home.w * z, mix(frame.w, wing.w, aside), line)
         const glow = away < 0 ? this.glow.left : this.glow.right
@@ -371,7 +371,7 @@ export class Gallery {
           over: 0,
           bendX: bend,
           fit: line * (1 - aside),
-          most: aside > 0.5 ? 2 : undefined,
+          close: aside < 0.5,
         })
       }
     }
@@ -380,20 +380,16 @@ export class Gallery {
 
   // The thumbnails in the list, where flights begin and end. Those far out of sight never fly.
   inLines() {
-    // Read once: asking the page where it is, for every row, is slow.
-    const top = scrollY
-    const height = innerHeight
-    this.lines ??= this.nearby().map(film => ({ film, box: boxOf(this.films[film].thumb), at: top })).filter(({ box }) => box.w > 0)
-    return this.lines.map(({ film, box, at }) => ({
-      key: 'line:' + film, film, rank: 0, ...box,
-      y: clamp(box.y + at - top, -box.h * 2, height + box.h * 2),
-      lens: 0, alpha: 1, light: 1, caption: 0, over: 0,
-    }))
+    const cards = []
+    for (const { index: film } of this.list.near(this.wall.height / 2)) {
+      cards.push({ key: 'line:' + film, film, rank: 0, ...this.list.box(film), lens: 0, alpha: 1, light: 1, caption: 0, over: 0 })
+    }
+    return cards
   }
 
   // Where a point ends up once the lens has bent it.
   bent(box) {
-    const { x, y } = middle()
+    const { x, y } = this.middle
     const [dx, dy] = [box.x - x, box.y - y]
     const shrink = 1 / Math.sqrt(1 + this.scene.lens * (dx * dx + dy * dy))
     return { x: x + dx * shrink, y: y + dy * shrink, w: box.w * shrink, h: box.h * shrink }
@@ -402,7 +398,7 @@ export class Gallery {
   hit(point) {
     if (this.view !== 'gallery') return null
     if (!point && (!this.pointer.on || this.held || this.stage || this.rush > 0.2)) return null
-    const { x, y } = middle()
+    const { x, y } = this.middle
     const at = point ?? this.pointer
     const [dx, dy] = [at.x - x, at.y - y]
     const grow = 1 / Math.sqrt(Math.max(0.05, 1 - this.scene.lens * (dx * dx + dy * dy)))
@@ -413,7 +409,6 @@ export class Gallery {
 
   asItIs() {
     if (this.view === 'list' && !this.flights.size) {
-      this.lines = null
       if (!this.stage) return this.inLines()
       const up = new Set(this.hanging.map(card => card.film))
       const alpha = 1 - ease(0.02, 0.5, this.u.value)
@@ -424,28 +419,27 @@ export class Gallery {
 
   // Sends every card from where it was to where it now belongs.
   fly(from, { response, delay = () => 0, seen = false }) {
-    this.lines = null
     if (!this.begun) return
     const to = this.view === 'gallery' ? this.onWall(null, 0) : this.inLines()
     const before = this.flights
     const left = new Set(from)
-    const centre = middle()
+    const centre = this.middle
     this.flights = new Map()
     this.arrivals.clear()
-    to.sort((a, b) => onScreen(b) - onScreen(a) || (this.view === 'list' ? a.y - b.y : outward(a, centre) - outward(b, centre)))
+    to.sort((a, b) => this.sees(b) - this.sees(a) || (this.view === 'list' ? a.y - b.y : outward(a, centre) - outward(b, centre)))
     to.forEach((card, i) => {
-      if (seen && !onScreen(card)) return
+      if (seen && !this.sees(card)) return
       let match = null
       let least = Infinity
       for (const old of left) {
-        if (old.film !== card.film || (seen && !onScreen(old))) continue
+        if (old.film !== card.film || (seen && !this.sees(old))) continue
         const far = outward(old, card)
         if (far < least) [least, match] = [far, old]
       }
       if (match) {
         left.delete(match)
         this.arrivals.add(card.key)
-      } else if (!onScreen(card)) return
+      } else if (!this.sees(card)) return
       const start = match ?? { ...card, w: card.w * (seen ? 0.86 : 0.92), alpha: 0 }
       const running = match && before.get(match.key)
       const spring = (part, offset, time) => {
@@ -459,13 +453,13 @@ export class Gallery {
         x: spring('x', start.x - card.x, response * 0.92),
         y: spring('y', start.y - card.y, response * 1.06),
         size: spring('size', Math.log(start.w / card.w), response),
-        alpha: spring('alpha', start.alpha - card.alpha, match ? 0.3 : 0.55),
-        light: spring('light', start.light - card.light, 0.5),
-        wait: running ? 0 : (match ? 0 : seen ? 230 : 90) + delay(card, i),
+        alpha: spring('alpha', start.alpha - card.alpha, match ? 0.2 : 0.34),
+        light: spring('light', start.light - card.light, 0.34),
+        wait: running ? 0 : (match ? 0 : seen ? 70 : 30) + delay(card, i),
       })
     })
     for (const card of left) {
-      const alpha = new Spring(1, 0.34)
+      const alpha = new Spring(1, 0.22)
       alpha.target = 0
       this.leaving.push({ card, alpha })
     }
@@ -478,9 +472,8 @@ export class Gallery {
   awaitThumbs(cards) {
     this.landable = this.view === 'gallery'
     if (this.landable) return
-    const near = cards.filter(card => card.y > -card.h && card.y < innerHeight + card.h)
-    const ready = Promise.allSettled(near.map(card => one('img', this.films[card.film].thumb)?.decode()))
-    Promise.race([ready, new Promise(done => setTimeout(done, 2500))]).then(() => {
+    const ready = Promise.allSettled(cards.filter(card => this.sees(card)).map(({ film }) => this.films[film].body?.image.decode()))
+    Promise.race([ready, new Promise(done => setTimeout(done, 500))]).then(() => {
       this.landable = true
       this.wake()
     })
@@ -492,7 +485,7 @@ export class Gallery {
     const from = this.asItIs()
     const lines = all('[data-intro-part]', this.intro)
     const start = lines.map(line => line.getBoundingClientRect())
-    const visible = this.titled && start[0].width > 0 && start.at(-1).bottom > 0 && start[0].top < innerHeight && start.some(({ left, right }) => right > 0 && left < innerWidth)
+    const visible = this.titled && start[0].width > 0 && start.at(-1).bottom > 0 && start[0].top < this.wall.height && start.some(({ left, right }) => right > 0 && left < this.wall.width)
     this.ringed = null
     this.letGo()
     this.leaveStage()
@@ -501,13 +494,12 @@ export class Gallery {
     else this.freeTitle()
     apply()
     this.view = view
-    this.scene.paused = view === 'list'
     this.pointer.on = false
     this.placeTitle(null)
     this.fly(from, {
-      response: 0.82,
+      response: TEMPO.view,
       seen: true,
-      delay: (card, i) => (view === 'list' ? Math.min(i, 14) * 20 : 260 * Math.hypot(card.x / innerWidth - 0.5, card.y / innerHeight - 0.5)),
+      delay: (card, i) => (view === 'list' ? Math.min(i, 8) * 9 : 80 * Math.hypot(card.x / this.wall.width - 0.5, card.y / this.wall.height - 0.5)),
     })
     for (const line of lines) for (const animation of line.getAnimations()) animation.cancel()
     if (!visible) {
@@ -523,7 +515,7 @@ export class Gallery {
       const scale = end[i].width ? start[i].width / end[i].width : 1
       line.animate(
         [{ transform: `translate(${start[i].left - end[i].left}px, ${start[i].top - end[i].top}px) scale(${scale})` }, { transform: 'none' }],
-        { duration: 860, delay: (down ? lines.length - 1 - i : i) * 36, easing: 'cubic-bezier(0.6, 0, 0.1, 1)', fill: 'backwards' },
+        { duration: 480, delay: (down ? lines.length - 1 - i : i) * 14, easing: 'cubic-bezier(0.6, 0, 0.1, 1)', fill: 'backwards' },
       )
     })
   }
@@ -546,14 +538,13 @@ export class Gallery {
     else if (back) this.wall.look(this.before.x, this.before.y)
     this.ringed = null
     this.titled = this.patient = !grid
-    if (this.view === 'gallery') this.fly(from, { response: 0.62, delay: (_, i) => Math.min(i, 12) * 10 })
-    else this.lines = null
+    if (this.view === 'gallery') this.fly(from, { response: TEMPO.find, delay: (_, i) => Math.min(i, 10) * 5 })
   }
 
   // The first look: cards spread out from the middle, ring by ring.
   arrive() {
     this.begun = true
-    const { x, y } = middle()
+    const { x, y } = this.middle
     const to = (from, response) => {
       const spring = new Spring(from, response)
       spring.target = 0
@@ -562,56 +553,41 @@ export class Gallery {
     this.flights.clear()
     for (const card of this.onWall(null, 0)) {
       this.flights.set(card.key, {
-        x: to((x - card.x) * 0.42, 1.1),
-        y: to((y - card.y) * 0.42, 1.2),
-        size: to(Math.log(0.58), 1.15),
+        x: to((x - card.x) * 0.42, TEMPO.arrive),
+        y: to((y - card.y) * 0.42, TEMPO.arrive * 1.08),
+        size: to(Math.log(0.58), TEMPO.arrive * 1.04),
         alpha: to(0, 1),
-        light: to(-1, 1.05),
-        wait: Math.hypot((card.x - x) / innerWidth, (card.y - y) / innerHeight) * 420,
+        light: to(-1, TEMPO.arrive * 0.8),
+        wait: Math.hypot((card.x - x) / this.wall.width, (card.y - y) / this.wall.height) * 180,
       })
     }
     root.dataset.flying = 'true'
     this.closeness.jump(1.08)
-    this.closeness.response = 1.6
+    this.closeness.response = 1.1
     this.closeness.target = 1
     this.wake()
   }
 
-  // Waits a moment for the pictures nearest the middle.
+  // Waits a moment for the first pictures. They come in one small file, so it's rarely noticed.
   async warm(patience) {
-    const { wall, scene } = this
-    const level = scene.levelFor(wall.cardW)
-    const far = cell => outward(wall.place(cell), { x: wall.x.value, y: wall.y.value })
-    const films = [...new Set(wall.visible().filter(cell => wall.at(cell) >= 0).sort((a, b) => far(a) - far(b)).map(cell => wall.at(cell)))]
-    films.forEach(film => scene.want(film, 0))
-    films.forEach(film => scene.want(film, Math.min(level, scene.levelFor(1e4, film))))
-    scene.fetchMore()
-    this.stock()
     const until = performance.now() + patience
-    while (performance.now() < until && !films.every(film => scene.settled(film, 0))) await new Promise(done => setTimeout(done, 30))
+    while (performance.now() < until && !(this.scene.lit && this.scene.ready())) await new Promise(done => setTimeout(done, 16))
   }
 
-  // Gets every film's tiny picture ready, nearest first.
-  stock() {
-    const { wall } = this
-    const { c, r } = wall.central() ?? { c: 0, r: 0 }
-    const films = new Set()
-    if (!wall.grid) for (let ring = 0; ring < 12; ring++) for (let x = -ring; x <= ring; x++) for (let y = -ring; y <= ring; y++) if (Math.max(Math.abs(x), Math.abs(y)) === ring) films.add(wall.at({ c: c + x, r: r + y }))
-    this.scene.stock([...new Set([...films, ...this.films.keys()])].filter(film => film >= 0))
-  }
-
-  // Once the wall rests, the sharp pictures just out of sight get ready too.
+  // Once the wall rests, what's just out of sight gets ready too: sharp cards, then captions.
   lookAround() {
     const { wall, scene } = this
     if (this.view !== 'gallery' || this.stage || wall.grid || navigator.connection?.saveData) return
-    const level = scene.levelFor(wall.cardW)
-    const cells = wall.visible(1.5)
-    if (level === 0 || cells.length > scene.room(level)) return
-    for (const cell of cells) {
-      const film = wall.at(cell)
-      if (film >= 0) scene.want(film, Math.min(level, scene.levelFor(1e4, film)))
-    }
+    const films = wall.visible(1.5).map(cell => ({ film: wall.at(cell), far: outward(wall.place(cell), { x: wall.x.value, y: wall.y.value }) })).filter(({ film }) => film >= 0).sort((a, b) => a.far - b.far)
+    for (const { film, far } of films.slice(0, scene.layers.length - 2)) scene.want(film, 1e4 + far)
     scene.fetchMore()
+    const waiting = films.slice(0, Math.floor(scene.rows.length * 0.7)).map(({ film }) => film)
+    const turn = (this.writing = {})
+    const write = () => {
+      if (this.raf || this.view !== 'gallery' || turn !== this.writing) return
+      while (waiting.length) if (scene.prepare(waiting.shift())) return idle(write)
+    }
+    idle(write)
   }
 
   filmAt(index) {
@@ -627,11 +603,10 @@ export class Gallery {
   homeOf(index) {
     const film = this.filmAt(index)
     if (this.view === 'list') {
-      const box = film === undefined ? null : boxOf(this.films[film].thumb)
-      return box?.w ? box : { x: innerWidth / 2, y: innerHeight * 1.2, w: 176, h: 99 }
+      return (film === undefined ? null : this.list.box(film)) ?? { x: this.wall.width / 2, y: this.wall.height * 1.2, w: 176, h: 99 }
     }
     const cell = film === undefined ? null : this.wall.nearest(film)
-    return cell ? this.wall.box(cell) : { x: innerWidth / 2, y: innerHeight * 1.5, w: this.wall.cardW, h: this.wall.cardH }
+    return cell ? this.wall.box(cell) : { x: this.wall.width / 2, y: this.wall.height * 1.5, w: this.wall.cardW, h: this.wall.cardH }
   }
 
   // Opening a film moves the camera towards its card until the card fills the stage.
@@ -670,32 +645,29 @@ export class Gallery {
     this.reel.jump(at)
     this.pulled.x.jump(0)
     this.pulled.y.jump(0)
-    this.u.response = 0.82
+    this.u.response = TEMPO.open
     this.u.target = 1
     if (instant) this.u.jump(1)
     this.prepare(film)
-    for (const index of [at + 1, at - 1]) {
-      const other = this.filmAt(index)
-      if (other !== undefined) this.scene.want(other, Math.min(2, this.scene.levelFor(1e4, other)))
-    }
-    this.scene.fetchMore()
     this.wake()
   }
 
+  // Someone is about to open this film.
   prepare(film) {
-    this.scene.want(film, this.scene.levelFor(this.stageBox().frame.w, film))
+    this.scene.want(film)
+    this.scene.wantLarge(film, this.stageBox().frame.w)
     this.scene.fetchMore()
   }
 
   go(index, velocity) {
-    this.reel.response = 0.62
+    this.reel.response = TEMPO.step
     this.reel.target = index
     if (velocity !== undefined) this.reel.velocity = velocity
     this.wake()
   }
 
   slide(index) {
-    this.reel.response = 0.22
+    this.reel.response = 0.09
     this.reel.target = index
     this.wake()
   }
@@ -703,7 +675,7 @@ export class Gallery {
   // Pulls the film down with the pointer, letting the wall show through again.
   pull(dx, dy) {
     if (!this.stage || this.stage.closing) return
-    this.u.jump(1 - 0.72 * clamp(dy / (innerHeight * 0.8)))
+    this.u.jump(1 - 0.72 * clamp(dy / (this.wall.height * 0.8)))
     this.pulled.x.jump(0)
     this.pulled.y.jump(0)
     const { from, at, frame } = this.camera()
@@ -715,7 +687,7 @@ export class Gallery {
 
   unpull() {
     if (!this.stage || this.stage.closing) return
-    this.u.response = 0.6
+    this.u.response = 0.4
     this.u.target = 1
     this.pulled.x.target = this.pulled.y.target = 0
     this.wake()
@@ -732,10 +704,10 @@ export class Gallery {
     if (!stage || stage.closing) return
     stage.closing = true
     this.pointed = 0
-    this.reel.response = Math.min(this.reel.response, 0.5)
+    this.reel.response = Math.min(this.reel.response, 0.34)
     this.reel.target = Math.round(this.reel.target)
     this.pulled.x.target = this.pulled.y.target = 0
-    this.u.response = 0.76
+    this.u.response = TEMPO.close
     this.u.target = 0
     if (this.view === 'gallery') {
       const index = this.reel.target
@@ -771,7 +743,7 @@ export class Gallery {
     const from = this.asItIs()
     this.reel.jump(Math.round(this.reel.target))
     this.land()
-    if (fly && this.view === 'gallery') this.fly(from, { response: 0.6 })
+    if (fly && this.view === 'gallery') this.fly(from, { response: TEMPO.refit })
   }
 
   // In the list, the page fades behind the stage, and thumbnails that are out leave a space.
@@ -803,9 +775,11 @@ export class Gallery {
       box = { x: at.x + (x - shift.x * wall.zoom - from.x) * z, y: at.y + (y - shift.y * wall.zoom - from.y) * z, w: box.w * z, h: 1 }
     }
     const spot = this.bent(box)
-    const [dx, dy] = [spot.x - innerWidth / 2, spot.y - innerHeight / 2]
+    const [dx, dy] = [spot.x - this.wall.width / 2, spot.y - this.wall.height / 2]
     const opacity = this.title.value * (1 - ease(0, 0.3, camera?.u ?? 0))
-    style.visibility = opacity < 0.004 || Math.abs(dx) > innerWidth || Math.abs(dy) > innerHeight ? 'hidden' : ''
+    const out = opacity < 0.004 || Math.abs(dx) > this.wall.width || Math.abs(dy) > this.wall.height
+    if (out && style.visibility) return
+    style.visibility = out ? 'hidden' : ''
     style.transform = `translate(-50%, -50%) translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0) scale(${spot.w.toFixed(4)})`
     style.opacity = opacity.toFixed(3)
   }
@@ -821,7 +795,7 @@ export class Gallery {
   // The reel in the dock winds as you travel.
   turnReel(elapsed) {
     const { wall } = this
-    const far = this.view === 'gallery' ? Math.hypot(wall.x.value / wall.stepX, wall.y.value / wall.stepY) : scrollY / 96
+    const far = this.view === 'gallery' ? Math.hypot(wall.x.value / wall.stepX, wall.y.value / wall.stepY) : this.list.y / 96
     this.angle += (-30 * far - this.angle) * chase(elapsed || 16, 90)
     this.hand.style.transform = `rotate(${this.angle.toFixed(1)}deg)`
   }
@@ -831,9 +805,9 @@ export class Gallery {
     if (this.view !== 'list') return
     for (const flight of this.flights.values()) {
       flight.wait = 0
-      for (const [part] of FLIGHT) flight[part].response = Math.min(flight[part].response, 0.3)
+      for (const [part] of FLIGHT) flight[part].response = Math.min(flight[part].response, 0.2)
     }
-    if (this.stage?.closing) this.u.response = Math.min(this.u.response, 0.34)
+    if (this.stage?.closing) this.u.response = Math.min(this.u.response, 0.26)
   }
 
   scrolled() {
@@ -847,7 +821,11 @@ export class Gallery {
 
   // Once still, real links lie over the cards, so they can be opened in a tab or copied.
   rest() {
-    if (this.view === 'list' && !this.stage) this.scene.clear()
+    if (this.view === 'list' && !this.stage) {
+      this.scene.clear()
+      // An empty layer the size of the window still costs something with every scroll.
+      this.scene.canvas.style.visibility = 'hidden'
+    }
     if (this.view !== 'gallery' || this.stage || this.placed) return
     const { wall } = this
     this.placed = { x: wall.x.value, y: wall.y.value }
@@ -876,6 +854,7 @@ export class Gallery {
 
   letGo() {
     this.press.target = 0
+    this.wall.hand = null
     if (this.held?.moved) delete root.dataset.dragging
     this.held = null
   }
@@ -989,7 +968,7 @@ export class Gallery {
     if (!cell) return
     this.ringed = cell
     const { x, y } = this.wall.place(cell)
-    this.wall.glide(x, y, 0.7)
+    this.wall.glide(x, y, 0.4)
     this.wake()
   }
 
@@ -1010,7 +989,7 @@ export class Gallery {
 
   goHome() {
     this.ringed = null
-    this.wall.glide(0, 0, 1)
+    this.wall.glide(0, 0, 0.6)
     this.wake()
   }
 }

@@ -4,6 +4,7 @@ export const root = document.documentElement
 export const typing = target => Boolean(target?.closest?.('input, textarea, select, [contenteditable]'))
 export const plainClick = event =>
   event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey
+export const idle = window.requestIdleCallback ?? (task => setTimeout(task, 40)) // Safari has no idle callback.
 export const count = n => n + (n === 1 ? ' film' : ' films')
 
 let hide = 0

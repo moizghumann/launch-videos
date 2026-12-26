@@ -32,18 +32,8 @@ export function noteFor(text, name) {
   return note
 }
 
-// The same picture in the sizes its host offers, smallest first.
-function shotsOf(url) {
-  if (url.startsWith('https://pbs.twimg.com/')) {
-    const plain = url.replace(/\?.*$/, '').replace(/\.\w+$/, '')
-    return [plain + '?format=webp&name=360x360', plain + '?format=webp&name=small', plain + '?format=webp&name=medium', plain + '?format=jpg&name=large']
-  }
-  if (/^https:\/\/i\.ytimg\.com\/.+\/maxresdefault\.jpg$/.test(url)) {
-    const small = url.replace('maxresdefault', 'hqdefault')
-    return [small, small, url]
-  }
-  return [url, url]
-}
+// The largest picture its host offers.
+const largest = url => (url.startsWith('https://pbs.twimg.com/') ? url.replace(/\?.*$/, '').replace(/\.\w+$/, '') + '?format=jpg&name=large' : url)
 
 // The catalog as the site needs it: only films that play, newest first, without anything internal.
 export function filmList(videos, sources = {}) {
@@ -67,10 +57,32 @@ export function filmList(videos, sources = {}) {
     month: month(video),
     seconds: Math.round(video.duration) || 0,
     ratio: video.width > 0 && video.height > 0 ? video.width / video.height : 16 / 9,
-    shots: shotsOf(video.posterUrl || '/posters/' + video.id + '.webp'),
+    picture: largest(video.posterUrl || '/posters/' + video.id + '.webp'),
     play: playback(video, sources),
   }))
 }
+
+// The list as the browser gets it: nothing it can work out by itself. app/film.js reads it.
+export function packed(films) {
+  const types = [...new Set(films.flatMap(film => film.types))]
+  return {
+    types,
+    films: films.map(film => {
+      const day = film.month.endsWith('-00') ? film.month.slice(0, 4) : film.date.slice(0, 10)
+      const own = {}
+      if (film.source === 'creator') own.url = film.url
+      if (film.play.type === 'native') own.file = film.play.url
+      if (film.post) own.post = film.post
+      const row = [film.id, film.name, film.note, (film.founder ? 'f' : '') + film.types.map(type => types.indexOf(type)).join(''), film.by, film.handle, day, Math.abs(film.ratio - 16 / 9) < 0.02 ? 0 : Number(film.ratio.toFixed(4)), own]
+      if (!Object.keys(own).length) row.pop()
+      if (row.at(-1) === 0) row.pop()
+      return row
+    }),
+  }
+}
+
+// Where the large pictures are, in the same order. Only large screens ever ask.
+export const largePictures = films => films.map(({ picture }) => picture.replace(/^https:\/\/pbs\.twimg\.com\/(.+)\?format=jpg&name=large$/, '$1').replace(/^https:\/\/i\.ytimg\.com\/.+\/hqdefault\.jpg$/, ''))
 
 const escape = text => text.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
 const about = count => `Launch films from startups, studios and a few giants, picked for how they move. ${count} films, newest first. No feature demos.`

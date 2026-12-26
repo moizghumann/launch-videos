@@ -1,4 +1,4 @@
-import { Spring, clamp, rubber, wrap } from './motion.js'
+import { Spring, chase, clamp, rubber, wrap } from './motion.js'
 
 export const RATIO = 9 / 16
 export const CAPTION = 29
@@ -14,6 +14,7 @@ export class Wall {
   inset = { top: 84, bottom: 92, side: 24 }
   x = new Spring(0, 0.16)
   y = new Spring(0, 0.16)
+  hand = null // Where the hand has the wall, while it does.
   zoom = 1
   throwX = 0
   throwY = 0
@@ -43,8 +44,9 @@ export class Wall {
   fit() {
     const phone = this.width < 600
     this.gap = even(phone ? 14 : clamp(this.width * 0.0155, 14, 26))
+    this.natural = even(phone ? this.width * 0.66 : clamp(this.width * 0.26, 240, 600))
     if (this.grid) return this.fitGrid(phone)
-    this.size(even(phone ? this.width * 0.66 : clamp(this.width * 0.26, 240, 600)))
+    this.size(this.natural)
   }
 
   size(width) {
@@ -218,20 +220,22 @@ export class Wall {
   grab() {
     this.throwX = this.throwY = 0
     this.grip = { x: this.x.value, y: this.y.value }
-    this.x.target = this.x.value
-    this.y.target = this.y.value
-    this.x.response = this.y.response = 0.13
+    this.hand = { ...this.grip }
   }
 
   drag(dx, dy) {
     const to = { x: this.grip.x - dx / this.zoom, y: this.grip.y - dy / this.zoom }
     const edge = this.within(to.x, to.y)
-    this.x.target = edge.x + rubber(to.x - edge.x, this.width * 0.3)
-    this.y.target = edge.y + rubber(to.y - edge.y, this.height * 0.3)
+    this.hand = { x: edge.x + rubber(to.x - edge.x, this.width * 0.3), y: edge.y + rubber(to.y - edge.y, this.height * 0.3) }
   }
 
   // Speeds in px per ms. `land` aims the throw so that it ends on a card.
   release(speedX, speedY, land) {
+    if (this.hand) {
+      this.x.jump(this.hand.x)
+      this.y.jump(this.hand.y)
+      this.hand = null
+    }
     this.throwX = -speedX / this.zoom
     this.throwY = -speedY / this.zoom
     if (!land || this.grid) return
@@ -242,7 +246,8 @@ export class Wall {
   }
 
   nudge(dx, dy) {
-    this.glide(this.x.target + dx / this.zoom, this.y.target + dy / this.zoom, 0.24)
+    // A trackpad is smooth by itself. A mouse wheel jumps, so those jumps are rounded off.
+    this.glide(this.x.target + dx / this.zoom, this.y.target + dy / this.zoom, Math.hypot(dx, dy) < 60 ? 0.07 : 0.2)
   }
 
   glide(x, y, response = 0.85) {
@@ -255,6 +260,7 @@ export class Wall {
 
   look(x, y) {
     this.throwX = this.throwY = 0
+    this.hand = null
     this.x.jump(Math.round(x))
     this.y.jump(Math.round(y))
   }
@@ -269,30 +275,52 @@ export class Wall {
     this.look(0, this.within(0, to).y)
   }
 
-  step(elapsed, held) {
+  step(elapsed) {
+    if (this.hand) {
+      // No spring in between: the wall is wherever the finger is.
+      for (const [spring, to] of [[this.x, this.hand.x], [this.y, this.hand.y]]) {
+        const speed = elapsed ? ((to - spring.value) / elapsed) * 1000 : spring.velocity
+        const calmer = spring.velocity + (speed - spring.velocity) * chase(elapsed, 40)
+        spring.jump(to)
+        spring.velocity = Math.abs(calmer) < 1 ? 0 : calmer
+      }
+      return
+    }
     if (this.throwX || this.throwY) {
       const fade = Math.exp(-elapsed / GLIDE)
-      this.x.target += this.throwX * GLIDE * (1 - fade)
-      this.y.target += this.throwY * GLIDE * (1 - fade)
+      this.x.jump(this.x.value + this.throwX * GLIDE * (1 - fade))
+      this.y.jump(this.y.value + this.throwY * GLIDE * (1 - fade))
       this.throwX *= fade
       this.throwY *= fade
-      if (Math.hypot(this.throwX, this.throwY) < 0.004) this.throwX = this.throwY = 0
-    } else if (!held && Math.hypot(this.x.velocity, this.y.velocity) < 24) {
+      this.x.velocity = this.throwX * 1000
+      this.y.velocity = this.throwY * 1000
+      if (Math.hypot(this.throwX, this.throwY) < 0.012) {
+        // The last few pixels, to exactly where it was going.
+        const [x, y] = [this.x.value + this.throwX * GLIDE, this.y.value + this.throwY * GLIDE]
+        const speeds = [this.x.velocity, this.y.velocity]
+        this.glide(x, y, 0.4)
+        ;[this.x.velocity, this.y.velocity] = speeds
+      }
+      if (!this.grid) return
+    } else if (Math.hypot(this.x.velocity, this.y.velocity) < 24) {
       // Rest on whole pixels, so pictures and type are sharp.
       this.x.target = Math.round(this.x.target)
       this.y.target = Math.round(this.y.target)
     }
-    if (!held && this.grid) {
+    if (this.grid) {
       const edge = this.within(this.x.target, this.y.target)
-      if (edge.x !== this.x.target || edge.y !== this.y.target) this.glide(edge.x, edge.y, 0.5)
+      if (edge.x !== this.x.target || edge.y !== this.y.target) this.glide(edge.x, edge.y, 0.36)
+      else if (this.throwX || this.throwY) return
     }
     this.x.step(elapsed)
     this.y.step(elapsed)
   }
 
   get moving() {
+    if (this.hand) return this.hand.x !== this.x.value || this.hand.y !== this.y.value || this.speed > 0
+    if (this.throwX || this.throwY) return true
     const [x, y] = [this.x.moving(0.05), this.y.moving(0.05)]
-    return x || y || this.throwX !== 0 || this.throwY !== 0
+    return x || y
   }
 
   get speed() { return Math.hypot(this.x.velocity, this.y.velocity) }

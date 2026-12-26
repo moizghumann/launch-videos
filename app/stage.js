@@ -1,6 +1,7 @@
 import { one, plainClick, root, toast } from './dom.js'
+import { large } from './film.js'
 import { velocity, wheelUnit } from './gallery.js'
-import { clamp, ease, rubber } from './motion.js'
+import { clamp, ease, rubber, swiped } from './motion.js'
 import { Player } from './player.js'
 
 const WHEEL = 460 // How far the wheel turns for one film.
@@ -125,7 +126,7 @@ export class Stage {
       item.append(tag)
       return item
     }))
-    const date = film.month.endsWith('-00') ? film.month.slice(0, 4) : day.format(new Date(film.date))
+    const date = film.day.length === 4 ? film.day : day.format(new Date(film.day))
     one('[data-added]').textContent = [film.by && 'By ' + film.by, date].filter(Boolean).join(' · ')
     this.visit.href = film.post || film.url
     this.visit.textContent = film.source === 'youtube' ? 'Watch on YouTube' : film.source === 'x' || film.post ? 'View on X' : 'Visit ' + new URL(film.url).hostname.replace(/^www\./, '')
@@ -146,7 +147,8 @@ export class Stage {
   fill(image, film) {
     if (root.dataset.scene) return
     image.hidden = false
-    image.src = film.shots.at(-1)
+    image.src = film.card('m')
+    large(film, 1200).then(address => { if (address && image.src.endsWith(film.card('m'))) image.src = address })
   }
 
   // Stays within the order when it's too short to go round.
@@ -239,11 +241,7 @@ export class Stage {
         return
       }
       const step = this.wing.x - this.frame.x
-      const at = start - (event.clientX - path[0].x) / step
-      // A flick moves one film, a hard one up to three.
-      const flick = Math.abs(vx) > 0.3 ? -Math.sign(vx) * clamp(Math.round(Math.abs(vx) / 1.4), 1, 3) : 0
-      const to = flick ? start + flick : Math.round(gallery.reel.target)
-      this.go(this.bound(clamp(to, Math.floor(at) - 3, Math.ceil(at) + 3)), (-vx * 1000) / step)
+      this.go(this.bound(start + swiped(gallery.reel.target - start, -vx)), (-vx * 1000) / step)
     }
     floor.addEventListener('pointerup', release)
     floor.addEventListener('pointercancel', release)

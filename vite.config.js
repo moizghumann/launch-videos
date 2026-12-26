@@ -1,7 +1,8 @@
 import { defineConfig } from 'vite'
 import { readFile } from 'node:fs/promises'
-import { filmList, machinePages } from './scripts/film-list.mjs'
+import { filmList, largePictures, machinePages, packed } from './scripts/film-list.mjs'
 import { decide, loadReview } from './scripts/films.mjs'
+import { pictures } from './scripts/pictures.mjs'
 
 const json = async name => JSON.parse(await readFile(new URL(name, import.meta.url), 'utf8'))
 
@@ -17,11 +18,35 @@ const VIRTUAL = '\0virtual:films'
 const films = {
   name: 'film-list',
   resolveId: id => (id === 'virtual:films' ? VIRTUAL : undefined),
-  load: async id => (id === VIRTUAL ? 'export default ' + JSON.stringify(await loadFilms()) : undefined),
+  async load(id) {
+    if (id !== VIRTUAL) return
+    const list = await loadFilms()
+    const { grid, bands, blur } = await pictures(list)
+    const data = { ...packed(list), grid, blur, sheet: bands.map(({ name }) => '/pictures/' + name) }
+    // Browsers read JSON much faster than the same thing as code.
+    return `export default JSON.parse(${JSON.stringify(JSON.stringify(data))})`
+  },
   async generateBundle() {
-    for (const [fileName, source] of Object.entries(machinePages(await loadFilms()))) this.emitFile({ type: 'asset', fileName, source })
+    const list = await loadFilms()
+    const { bands, cards } = await pictures(list)
+    const files = { ...machinePages(list), 'pictures/large.json': JSON.stringify(largePictures(list)), _headers: CACHING }
+    for (const { name, file } of [...bands, ...cards]) files['pictures/' + name] = await readFile(file)
+    for (const [fileName, source] of Object.entries(files)) this.emitFile({ type: 'asset', fileName, source })
   },
   configureServer(server) {
+    server.middlewares.use('/pictures', async (request, response, next) => {
+      try {
+        const list = await loadFilms()
+        const name = decodeURIComponent(request.url.split('?')[0].slice(1))
+        if (name === 'large.json') return response.setHeader('content-type', 'application/json').end(JSON.stringify(largePictures(list)))
+        const { bands, cards } = await pictures(list)
+        const found = [...bands, ...cards].find(picture => picture.name === name)
+        if (!found) return next()
+        response.setHeader('content-type', name.endsWith('.avif') ? 'image/avif' : 'image/webp')
+        response.setHeader('cache-control', 'max-age=600')
+        response.end(await readFile(found.file))
+      } catch (error) { next(error) }
+    })
     server.middlewares.use(async (request, response, next) => {
       const path = request.url.split('?')[0]
       const name = path === '/ai' ? 'ai.html' : path.slice(1)
@@ -31,6 +56,40 @@ const films = {
         response.end(machinePages(await loadFilms())[name])
       } catch (error) { next(error) }
     })
+  },
+}
+
+// How long browsers may keep things. Names with a code in them never change what they hold.
+const CACHING = `/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+/pictures/sheet-*
+  Cache-Control: public, max-age=31536000, immutable
+/pictures/s/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+/pictures/m/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+`
+
+// The whole app fits in the page itself, so opening the site takes a single request.
+const onePage = {
+  name: 'one-page',
+  apply: 'build',
+  enforce: 'post',
+  generateBundle(_, bundle) {
+    const page = bundle['index.html']
+    for (const [name, file] of Object.entries(bundle)) {
+      const path = '/' + name.replaceAll('.', '\\.')
+      if (file.type === 'chunk') {
+        const code = file.code.replace(/<\/(script)/gi, '<\\/$1').replaceAll('<!--', '<\\!--')
+        page.source = page.source
+          .replace(new RegExp(`\\s*<script type="module"[^>]*src="${path}"></script>`), '')
+          .replace('</body>', () => `  <script type="module">${code}</script>\n  </body>`)
+      } else if (name.endsWith('.css')) {
+        page.source = page.source.replace(new RegExp(`<link rel="stylesheet"[^>]*href="${path}">`), () => `<style>${file.source}</style>`)
+      } else continue
+      delete bundle[name]
+    }
+    if (/<script[^>]*src=|<link rel="stylesheet"/.test(page.source)) this.error('Something wasn’t put into the page')
   },
 }
 
@@ -69,7 +128,8 @@ const review = {
 }
 
 export default defineConfig({
-  plugins: [films, review],
+  plugins: [films, review, onePage],
+  build: { modulePreload: false, target: 'es2022' },
   // Saved decisions must not reload the page someone is reviewing or watching.
   server: { watch: { ignored: ['**/.review-queue.json*', '**/.startup-queue.json*', '**/.live-videos.tmp', '**/.founders.json*', '**/live-videos.json'] } },
 })

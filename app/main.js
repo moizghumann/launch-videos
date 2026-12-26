@@ -1,16 +1,16 @@
-import films from 'virtual:films'
 import { Dock, Ruler } from './dock.js'
-import { all, count, one, plainClick, root, toast, typing } from './dom.js'
+import { all, count, idle, one, plainClick, root, toast, typing } from './dom.js'
+import { films } from './film.js'
 import { Flat } from './flat.js'
 import { Gallery } from './gallery.js'
 import { List } from './list.js'
 import { indexOf, search } from './search.js'
 import { Stage } from './stage.js'
 
-films.forEach((film, index) => Object.assign(film, { index, path: '/videos/' + film.id }))
 const everything = films.map(film => film.index)
 const byPath = new Map(films.map(film => [film.path, film.index]))
-const words = indexOf(films)
+let words = null // Made when there's time, or when someone starts typing.
+const find = query => (query ? search((words ??= indexOf(films)), query) : null)
 const input = one('[data-search]')
 const status = one('[data-status]')
 const types = new Set()
@@ -22,7 +22,7 @@ const list = new List(films)
 
 function build() {
   if (root.dataset.scene) {
-    try { return new Gallery(films, one('[data-canvas]'), root.dataset.view) } catch (error) {
+    try { return new Gallery(films, one('[data-canvas]'), root.dataset.view, list) } catch (error) {
       console.warn('The wall can’t be drawn here, so the films are shown in a grid.', error)
       delete root.dataset.scene
       one('.wall__ring')?.remove()
@@ -32,8 +32,12 @@ function build() {
 }
 const gallery = build()
 const drawn = gallery instanceof Gallery
-if (drawn) gallery.nearby = () => list.near().map(film => film.index)
-if (!drawn || root.dataset.view === 'list') list.fill()
+
+// The rows may still be catching up with a search.
+function linkOf(film) {
+  list.settle()
+  return films[film].link
+}
 
 const ruler = new Ruler({ slide: index => gallery.slide(index), go: index => go(index) })
 const stage = new Stage(films, gallery, { follow: reel => ruler.follow(reel), close: () => close(), go })
@@ -58,14 +62,19 @@ function name(film) {
   document.title = film ? film.name + ' · ' + siteTitle : siteTitle
 }
 
+let settling = 0
 function present(film, options) {
   stage.show()
   dock.show('stage')
   ruler.measure(gallery.order.length)
-  one('#main').inert = true
   gallery.open(film, options)
   announce()
-  one('#stage').focus({ preventScroll: true })
+  // Making the page inert restyles all of it, so the camera goes first.
+  clearTimeout(settling)
+  settling = setTimeout(() => {
+    one('#main').inert = true
+    one('#stage').focus({ preventScroll: true })
+  }, drawn && !options?.instant ? 450 : 0)
 }
 
 function open(film) {
@@ -93,25 +102,21 @@ function go(index, speed) {
   if (film && location.pathname !== film.path) history.replaceState(history.state, '', addressOf(film.path))
 }
 
-// Worked out by hand, because scrollIntoView() can miss in months that aren't drawn yet.
-function centre(row) {
-  const { top, height } = row.getBoundingClientRect()
-  scrollTo(0, scrollY + top + height / 2 - innerHeight / 2)
-}
-
 function leave() {
   if (!stage.open) return
   const film = gallery.filmAt(Math.round(gallery.reel.target))
+  clearTimeout(settling)
   stage.hide()
   dock.show('browse')
   one('#main').inert = false
   name()
   gallery.close()
+  const link = linkOf(film)
   if (gallery.view === 'list') {
-    const { top, bottom } = films[film].row.getBoundingClientRect()
-    if (top < 72 || bottom > innerHeight - 96) centre(films[film].row)
+    const { top, bottom } = link.getBoundingClientRect()
+    if (top < 72 || bottom > innerHeight - 96) list.centre(film)
   }
-  films[film].link.focus({ preventScroll: true })
+  link.focus({ preventScroll: true })
 }
 
 function close() {
@@ -160,15 +165,16 @@ function view(to) {
   const top = scrollY < 120
   gallery.to(to, () => {
     root.dataset.view = to
+    list.map = null
     if (to === 'list') {
-      const row = !home && middle >= 0 ? films[middle].row : null
-      if (row) centre(row)
+      list.settle()
+      if (!home && middle >= 0) list.centre(middle)
       else scrollTo(0, 0)
       list.fill()
       list.arrive()
       return
     }
-    list.settle()
+    list.rest()
     scrollTo(0, 0)
     if (!drawn || wall.grid) return
     const cell = top || middle === null ? null : wall.nearest(middle)
@@ -182,7 +188,11 @@ function view(to) {
 function press() {
   for (const button of all('[data-to]')) button.setAttribute('aria-pressed', String(button.dataset.to === root.dataset.view))
 }
-for (const button of all('[data-to]')) button.addEventListener('click', () => view(button.dataset.to))
+for (const button of all('[data-to]')) {
+  button.addEventListener('click', () => view(button.dataset.to))
+  // By the time the finger lifts, the rows are there.
+  button.addEventListener('pointerdown', () => list.settle())
+}
 one('[data-skip]').addEventListener('click', event => {
   event.preventDefault()
   view('list')
@@ -224,7 +234,7 @@ function fillSearch() {
 let shown = ''
 function filter({ address = true } = {}) {
   const query = input.value.trim()
-  const hits = search(words, query)?.filter(hit => matches(films[hit.film])) ?? null
+  const hits = find(query)?.filter(hit => matches(films[hit.film])) ?? null
   const order = hits ? hits.map(hit => hit.film) : everything.filter(film => matches(films[film]))
   const narrowed = Boolean(hits) || types.size > 0
 
@@ -272,16 +282,18 @@ function clearFilters() {
   filter()
 }
 
+// The letter shows first, then what it finds, once a frame at most.
 let typed = 0
 input.addEventListener('input', () => {
-  clearTimeout(typed)
   fillSearch()
-  typed = setTimeout(filter, 90)
+  typed ||= requestAnimationFrame(() => setTimeout(() => {
+    typed = 0
+    filter()
+  }))
 })
 input.addEventListener('focus', () => dock.choose(false))
 one('[data-search-form]').addEventListener('submit', event => {
   event.preventDefault()
-  clearTimeout(typed)
   filter()
   if (!input.value.trim() || !one('[data-none]').hidden) return
   input.blur()
@@ -290,7 +302,7 @@ one('[data-search-form]').addEventListener('submit', event => {
 input.addEventListener('keydown', event => {
   if (event.key !== 'ArrowDown' || !gallery.order.length) return
   event.preventDefault()
-  films[gallery.order[0]].link.focus()
+  linkOf(gallery.order[0]).focus()
 })
 one('[data-search-clear]').addEventListener('mousedown', event => event.preventDefault())
 one('[data-search-clear]').addEventListener('click', () => {
@@ -364,14 +376,18 @@ document.addEventListener('keydown', event => {
   else if (drawn && gallery.view === 'gallery' && ARROWS[key] && !event.target.closest('.dock')) {
     event.preventDefault()
     const film = gallery.toward(...ARROWS[key])
-    if (film >= 0) films[film].link.focus({ preventScroll: true })
+    if (film >= 0) linkOf(film).focus({ preventScroll: true })
     else if (film === -1) document.activeElement?.blur?.()
   }
 })
 
 // ---- The rest of the page
 
-addEventListener('scroll', () => gallery.scrolled(), { passive: true })
+addEventListener('scroll', () => {
+  if (root.dataset.view === 'list') list.fill()
+  gallery.scrolled()
+}, { passive: true })
+addEventListener('resize', () => { if (root.dataset.view === 'list' || !drawn) list.fill() })
 for (const type of ['wheel', 'touchmove']) addEventListener(type, () => gallery.hurry(), { passive: true })
 const clock = one('[data-clock]')
 const tell = () => { clock.textContent = new Intl.DateTimeFormat(undefined, { timeStyle: 'short' }).format(new Date()) }
@@ -396,8 +412,8 @@ else {
   }
 }
 root.dataset.ready = 'true'
-if (drawn) {
-  list.calm = () => !gallery.rush && !gallery.flights.size && !gallery.held
-  list.measure(300)
-}
-if (drawn) (window.requestIdleCallback ?? setTimeout)(() => gallery.stock())
+// Everything else can wait for a quiet moment: the rows for the keyboard and screen readers, then what search needs.
+idle(() => {
+  list.settle()
+  idle(() => { words ??= indexOf(films) })
+})

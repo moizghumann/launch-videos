@@ -1,11 +1,13 @@
-import { count, one, root } from './dom.js'
+import { count, idle, one, root } from './dom.js'
+import { grid, sheet } from './film.js'
+import { clamp } from './motion.js'
 import { marked } from './search.js'
 
 const monthName = new Intl.DateTimeFormat('en', { month: 'long', year: 'numeric', timeZone: 'UTC' })
 // Short, as in "3d ago". Only the year where that's all we know.
 export function ago(film, now = Date.now()) {
-  if (film.month.endsWith('-00')) return film.month.slice(0, 4)
-  const days = Math.max(0, Math.floor((now - new Date(film.date)) / 864e5))
+  if (film.day.length === 4) return film.day
+  const days = Math.max(0, Math.floor((now - new Date(film.day)) / 864e5))
   if (days < 1) return 'Today'
   if (days < 14) return days + 'd ago'
   if (days < 60) return Math.floor(days / 7) + 'w ago'
@@ -18,177 +20,236 @@ const make = (tag, className, ...inside) => {
   element.append(...inside)
   return element
 }
+const highlight = (element, text, words) => {
+  if (words) element.replaceChildren(...marked(text, words).map(([part, on]) => (on ? make('mark', '', part) : part)))
+  else element.textContent = text
+}
 
 // The films as rows by month. It is also what screen readers and the keyboard use in the gallery.
+// Every row is there as a link with a name. The rest of it is put in only near the window, and moves on
+// to another row afterwards. Rows are all as tall, so where one is can be worked out instead of measured.
 export class List {
   el = one('#films')
   best = one('[data-best]')
-  groups = []
-  found = [] // By a search, best first.
+  parts = [] // Runs of rows in sight of the filters: { films, rows }.
+  spare = []
+  filled = new Set()
   arriving = []
-  calm = () => true // Whether nothing is moving, so there's time to measure.
+  map = null
+  built = false
+  next = null // The films to show, once someone looks.
+  y = 0 // How far the page is scrolled.
 
   constructor(films) {
     this.films = films
-    for (const film of films) {
-      let group = this.groups.at(-1)
-      if (group?.month !== film.month) {
-        const undated = film.month.endsWith('-00')
-        const total = make('span', 'month__count')
-        const title = make('h3', 'month__title', make('span', '', undated ? 'Sometime in ' + film.month.slice(0, 4) : monthName.format(new Date(film.month + '-01T00:00:00Z'))), ' ', total)
-        const rows = make('ol', 'month__films')
-        rows.role = 'list'
-        group = { month: film.month, total, rows, films: [], section: make('section', 'month', title, rows) }
-        this.groups.push(group)
-      }
-      group.films.push(film)
-      group.rows.append(this.row(film))
-    }
-    this.el.append(...this.groups.map(group => group.section))
-    addEventListener('resize', () => {
-      if (!this.width || this.el.clientWidth === this.width) return
-      this.forget()
-      this.measure(600)
-    })
+    this.next = { order: films.map(film => film.index), hits: null }
+    addEventListener('resize', () => { this.map = null })
+    addEventListener('scroll', () => { this.y = scrollY }, { passive: true })
+    new ResizeObserver(() => { this.map = null }).observe(one('.page'))
   }
 
-  row(film) {
-    const image = make('img')
-    Object.assign(image, { alt: '', loading: 'lazy', decoding: 'async', crossOrigin: 'anonymous', draggable: false })
-    film.thumb = make('span', 'row__thumb', image)
-    film.nameEl = make('span', 'row__name', film.name)
-    film.noteEl = make('span', 'row__note', film.note)
-    const tags = film.types.map(type => make('span', 'tag', type))
-    if (film.founder) tags.unshift(make('span', 'tag badge', 'Founder-led'))
-    const title = make('span', 'row__title', film.nameEl, ' ', make('span', 'row__types', ...tags.flatMap(tag => [tag, ' '])))
-    const link = make('a', 'row__link', make('span', 'row__number', film.number), film.thumb, title, ' ', film.noteEl, ' ', make('span', 'row__when', ago(film)))
-    link.href = film.path
-    link.draggable = false
-    link.dataset.film = film.index
-    film.link = link
-    film.row = make('li', 'row', link)
-    return film.row
+  build() {
+    if (this.built) return
+    this.built = true
+    this.groups = []
+    for (const film of this.films) {
+      let group = this.groups.at(-1)
+      if (group?.month !== film.month) {
+        const total = make('span', 'month__count')
+        const title = make('h3', 'month__title', make('span', '', film.day.length === 4 ? 'Sometime in ' + film.day : monthName.format(new Date(film.month + '-01'))), ' ', total)
+        const rows = make('ol', 'month__films')
+        rows.role = 'list'
+        group = { month: film.month, total, title, rows, films: [], section: make('section', 'month', title, rows) }
+        this.groups.push(group)
+      }
+      film.nameEl = make('span', 'row__name', film.name)
+      film.link = make('a', 'row__link', film.nameEl)
+      film.link.href = film.path
+      film.link.draggable = false
+      film.link.dataset.film = film.index
+      film.row = make('li', 'row', film.link)
+      group.films.push(film)
+      group.rows.append(film.row)
+    }
+    this.el.append(...this.groups.map(group => group.section))
   }
 
   // `hits` come from a search, best first. Without them the months stay, minus the films left out.
   show(order, hits) {
+    this.next = { order, hits }
+    // In the gallery nobody sees the rows, so they can wait until there's time.
+    if (root.dataset.view === 'list' || !root.dataset.scene) this.settle()
+    else {
+      clearTimeout(this.later)
+      this.later = setTimeout(() => this.settle(), 400)
+    }
+  }
+
+  // Brings the rows up to date.
+  settle() {
+    clearTimeout(this.later)
+    if (!this.next) return
+    this.build()
+    const { order, hits } = this.next
+    this.next = this.map = null
     const kept = new Set(order)
     const found = new Map(hits?.map(hit => [hit.film, hit.hits]))
     for (const film of this.films) {
-      film.row.hidden = !kept.has(film.index)
-      const words = found.get(film.index)
-      if (film.hits === words) continue
-      film.hits = words
-      for (const [element, text] of [[film.nameEl, film.name], [film.noteEl, film.note]]) {
-        element.replaceChildren(...marked(text, words).map(([part, on]) => (on ? make('mark', '', part) : part)))
-      }
+      const out = !kept.has(film.index)
+      if (film.row.hidden !== out) film.row.hidden = out
+      film.hits = found.get(film.index)
     }
     this.best.hidden = !hits
-    this.found = hits ? order.map(film => this.films[film]) : []
-    this.best.append(...this.found.map(film => film.row))
-    if (this.watch) this.give(this.found)
-    this.forget()
-    this.measure(600)
+    if (hits) this.best.append(...order.map(film => this.films[film].row))
     for (const { rows, films, section, total } of this.groups) {
       const left = films.filter(film => kept.has(film.index)).length
       section.hidden = Boolean(hits) || !left
       total.textContent = count(left)
-      if (!hits && films.some(film => film.row.parentNode !== rows)) rows.append(...films.map(film => film.row))
+      rows.style.setProperty('--rows', left)
+      if (!hits && rows.childElementCount !== films.length) rows.append(...films.map(film => film.row))
     }
+    this.parts = hits
+      ? [{ rows: this.best, films: order.map(film => this.films[film]) }]
+      : this.groups.filter(({ section }) => !section.hidden).map(({ rows, title, films }) => ({ rows, title, films: films.filter(film => kept.has(film.index)) }))
+    for (const film of this.films) film.part = null
+    for (const part of this.parts) part.films.forEach((film, place) => Object.assign(film, { part, place }))
+    if (root.dataset.view === 'list' || !root.dataset.scene) this.fill()
   }
 
-  // The films in or near the window. Only these are ever measured or moved: asking about every row makes a phone stutter.
-  near(margin = innerHeight) {
-    const close = element => {
-      const { top, bottom, height } = element.getBoundingClientRect()
-      return height > 0 && bottom > -margin && top < innerHeight + margin
-    }
-    const found = this.groups.filter(({ section }) => !section.hidden && close(section)).flatMap(({ films }) => films)
-    if (!this.best.hidden && close(this.best)) found.push(...this.found)
-    return found.filter(film => !film.row.hidden)
+  // ---- Where things are
+
+  // The page is asked once, after it changes. Everything else follows from that.
+  get where() {
+    if (this.map) return this.map
+    const sample = this.parts[0]?.films[0]
+    if (!sample) return null
+    this.dress(sample)
+    const y = (this.y = scrollY)
+    const row = sample.row.getBoundingClientRect()
+    const thumb = sample.body.thumb.getBoundingClientRect()
+    for (const part of this.parts) part.top = part.rows.getBoundingClientRect().top + y
+    return (this.map = { window: innerHeight, row: row.height, x: thumb.left + thumb.width / 2, y: thumb.top - row.top + thumb.height / 2, w: thumb.width, h: thumb.height })
   }
 
-  // Thumbnails load once their month comes near.
+  // The middle of a film's thumbnail in the window, or nothing if the film is filtered out.
+  box(film) {
+    const { part, place } = this.films[film]
+    const { where } = this
+    return part && where ? { x: where.x, y: part.top + place * where.row + where.y - this.y, w: where.w, h: where.h } : null
+  }
+
+  // The films whose rows are in the window, or this close to it.
+  near(margin = 0) {
+    const { where } = this
+    if (!where) return []
+    const [from, to] = [this.y - margin, this.y + where.window + margin]
+    return this.parts.flatMap(({ top, films }) => films.slice(Math.max(0, Math.floor((from - top) / where.row)), Math.max(0, Math.ceil((to - top) / where.row))))
+  }
+
+  // The film whose row is nearest the middle of the window.
+  central() {
+    const middle = innerHeight / 2
+    if (root.dataset.view !== 'list') return Number(document.elementFromPoint(innerWidth / 2, middle)?.closest('.row')?.firstElementChild.dataset.film ?? -1)
+    let [found, least] = [null, Infinity]
+    for (const { index } of this.near()) {
+      const far = Math.abs(this.box(index).y - middle)
+      if (far < least) [found, least] = [index, far]
+    }
+    return found
+  }
+
+  centre(film) {
+    const { part, place } = this.films[film]
+    const { where } = this
+    if (part && where) scrollTo(0, part.top + (place + 0.5) * where.row - innerHeight / 2)
+    this.y = scrollY
+  }
+
+  // ---- What's in the rows
+
+  // Everything but the name. Made once for each row in sight, then used over and over.
+  body() {
+    if (this.spare.length) return this.spare.pop()
+    const image = make('img')
+    Object.assign(image, { alt: '', decoding: 'async', draggable: false })
+    const [number, thumb, types, note, when] = [make('span', 'row__number'), make('span', 'row__thumb', image), make('span', 'row__types'), make('span', 'row__note'), make('span', 'row__when')]
+    return { image, number, thumb, types, note, when, el: make('span', 'row__body', number, thumb, types, ' ', note, ' ', when) }
+  }
+
+  dress(film) {
+    if (film.marked !== film.hits) {
+      film.marked = film.hits
+      highlight(film.nameEl, film.name, film.hits)
+      if (film.body) highlight(film.body.note, film.note, film.hits)
+    }
+    if (film.body) return
+    const body = (film.body = this.body())
+    body.number.textContent = film.number
+    body.when.textContent = ago(film)
+    highlight(body.note, film.note, film.hits)
+    body.types.replaceChildren(...[film.founder && make('span', 'tag badge', 'Founder-led'), ...film.types.map(type => make('span', 'tag', type))].filter(Boolean))
+    // The sheet shows at once, and the sharp picture over it when it's there.
+    const { columns, band } = grid
+    const row = Math.floor(film.slot / columns)
+    body.image.style.background = `url("${sheet[Math.floor(row / band)]}") ${(100 * (film.slot % columns)) / (columns - 1)}% ${(100 * (row % band)) / (band - 1)}% / ${columns * 100}% ${band * 100}%`
+    body.image.src = film.card()
+    film.link.append(' ', body.el)
+    this.filled.add(film)
+  }
+
+  undress(film) {
+    const { body } = film
+    film.body = null
+    film.nameEl.nextSibling?.remove()
+    body.el.remove()
+    body.image.removeAttribute('src')
+    this.filled.delete(film)
+    this.spare.push(body)
+  }
+
+  // Dresses the rows in the window, then those around it when there's time.
   fill() {
-    this.give(root.dataset.scene ? [...this.near(), ...this.found] : this.films)
-    if (this.watch || !root.dataset.scene) return
-    this.watch = new IntersectionObserver(entries => {
-      for (const { target, isIntersecting } of entries) {
-        if (!isIntersecting) continue
-        this.watch.unobserve(target)
-        this.give(this.groups.find(({ section }) => section === target).films)
-      }
-    }, { rootMargin: '100% 0px' })
-    for (const { section } of this.groups) this.watch.observe(section)
+    if (!this.built) return
+    if (!root.dataset.scene) return this.fillAll()
+    const { where } = this
+    if (!where) return
+    for (const film of this.near(where.window * 0.25)) this.dress(film)
+    if (this.filling) return
+    this.filling = true
+    idle(() => {
+      this.filling = false
+      if (root.dataset.view !== 'list' || !this.where) return
+      const bare = this.near(where.window * 2).filter(film => !film.body || film.marked !== film.hits)
+      for (const film of bare.slice(0, 8)) this.dress(film)
+      if (bare.length > 8) return this.fill()
+      if (this.filled.size < 90) return
+      const kept = new Set(this.near(where.window * 4))
+      for (const film of this.filled) if (!kept.has(film) && film !== this.parts[0].films[0]) this.undress(film)
+    })
   }
 
-  give(films) {
-    const empty = films.filter(film => !film.given)
-    if (!empty.length) return
-    const width = empty[0].thumb.clientWidth * devicePixelRatio
-    for (const film of empty) {
-      film.given = true
-      one('img', film.thumb).src = (width > 380 && film.shots[1]) || film.shots[0]
+  // Without the wall the rows are the gallery too, so all of them are dressed, a few at a time.
+  fillAll() {
+    clearTimeout(this.filling)
+    const bare = this.parts.flatMap(({ films }) => films).filter(film => !film.body || film.marked !== film.hits)
+    for (const film of bare.slice(0, 24)) {
+      this.dress(film)
+      film.body.image.loading = 'lazy'
     }
+    if (bare.length > 24) this.filling = setTimeout(() => this.fillAll(), 30)
   }
 
-  // Learns how tall each month is, a month at a time, so that those out of sight can be skipped without the page jumping.
-  measure(wait = 20) {
-    if (!root.dataset.scene) return
-    clearTimeout(this.measuring)
-    this.measuring = setTimeout(() => {
-      if (!this.calm()) return this.measure(300)
-      const width = this.el.clientWidth
-      if (width !== this.width) this.forget()
-      this.width = width
-      const next = this.groups.find(({ section }) => !section.hidden && !section.classList.contains('is-measured'))
-      if (!next) return
-      const { section } = next
-      section.style.contentVisibility = 'visible'
-      section.style.setProperty('--tall', section.getBoundingClientRect().height + 'px')
-      section.style.contentVisibility = ''
-      section.classList.add('is-measured')
-      this.measure()
-    }, wait)
-  }
-
-  forget() {
-    for (const { section } of this.groups) section.classList.remove('is-measured')
-  }
-
-  // The words of the rows in sight arrive one row after the other.
+  // The rows in sight arrive one after the other.
   arrive() {
-    this.settle()
-    if (this.el.clientWidth !== this.width) {
-      this.forget()
-      this.measure(1500)
-    }
-    const seen = element => {
-      const { top, bottom, height } = element.getBoundingClientRect()
-      return height > 0 && bottom > 0 && top < innerHeight
-    }
-    const near = this.near(0)
-    const rows = near.map(film => film.row).filter(seen)
-    rows.forEach((row, i) => row.style.setProperty('--i', i))
-    const titles = this.groups.filter(({ films }) => films.some(film => near.includes(film))).map(({ section }) => one('.month__title', section))
-    this.arriving = [...rows, ...titles]
+    this.rest()
+    const films = this.near()
+    films.forEach(({ row }, i) => row.style.setProperty('--i', clamp(i, 0, 10)))
+    this.arriving = [...films.map(film => film.row), ...new Set(films.map(film => film.part.title).filter(Boolean))]
     for (const element of this.arriving) element.classList.add('is-arriving')
   }
 
-  settle() {
+  rest() {
     for (const element of this.arriving) element.classList.remove('is-arriving')
     this.arriving = []
-  }
-
-  // The row nearest the middle of the window.
-  central() {
-    let found = null
-    let least = Infinity
-    for (const film of this.near()) {
-      const { top, height } = film.row.getBoundingClientRect()
-      const far = Math.abs(top + height / 2 - innerHeight / 2)
-      if (height && far < least) [least, found] = [far, film.index]
-    }
-    return found
   }
 }

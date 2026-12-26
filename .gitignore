@@ -38,3 +38,6 @@ creator-playback-sources.json.*.tmp
 
 # The front end from before the wall redesign, kept until the new one is approved.
 .previous-ui/
+
+# The wall's pictures, prepared by scripts/pictures.mjs.
+.pictures/

@@ -1,19 +1,14 @@
 // Puts the built site on a temporary public Cloudflare address, to try it on a phone. Ctrl+C takes it down.
 import { spawn, spawnSync } from 'node:child_process'
-import { rm } from 'node:fs/promises'
-import { fileURLToPath } from 'node:url'
 import { preview } from 'vite'
+import { buildSite, root } from './build-site.mjs'
 
-const root = fileURLToPath(new URL('../', import.meta.url))
 if (spawnSync('cloudflared', ['--version']).error) {
   console.error('cloudflared is missing. Install it with: brew install cloudflared')
   process.exit(1)
 }
 // The built site, not the dev server: that one has the review page, which can change the catalog.
-const build = spawnSync('npm', ['run', 'build', '--', '--outDir', '.site-build', '--emptyOutDir'], { cwd: root, stdio: 'inherit', env: { ...process.env, VITE_CLOUD_DEPLOY: '1' } })
-if (build.status !== 0) process.exit(1)
-// Private local originals never leave this computer.
-for (const directory of ['media', 'brands']) await rm(new URL('../.site-build/' + directory + '/', import.meta.url), { recursive: true, force: true })
+await buildSite()
 
 const server = await preview({ root, build: { outDir: '.site-build' }, preview: { host: '127.0.0.1', port: 4180 } })
 const { port } = server.httpServer.address()

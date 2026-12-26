@@ -11,9 +11,17 @@ npm run build
 
 ## Live catalog
 
-`live-videos.json` is the normalized catalog, sorted newest first. It shows 341 launch films (304 from X, 20 from YouTube and 17 hosted by the startups themselves), including 116 of the 118 on recent.design/launch-videos as of 26 December 2026. The other two were removed by their owners. Another 138 records that are feature updates, talking heads or demos stay stored with `excludedFromCatalog: true` and are hidden. Remove that field to show one again. The earlier prototype records in `videos.json` remain available by their original routes.
+`live-videos.json` is the normalized catalog, sorted newest first. It shows 348 launch films (311 from X, 20 from YouTube and 17 hosted by the startups themselves), including 116 of the 118 on recent.design/launch-videos as of 26 December 2026. The other two were removed by their owners. Another 138 records that are feature updates, talking heads or demos stay stored with `excludedFromCatalog: true` and are hidden. Remove that field to show one again. The earlier prototype records in `videos.json` remain available by their original routes.
 
 Each live record contains its original source URL, author, date, description, categories and thumbnail. Every film in the catalog plays on its detail page: from the creator's own file in the browser's video player when there is one, otherwise in X's video-only player or YouTube's player. `scripts/playback-source.mjs` makes that choice, and a record with no way to play is left out. Players fill a responsive frame that follows the film's shape; X shows tall films inside a square. The X player address (`platform.twitter.com/embed/Tweet.html`) is where X's own video link redirects, not a documented API, so it could change.
+
+## How it stays fast
+
+- **One request.** `npm run build` puts the styles, the code and a short film list into `index.html`. The list leaves out whatever the browser can work out from a film's id (`packed()` in `scripts/film-list.mjs`, read by `app/film.js`).
+- **Pictures are prepared at build time.** `scripts/pictures.mjs` packs every film onto one small sheet, so the whole wall has its pictures within a second, and makes a card of about 11 KB for each film. A blurred copy of the sheet is part of the page, so there is always something to show. The site serves these itself. Only a film up close on a large screen loads the full picture from X. The first build fetches the originals and takes under a minute; the results stay in the ignored `.pictures` folder.
+- **One draw call.** `app/scene.js` draws all cards and captions of a frame at once. Its memory is set aside at the start, so moving around makes and drops nothing.
+- **Nothing is measured while things move.** Rows in the list all have the height set by `--row` in `app/app.css`, and `app/list.js` calculates where each one is. If you change what a row holds, keep it within that height. Only rows near the window hold more than a name.
+- **It adapts.** `app/pacer.js` notices late frames and drops the glass blur and some sharpness, or goes back if that didn't help. Without WebGL 2, or with reduced motion, `app/flat.js` shows a plain grid.
 
 ## Free ingestion
 
@@ -154,7 +162,7 @@ The two expanded scans identified official announcement candidates for 71 outsta
 
 `MEDIA_ARCHIVE=apify` enables persistent private archival in the named, restricted Apify key-value store. The archive checks the account's Free plan and usage cap before writing, verifies the actual MP4 SHA-256 when retrieving the uploaded bytes, and reuses verified content-addressed records. It caps archived files at 2 GB total so storage usage remains a small part of the included credits. Archive links and credentials are not published. The free-plan monthly credit ceiling also means delivery could pause if its allowance is exhausted. The Apify record API returned HTTP 200 and no Content-Range for a byte-range request. The private archive is retained separately from approved playback files.
 
-The static frontend is deployed at `https://launch-videos-site.ghuman819.workers.dev`. Run `npm run site:deploy` after approved public playback URLs change; the cloud build excludes all local-only media and prototype assets. The site requires no locally running server.
+The static frontend is deployed at `https://launch-videos-site.ghuman819.workers.dev`. Run `npm run site:deploy` after approved public playback URLs change; `scripts/build-site.mjs` leaves out all local-only media and prototype assets. The site requires no locally running server.
 
 For persistent public MP4 delivery, the existing media sync also supports Backblaze B2's S3-compatible API (`MEDIA_STORAGE=b2`). The dedicated account must have its storage and transaction caps set to $0 without a billing method; confirm this before setting `B2_ZERO_CAPS_VERIFIED=1`. Configure `B2_ENDPOINT`, `B2_BUCKET`, `B2_KEY_ID`, and `B2_APPLICATION_KEY` locally. The adapter accounts for stored object versions, checks the 8 GB storage ceiling, verifies the uploaded size, and uses public object URLs for approved records. Live B2 upload remains unverified until the account is provisioned.
 

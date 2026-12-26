@@ -1,5 +1,4 @@
-import { one, root } from './dom.js'
-import { toast } from './dom.js'
+import { one, root, toast } from './dom.js'
 
 const FRAME = 16 / 9
 
@@ -18,6 +17,7 @@ export class Player {
       event.stopPropagation()
       this.press()
     })
+    for (const sign of ['pointerenter', 'pointerdown']) this.shot.addEventListener(sign, () => this.start())
     // X says when its player has been drawn, by its height.
     addEventListener('message', event => {
       if (event.origin !== 'https://platform.twitter.com' || event.source !== this.media?.contentWindow) return
@@ -44,22 +44,27 @@ export class Player {
     // X only plays after a click inside its own player, so that has to be there first.
     this.button.setAttribute('aria-busy', 'true')
     this.label.textContent = 'Loading ' + film.name
-    // Its scripts are heavy, so they wait until you've stayed a moment.
-    this.starting = setTimeout(() => {
-      this.media = this.frame(film, film.play.url + '&theme=dark')
-      this.screen.append(this.media)
-    }, 350)
+    // Its scripts are heavy enough to be felt, so they wait until you've stayed a moment.
+    this.starting = setTimeout(() => this.start(), 700)
     this.giveUp = setTimeout(() => {
       this.button.removeAttribute('aria-busy')
       this.label.textContent = 'Watch on X'
     }, 15000)
   }
 
+  // Brings in X's player. Also called when someone points at the film, who'll want it soon.
+  start() {
+    const { film } = this
+    if (!film || this.media || film.play.type !== 'embed' || film.source !== 'x') return
+    clearTimeout(this.starting)
+    this.media = this.frame(film, film.play.url + '&theme=dark')
+    this.screen.append(this.media)
+  }
+
   frame(film, url) {
     const frame = document.createElement('iframe')
     frame.title = film.name
     frame.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture'
-    frame.allowFullscreen = true
     frame.referrerPolicy = 'strict-origin-when-cross-origin'
     frame.src = url
     return frame

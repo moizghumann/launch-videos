@@ -11,9 +11,10 @@ export class Dock {
   tray = one('[data-tray]')
   filter = one('[data-filter]')
   bars = { browse: one('[data-bar="browse"]'), stage: one('[data-bar="stage"]') }
-  w = new Spring(0, 0.46, 0.86)
-  h = new Spring(0, 0.46, 0.94)
+  w = new Spring(0, 0.34, 0.88)
+  h = new Spring(0, 0.34, 0.95)
   size = { w: 0, h: 0 }
+  sizes = new Map() // Of the bars and the tray, as last seen.
   mode = 'browse'
   open = false
   keyboard = 0
@@ -32,9 +33,15 @@ export class Dock {
     document.addEventListener('click', event => {
       if (this.open && !event.defaultPrevented && !this.el.contains(event.target)) this.choose(false)
     })
-    const watch = new ResizeObserver(() => this.shape())
+    const watch = new ResizeObserver(entries => {
+      for (const { target, borderBoxSize: [{ inlineSize, blockSize }] } of entries) this.sizes.set(target, { w: Math.round(inlineSize), h: Math.round(blockSize) })
+      this.shape()
+    })
     for (const part of [this.bars.browse, this.bars.stage, this.tray]) watch.observe(part)
-    addEventListener('resize', () => this.shape())
+    addEventListener('resize', () => {
+      this.below = null
+      this.shape()
+    })
 
     // Stay above a phone's keyboard.
     const view = window.visualViewport
@@ -68,9 +75,9 @@ export class Dock {
   }
 
   shape() {
-    const bar = this.bars[this.mode]
-    const w = bar.offsetWidth
-    const h = bar.offsetHeight + (this.open ? this.tray.offsetHeight : 0)
+    const [bar, tray] = [this.bars[this.mode], this.tray].map(part => this.sizes.get(part) ?? { w: part.offsetWidth, h: part.offsetHeight })
+    const { w } = bar
+    const h = bar.h + (this.open ? tray.h : 0)
     if (!w || !h) return
     if (w !== this.size.w || h !== this.size.h) {
       const first = !this.size.w
@@ -89,7 +96,8 @@ export class Dock {
         this.raf = requestAnimationFrame(now => this.step(now))
       }
     }
-    this.onroom(innerHeight - this.el.offsetTop - this.el.offsetHeight + h + 24 + this.keyboard)
+    this.below ??= innerHeight - this.el.offsetTop - this.el.offsetHeight
+    this.onroom(this.below + h + 24 + this.keyboard)
   }
 
   step(now) {
