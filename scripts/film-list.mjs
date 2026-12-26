@@ -42,7 +42,7 @@ function shotsOf(url) {
     const small = url.replace('maxresdefault', 'hqdefault')
     return [small, small, url]
   }
-  return [url]
+  return [url, url]
 }
 
 // The catalog as the site needs it: only films that play, newest first, without anything internal.

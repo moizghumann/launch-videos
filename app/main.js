@@ -362,7 +362,7 @@ else {
 }
 root.dataset.ready = 'true'
 if (drawn) {
-  list.calm = () => !gallery.raf
+  list.calm = () => !gallery.rush && !gallery.flights.size && !gallery.held
   list.measure(300)
 }
 if (drawn) (window.requestIdleCallback ?? setTimeout)(() => gallery.stock())

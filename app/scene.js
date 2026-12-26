@@ -8,7 +8,9 @@ const WIDTHS = [380, 700, 1300] // Up to this many device pixels, the tiny, smal
 const LEVELS = [0, 1, 2, 3]
 const NEXT_BEST = [[1, 2, 3], [2, 0, 3], [1, 3, 0], [2, 1, 0]]
 const TOUCH = matchMedia('(pointer: coarse)').matches
-const KEEP = TOUCH ? [64, 32, 20, 3] : [96, 96, 48, 6]
+// The tiny picture of every film stays, so that wherever you go on the wall it's already there.
+const KEEP = TOUCH ? [Infinity, 40, 8, 3] : [Infinity, 96, 48, 6]
+const TINY = 360
 const STRIP = 20 // The caption's height.
 
 const vertex = `#version 300 es
@@ -103,6 +105,9 @@ export class Scene {
   now = 0
   loading = 0
   queue = []
+  ahead = [] // Films whose tiny pictures are still to come.
+  early = 0 // How many of those are on their way.
+  paused = false
   arrived = []
   textures = LEVELS.map(() => new Map())
   captions = new Map()
@@ -133,6 +138,7 @@ export class Scene {
     canvas.addEventListener('webglcontextrestored', () => {
       this.lost = false
       for (const level of this.textures) level.clear()
+      this.stock()
       this.captions.clear()
       this.queue = []
       this.arrived = []
@@ -232,7 +238,7 @@ export class Scene {
       if (next < 0) break
       const [{ level, bitmap, texture }] = this.arrived.splice(next, 1)
       texture.ratio = bitmap.width / bitmap.height
-      texture.gl = this.upload(bitmap)
+      texture.gl = this.upload(bitmap, { mips: level > 0 })
       texture.state = 'ready'
       texture.since = now
       bitmap.close?.()
@@ -279,42 +285,71 @@ export class Scene {
     if (this.queue.length > 12) {
       this.queue = this.queue.filter(({ film, level, texture }) => {
         const near = texture.used >= this.frame - 20
-        if (!near) this.textures[level].delete(film)
+        if (!near) {
+          this.textures[level].delete(film)
+          if (level === 0) this.ahead.push(film)
+        }
         return near
       })
     }
-    while (this.loading < 8 && this.queue.length) this.load(this.queue.shift())
+    while (this.loading - this.early < 8 && this.queue.length) this.load(this.queue.shift())
+    // Then the rest of the wall, as long as the pictures are used up as fast as they come.
+    while (!this.paused && !this.queue.length && this.early < 8 && this.arrived.length < 12 && this.ahead.length) {
+      const film = this.ahead.shift()
+      if (this.textures[0].has(film)) continue
+      this.want(film, 0)
+      this.load(this.queue.pop(), true)
+    }
   }
 
-  async load({ film, level, texture }) {
+  // Gets every film's tiny picture ready, in this order.
+  stock(films = this.films.map((_, i) => i)) {
+    if (navigator.connection?.saveData) return
+    this.ahead = films.filter(film => !this.textures[0].has(film))
+    this.fetchMore()
+  }
+
+  async load({ film, level, texture }, early = false) {
     texture.state = 'loading'
     this.loading++
+    if (early) this.early++
     try {
-      const response = await fetch(this.films[film].shots[level])
+      const response = await fetch(this.films[film].shots[level], { priority: early ? 'low' : 'auto' })
       if (!response.ok) throw new Error(response.status)
-      this.arrived.push({ level, texture, bitmap: await createImageBitmap(await response.blob()) })
+      let bitmap = await createImageBitmap(await response.blob())
+      if (level === 0 && bitmap.width > TINY * 1.4) {
+        const large = bitmap
+        bitmap = await createImageBitmap(large, { resizeWidth: TINY, resizeHeight: Math.round((TINY * large.height) / large.width), resizeQuality: 'medium' })
+        large.close?.()
+      }
+      this.arrived.push({ level, texture, bitmap })
     } catch {
       texture.state = 'failed'
+      // Tiny pictures are never dropped, so a missing one gets another chance.
+      if (level === 0) setTimeout(() => this.textures[0].get(film) === texture && this.textures[0].delete(film), 5000)
     }
     this.loading--
+    if (early) this.early--
     this.fetchMore()
     this.changed()
   }
 
-  upload(source, premultiply = false) {
+  upload(source, { premultiply = false, mips = true } = {}) {
     const { gl } = this
     const texture = gl.createTexture()
     gl.activeTexture(gl.TEXTURE0)
     gl.bindTexture(gl.TEXTURE_2D, texture)
     gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, premultiply)
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source)
-    gl.generateMipmap(gl.TEXTURE_2D)
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR)
+    if (mips) gl.generateMipmap(gl.TEXTURE_2D)
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, mips ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR)
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE)
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE)
     if (this.anisotropy) gl.texParameterf(gl.TEXTURE_2D, this.anisotropy.TEXTURE_MAX_ANISOTROPY_EXT, 4)
     return texture
   }
+
+  room(level) { return KEEP[level] }
 
   makeRoom() {
     for (const level of LEVELS) {
@@ -481,6 +516,6 @@ export class Scene {
       pen.textAlign = 'right'
       pen.fillText(text, width, 14.5)
     }
-    return this.upload(canvas, true)
+    return this.upload(canvas, { premultiply: true })
   }
 }

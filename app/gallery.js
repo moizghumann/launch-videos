@@ -64,6 +64,7 @@ export class Gallery {
     this.view = view
     this.order = films.map(film => film.index)
     this.scene = new Scene(canvas, films, () => this.wake())
+    this.scene.paused = view === 'list'
     this.wallEl = one('[data-wall]')
     this.intro = one('[data-intro]')
     this.page = one('.page')
@@ -114,7 +115,10 @@ export class Gallery {
     if (this.scene.lost) return
     this.keepUp(elapsed)
     if (this.draw(now, clamp(elapsed, 0, 50))) this.raf ||= requestAnimationFrame(next => this.loop(next))
-    else if (!this.raf) this.rest()
+    else if (!this.raf) {
+      this.rest()
+      this.lookAround()
+    }
   }
 
   // If most frames are late, draw with fewer pixels.
@@ -495,6 +499,7 @@ export class Gallery {
     if (view === 'gallery') this.wall.halt()
     apply()
     this.view = view
+    this.scene.paused = view === 'list'
     this.pointer.on = false
     this.placeTitle(null)
     this.fly(from, {
@@ -576,24 +581,35 @@ export class Gallery {
     const level = scene.levelFor(wall.cardW)
     const far = cell => outward(wall.place(cell), { x: wall.x.value, y: wall.y.value })
     const films = [...new Set(wall.visible().filter(cell => wall.at(cell) >= 0).sort((a, b) => far(a) - far(b)).map(cell => wall.at(cell)))]
+    films.forEach(film => scene.want(film, 0))
     films.forEach(film => scene.want(film, Math.min(level, scene.levelFor(1e4, film))))
     scene.fetchMore()
+    this.stock()
     const until = performance.now() + patience
-    while (performance.now() < until && !films.slice(0, 8).every(film => scene.settled(film, Math.min(level, scene.levelFor(1e4, film))))) await new Promise(done => setTimeout(done, 30))
+    while (performance.now() < until && !films.every(film => scene.settled(film, 0))) await new Promise(done => setTimeout(done, 30))
   }
 
-  // Fetches every small picture ahead of time, so that no film flies past empty.
-  async stock() {
-    if (navigator.connection?.saveData) return
-    const urls = this.films.map(film => film.shots[0])
-    const next = async () => {
-      while (urls.length) {
-        // Flights come first.
-        while (this.flights.size) await new Promise(done => setTimeout(done, 200))
-        await fetch(urls.shift(), { priority: 'low' }).then(r => r.blob()).catch(() => {})
-      }
+  // Gets every film's tiny picture ready, nearest first.
+  stock() {
+    const { wall } = this
+    const { c, r } = wall.central() ?? { c: 0, r: 0 }
+    const films = new Set()
+    if (!wall.grid) for (let ring = 0; ring < 12; ring++) for (let x = -ring; x <= ring; x++) for (let y = -ring; y <= ring; y++) if (Math.max(Math.abs(x), Math.abs(y)) === ring) films.add(wall.at({ c: c + x, r: r + y }))
+    this.scene.stock([...new Set([...films, ...this.films.keys()])].filter(film => film >= 0))
+  }
+
+  // Once the wall rests, the sharp pictures just out of sight get ready too.
+  lookAround() {
+    const { wall, scene } = this
+    if (this.view !== 'gallery' || this.stage || wall.grid || navigator.connection?.saveData) return
+    const level = scene.levelFor(wall.cardW)
+    const cells = wall.visible(1.5)
+    if (level === 0 || cells.length > scene.room(level)) return
+    for (const cell of cells) {
+      const film = wall.at(cell)
+      if (film >= 0) scene.want(film, Math.min(level, scene.levelFor(1e4, film)))
     }
-    await Promise.all([next(), next(), next(), next()])
+    scene.fetchMore()
   }
 
   filmAt(index) {

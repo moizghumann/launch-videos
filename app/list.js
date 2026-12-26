@@ -133,7 +133,7 @@ export class List {
   }
 
   // Learns how tall each month is, a month at a time, so that those out of sight can be skipped without the page jumping.
-  measure(wait = 60) {
+  measure(wait = 20) {
     if (!root.dataset.scene) return
     clearTimeout(this.measuring)
     this.measuring = setTimeout(() => {
