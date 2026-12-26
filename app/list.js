@@ -1,6 +1,8 @@
-import { count, idle, one, root } from './dom.js'
-import { grid, sheet } from './film.js'
+import { bar, count, idle, make, one, root } from './dom.js'
+import { grid, norm, sheet } from './film.js'
 import { clamp } from './motion.js'
+import { Common } from './common.js'
+import { lift, RATES, times } from './launch.js'
 import { marked } from './search.js'
 
 const monthName = new Intl.DateTimeFormat('en', { month: 'long', year: 'numeric', timeZone: 'UTC' })
@@ -14,15 +16,15 @@ export function ago(film, now = Date.now()) {
   return days < 365 ? Math.floor(days / 30.4) + 'mo ago' : Math.floor(days / 365) + 'y ago'
 }
 
-const make = (tag, className, ...inside) => {
-  const element = document.createElement(tag)
-  if (className) element.className = className
-  element.append(...inside)
-  return element
-}
 const highlight = (element, text, words) => {
   if (words) element.replaceChildren(...marked(text, words).map(([part, on]) => (on ? make('mark', '', part) : part)))
   else element.textContent = text
+}
+
+// Beside the views: what the films are in order of, or how far this one went past its followers.
+const MEASURES = {
+  beat: film => times(lift(film.launch, norm())) + ' the usual',
+  saved: film => Math.round(RATES.saved(film.launch)) + ' saves per 10K',
 }
 
 // The films as rows by month. It is also what screen readers and the keyboard use in the gallery.
@@ -31,6 +33,7 @@ const highlight = (element, text, words) => {
 export class List {
   el = one('#films')
   best = one('[data-best]')
+  common = new Common()
   parts = [] // Runs of rows in sight of the filters: { films, rows }.
   spare = []
   filled = new Set()
@@ -42,7 +45,7 @@ export class List {
 
   constructor(films) {
     this.films = films
-    this.next = { order: films.map(film => film.index), hits: null }
+    this.next = { order: films.map(film => film.index) }
     addEventListener('resize', () => { this.map = null })
     addEventListener('scroll', () => { this.y = scrollY }, { passive: true })
     new ResizeObserver(() => { this.map = null }).observe(one('.page'))
@@ -74,9 +77,10 @@ export class List {
     this.el.append(...this.groups.map(group => group.section))
   }
 
-  // `hits` come from a search, best first. Without them the months stay, minus the films left out.
-  show(order, hits) {
-    this.next = { order, hits }
+  // `hits` come from a search. `ranked` films are in an order of their own, so the months go.
+  // Without that the months stay, minus the films left out.
+  show(order, { hits, ranked, measure } = {}) {
+    this.next = { order, hits, ranked, measure }
     // In the gallery nobody sees the rows, so they can wait until there's time.
     if (root.dataset.view === 'list' || !root.dataset.scene) this.settle()
     else {
@@ -90,7 +94,8 @@ export class List {
     clearTimeout(this.later)
     if (!this.next) return
     this.build()
-    const { order, hits } = this.next
+    const { order, hits, ranked } = this.next
+    this.measure = MEASURES[this.next.measure]
     this.next = this.map = null
     const kept = new Set(order)
     const found = new Map(hits?.map(hit => [hit.film, hit.hits]))
@@ -99,16 +104,17 @@ export class List {
       if (film.row.hidden !== out) film.row.hidden = out
       film.hits = found.get(film.index)
     }
-    this.best.hidden = !hits
-    if (hits) this.best.append(...order.map(film => this.films[film].row))
+    this.common.show(order.map(film => this.films[film]))
+    this.best.hidden = !ranked
+    if (ranked) this.best.append(...order.map(film => this.films[film].row))
     for (const { rows, films, section, total } of this.groups) {
       const left = films.filter(film => kept.has(film.index)).length
-      section.hidden = Boolean(hits) || !left
+      section.hidden = Boolean(ranked) || !left
       total.textContent = count(left)
       rows.style.setProperty('--rows', left)
-      if (!hits && rows.childElementCount !== films.length) rows.append(...films.map(film => film.row))
+      if (!ranked && rows.childElementCount !== films.length) rows.append(...films.map(film => film.row))
     }
-    this.parts = hits
+    this.parts = ranked
       ? [{ rows: this.best, films: order.map(film => this.films[film]) }]
       : this.groups.filter(({ section }) => !section.hidden).map(({ rows, title, films }) => ({ rows, title, films: films.filter(film => kept.has(film.index)) }))
     for (const film of this.films) film.part = null
@@ -172,9 +178,12 @@ export class List {
     if (this.spare.length) return this.spare.pop()
     const image = make('img')
     Object.assign(image, { alt: '', decoding: 'async', draggable: false })
-    const [number, thumb, types, note, when] = [make('span', 'row__number'), make('span', 'row__thumb', image), make('span', 'row__types'), make('span', 'row__note'), make('span', 'row__when')]
-    return { image, number, thumb, types, note, when, el: make('span', 'row__body', number, thumb, types, ' ', note, ' ', when) }
+    const [number, thumb, types, note, pulse, when] = ['number', 'thumb', 'types', 'note', 'pulse', 'when'].map(part => make('span', 'row__' + part))
+    thumb.append(image)
+    return { image, number, thumb, types, note, pulse, when, el: make('span', 'row__body', number, thumb, types, ' ', note, ' ', pulse, ' ', when) }
   }
+
+  stale(film) { return !film.body || film.marked !== film.hits || film.body.measure !== this.measure }
 
   dress(film) {
     if (film.marked !== film.hits) {
@@ -182,10 +191,14 @@ export class List {
       highlight(film.nameEl, film.name, film.hits)
       if (film.body) highlight(film.body.note, film.note, film.hits)
     }
-    if (film.body) return
+    if (film.body) {
+      if (film.body.measure !== this.measure) this.gauge(film)
+      return
+    }
     const body = (film.body = this.body())
     body.number.textContent = film.number
     body.when.textContent = ago(film)
+    this.gauge(film)
     highlight(body.note, film.note, film.hits)
     body.types.replaceChildren(...[film.founder && make('span', 'tag badge', 'Founder-led'), ...film.types.map(type => make('span', 'tag', type))].filter(Boolean))
     // The sheet shows at once, and the sharp picture over it when it's there.
@@ -195,6 +208,13 @@ export class List {
     body.image.src = film.card()
     film.link.append(' ', body.el)
     this.filled.add(film)
+  }
+
+  gauge(film) {
+    const { pulse } = film.body
+    film.body.measure = this.measure
+    if (!film.launch) return pulse.replaceChildren()
+    pulse.replaceChildren(bar(film.power, film.spread), make('span', 'row__views', film.views, make('span', 'unseen', ' views')), ' ', make('span', 'row__reach', this.measure?.(film) ?? film.reach + ' followers'))
   }
 
   undress(film) {
@@ -219,7 +239,7 @@ export class List {
     idle(() => {
       this.filling = false
       if (root.dataset.view !== 'list' || !this.where) return
-      const bare = this.near(where.window * 2).filter(film => !film.body || film.marked !== film.hits)
+      const bare = this.near(where.window * 2).filter(film => this.stale(film))
       for (const film of bare.slice(0, 8)) this.dress(film)
       if (bare.length > 8) return this.fill()
       if (this.filled.size < 90) return
@@ -231,7 +251,7 @@ export class List {
   // Without the wall the rows are the gallery too, so all of them are dressed, a few at a time.
   fillAll() {
     clearTimeout(this.filling)
-    const bare = this.parts.flatMap(({ films }) => films).filter(film => !film.body || film.marked !== film.hits)
+    const bare = this.parts.flatMap(({ films }) => films).filter(film => this.stale(film))
     for (const film of bare.slice(0, 24)) {
       this.dress(film)
       film.body.image.loading = 'lazy'

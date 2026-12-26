@@ -25,6 +25,21 @@ One tap plays any film. Phones only start a film with sound from a tap inside th
 - **Nothing is measured while things move.** Rows in the list all have the height set by `--row` in `app/app.css`, and `app/list.js` calculates where each one is. If you change what a row holds, keep it within that height. Only rows near the window hold more than a name.
 - **It adapts.** `app/pacer.js` notices late frames and drops the glass blur and some sharpness, or goes back if that didn't help. Without WebGL 2, or with reduced motion, `app/flat.js` shows a plain grid.
 
+## How each launch spread
+
+For films from X, the site shows how far the launch post went and how it was run. The bar's length is views and its colour is how it got there: orange means at least ten views for each follower. `app/launch.js` holds every rule (what counts as viral, what's usual for an account's size, which patterns are worth showing), and the filters, the list, the film page and the tests all use it. The reasoning is in `docs/superpowers/specs/2026-12-26-launch-breakdown-design.md`.
+
+```sh
+npm run numbers              # Refresh every launch's public numbers
+npm run numbers -- x-123     # Or only some
+```
+
+- `launch-numbers.json` holds the public numbers and the day they were checked. They come from X through api.fxtwitter.com, which is free and needs no key. The command only reads the catalog, so it can't add a film.
+- `launch-tags.json` says who posted each film, what the news was and which plays the post used. **A new film from X needs an entry here**, or it shows no numbers. Use `"by": "studio"` when the post is from whoever made the film: its views belong to a portfolio, not the launch, so they aren't shown.
+- `launches.json` is built from both and only loads when someone opens a film's breakdown.
+
+Followers are counted on the day of the check, not launch day. Films from YouTube and startups' own sites have no launch numbers.
+
 ## Free ingestion
 
 Save an Apify API token in the ignored `.env.local` file as `APIFY_TOKEN=...`. The sync refuses to start on paid plans, accounts without a verified $5-or-lower monthly usage limit, or when less than $0.75 of free credit remains. Each Actor run is capped at $0.25 of included credit and 180 seconds. The program never upgrades the account or adds payment details.

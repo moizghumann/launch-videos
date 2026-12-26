@@ -1,0 +1,88 @@
+import { readFile, writeFile } from 'node:fs/promises'
+import { pathToFileURL } from 'node:url'
+import { setTimeout as wait } from 'node:timers/promises'
+import { loadCatalog } from './catalog.mjs'
+
+// Refreshes launch-numbers.json: how far each launch post went, and who passed it on. Everything in it is public.
+// It only looks at films that are already in the catalog and tagged in launch-tags.json, and never adds one.
+const root = new URL('../', import.meta.url)
+const API = 'https://api.fxtwitter.com/'
+const LARGE = 100_000 // Followers that make an account a large one.
+const PAGES = 10 // Of reposters, about a hundred on each. X shows the newest first.
+
+// Pages about quotes, self-help, memes or sport: a big audience that has nothing to do with the product.
+// A page like that is named after its subject. People who only mention one in their bio aren't meant.
+const GENERAL = /quotes?\b|_qu$|philos|filosof|psycholog|\bpsy_|stoic|mindful|mind ?(over|haste|set)|haste\b|limitless mind|sabi[ao]|wisdom|memes?\b|manliness|manifest_|men's care|sports?\b|golf|baseball|degen|nosebleed|gambling|big league|history nerd|roman updates|self care|life pad|seek wiser|law of|wealth (inc|pill)|perfect guid|mastering life|power beast|take action|despertar|impactoeterno|mentalidad|culture desk|catch up\b/i
+export const general = ({ name, screen_name: handle }) => GENERAL.test(name + ' ' + handle)
+const WORKS = /founder|partner|\bceo\b|\bcto\b|\bcmo\b|president|invest|\bvc\b|venture|capital|engineer|design|research|head of|building @|we help founders|it.s time to build/i
+
+// What we keep about one launch.
+export function launchOf(post, thread, reposters, hn) {
+  const own = post.author.screen_name.toLowerCase()
+  const others = reposters.filter(account => account.screen_name.toLowerCase() !== own)
+  const large = others.filter(account => account.followers >= LARGE)
+  const names = large.filter(account => !general(account))
+  const rank = account => (WORKS.test(account.description ?? '') ? 1e10 : 0) + account.followers
+  const named = [...new Set([...post.text.matchAll(/(?<![\w/])@(\w{2,15})/g)].map(match => match[1].toLowerCase()))].filter(handle => handle !== own)
+  const passed = new Set(others.map(account => account.screen_name.toLowerCase()))
+  const after = thread.filter(({ created_timestamp: at }) => at >= post.created_timestamp)
+  return {
+    views: post.views, likes: post.likes, reposts: post.retweets, quotes: post.quotes, replies: post.replies, saves: post.bookmarks ?? 0,
+    followers: post.author.followers,
+    posts: Math.max(1, after.length),
+    ...(after.length > 1 && { next: after[1].created_timestamp - post.created_timestamp }),
+    seen: others.length,
+    names: names.length,
+    pages: large.length - names.length,
+    ...(names.length && { by: names.sort((a, b) => rank(b) - rank(a)).slice(0, 6).map(account => [account.screen_name, account.followers]) }),
+    ...(named.length && { named: named.length, thanked: named.filter(handle => passed.has(handle)).length }),
+    ...(hn && { hn }),
+  }
+}
+
+async function ask(path) {
+  for (let again = 2; ; again--) {
+    const response = await fetch(API + path, { headers: { 'user-agent': 'launch-numbers/1.0' }, signal: AbortSignal.timeout(20_000) }).catch(() => null)
+    if (response?.ok) return response.json()
+    if (!again || (response && response.status < 500 && response.status !== 429)) throw new Error(`${path}: ${response?.status ?? 'no answer'}`)
+    await wait(3000)
+  }
+}
+
+async function look(id, hn) {
+  const { tweet } = await ask('status/' + id)
+  const { thread } = await ask('2/thread/' + id)
+  const found = new Map()
+  let cursor = ''
+  for (let page = 0; page < PAGES && found.size < tweet.retweets; page++) {
+    const { results = [], cursor: next } = await ask(`2/status/${id}/reposts?count=100${cursor && '&cursor=' + encodeURIComponent(cursor)}`)
+    const before = found.size
+    for (const account of results) found.set(account.screen_name, account)
+    cursor = next?.bottom
+    if (!cursor || found.size === before) break
+  }
+  return launchOf(tweet, thread ?? [], [...found.values()], hn)
+}
+
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
+  const file = new URL('launch-numbers.json', root)
+  const read = async name => JSON.parse(await readFile(new URL(name, root), 'utf8'))
+  const [videos, tags, numbers] = [await loadCatalog(), await read('launch-tags.json'), await read('launch-numbers.json')]
+  const only = process.argv.slice(2)
+  const waiting = videos.filter(({ id, source, excludedFromCatalog }) => source === 'x' && !excludedFromCatalog && tags[id] && tags[id].by !== 'studio' && (!only.length || only.includes(id)))
+  const untagged = videos.filter(({ id, source, excludedFromCatalog }) => source === 'x' && !excludedFromCatalog && !tags[id])
+  let failed = 0
+  // Three at a time: the service is free and shared.
+  await Promise.all(Array.from({ length: 3 }, async () => {
+    for (let video; (video = waiting.shift());) {
+      try { numbers.posts[video.id] = await look(video.id.slice(2), numbers.posts[video.id]?.hn) } catch (error) {
+        failed++
+        console.warn(video.title, error.message)
+      }
+    }
+  }))
+  if (!only.length) numbers.checked = new Date().toISOString().slice(0, 10)
+  await writeFile(file, '{\n"checked": ' + JSON.stringify(numbers.checked) + ',\n"posts": {\n' + Object.entries(numbers.posts).map(([id, launch]) => JSON.stringify(id) + ': ' + JSON.stringify(launch)).join(',\n') + '\n}\n}\n')
+  console.log(`Numbers for ${Object.keys(numbers.posts).length} launches.${failed ? ` ${failed} kept their old ones.` : ''}`)
+  if (untagged.length) console.log('Not in launch-tags.json yet, so without numbers: ' + untagged.map(({ title }) => title).join(', '))
+}

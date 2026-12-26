@@ -1,4 +1,5 @@
 import raw from 'virtual:films'
+import { cells, marksOf, reach, short, spread, times, unpack, usual } from './launch.js'
 
 // How the sheet of small pictures is divided, the addresses of its bands, and a tiny blurred copy.
 export const { grid, sheet, blur } = raw
@@ -14,7 +15,16 @@ class Film {
     this.slot = raw.films.length - 1 - index // Its place on the sheet.
     this.number = 'N°' + String(this.slot + 1).padStart(3, '0')
     this.month = day.length === 4 ? day + '-00' : day.slice(0, 7)
+    this.studio = Boolean(own?.studio)
     this.source = id.startsWith('x-') ? 'x' : id.startsWith('yt-') ? 'youtube' : 'creator'
+    // Only films shown in the post they were launched with have numbers.
+    if (own?.launch) {
+      this.launch = unpack(own.launch, founder)
+      this.power = cells(this.launch.views)
+      this.spread = spread(this.launch)
+      this.views = short(this.launch.views)
+      this.reach = times(reach(this.launch))
+    }
   }
 
   get key() { return this.id.slice(this.source === 'x' ? 2 : 3) }
@@ -35,6 +45,25 @@ class Film {
 }
 
 export const films = raw.films.map((row, index) => new Film(row, index))
+export const launches = films.flatMap(film => film.launch ?? [])
+
+// What's usual here, and everything each film can be narrowed down by. Worked out the first time someone asks.
+let known = null
+export function norm() {
+  if (known) return known
+  known = usual(launches)
+  for (const film of films) film.marks = new Set([...film.types, ...(film.founder ? ['Founder-led'] : []), ...(film.launch ? marksOf(film.launch, known) : [])])
+  return known
+}
+
+let told = null
+// How a film was launched: who passed it on, how it began. Nothing if that can't be had.
+export async function breakdown(film) {
+  try {
+    told ??= fetch('/launches.json').then(response => response.json())
+    return (await told)[film.id]
+  } catch { told = null }
+}
 
 let list = null
 // The address of the large picture at its host, or nothing if there's none.

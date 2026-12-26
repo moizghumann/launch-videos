@@ -12,6 +12,7 @@
     "video:source": "node scripts/set-playback-source.mjs",
     "media:sync": "node --env-file-if-exists=.env.local scripts/media-sync.mjs",
     "youtube:sync": "node --env-file-if-exists=.env.local scripts/youtube.mjs",
+    "numbers": "node scripts/numbers.mjs",
     "films": "node --env-file-if-exists=.env.local scripts/films.mjs",
     "startups": "node --env-file-if-exists=.env.local scripts/startups.mjs",
     "creator:sync": "node scripts/creator-sources.mjs",

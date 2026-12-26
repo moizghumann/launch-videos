@@ -8,9 +8,10 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)')
 export class Dock {
   el = one('[data-dock]')
   glass = one('[data-glass]')
-  tray = one('[data-tray]')
-  filter = one('[data-filter]')
   bars = { browse: one('[data-bar="browse"]'), stage: one('[data-bar="stage"]') }
+  // What opens above each bar, and the button that opens it.
+  trays = { browse: one('[data-tray]'), stage: one('[data-breakdown]') }
+  buttons = { browse: one('[data-filter]'), stage: one('[data-pulse]') }
   w = new Spring(0, 0.34, 0.88)
   h = new Spring(0, 0.34, 0.95)
   size = { w: 0, h: 0 }
@@ -20,14 +21,19 @@ export class Dock {
   keyboard = 0
   raf = 0
 
-  // `onroom` hears how much of the window's bottom the dock covers.
-  constructor(onroom) {
-    this.onroom = onroom
-    this.filter.addEventListener('click', () => this.choose(!this.open))
+  // `onroom` hears how much of the window's bottom the dock covers, and `onopen` that a tray is about to open.
+  constructor({ onroom, onopen }) {
+    Object.assign(this, { onroom, onopen })
+    for (const button of Object.values(this.buttons)) {
+      button.addEventListener('click', event => {
+        event.preventDefault()
+        this.choose(!this.open)
+      })
+    }
     document.addEventListener('keydown', event => {
       if (event.key !== 'Escape' || !this.open || typing(event.target)) return
       event.stopImmediatePropagation()
-      if (this.tray.contains(document.activeElement)) this.filter.focus()
+      if (this.tray.contains(document.activeElement)) this.buttons[this.mode].focus()
       this.choose(false)
     })
     document.addEventListener('click', event => {
@@ -37,7 +43,7 @@ export class Dock {
       for (const { target, borderBoxSize: [{ inlineSize, blockSize }] } of entries) this.sizes.set(target, { w: Math.round(inlineSize), h: Math.round(blockSize) })
       this.shape()
     })
-    for (const part of [this.bars.browse, this.bars.stage, this.tray]) watch.observe(part)
+    for (const part of [...Object.values(this.bars), ...Object.values(this.trays)]) watch.observe(part)
     addEventListener('resize', () => {
       this.below = null
       this.shape()
@@ -57,6 +63,8 @@ export class Dock {
     this.el.addEventListener('focusout', () => setTimeout(lift, 60))
   }
 
+  get tray() { return this.trays[this.mode] }
+
   show(mode) {
     this.choose(false)
     if (mode === this.mode) return
@@ -67,10 +75,12 @@ export class Dock {
 
   choose(open) {
     if (open === this.open) return
+    if (open) this.onopen(this.mode)
     this.open = open
     this.el.toggleAttribute('data-choosing', open)
-    this.filter.setAttribute('aria-expanded', String(open))
+    this.buttons[this.mode].setAttribute('aria-expanded', String(open))
     this.tray.inert = !open
+    if (open && this.mode === 'stage') this.tray.focus({ preventScroll: true })
     this.shape()
   }
 
@@ -97,7 +107,8 @@ export class Dock {
       }
     }
     this.below ??= innerHeight - this.el.offsetTop - this.el.offsetHeight
-    this.onroom(this.below + h + 24 + this.keyboard)
+    // The breakdown lies over the film, which stays where it is.
+    this.onroom(this.below + (this.mode === 'stage' ? bar.h : h) + 24 + this.keyboard)
   }
 
   step(now) {

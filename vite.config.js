@@ -1,6 +1,6 @@
 import { defineConfig } from 'vite'
 import { readFile } from 'node:fs/promises'
-import { filmList, largePictures, machinePages, packed } from './scripts/film-list.mjs'
+import { breakdowns, filmList, largePictures, machinePages, packed } from './scripts/film-list.mjs'
 import { decide, loadReview } from './scripts/films.mjs'
 import { pictures } from './scripts/pictures.mjs'
 
@@ -10,7 +10,7 @@ async function loadFilms() {
   const sources = { ...(await json('./creator-playback-sources.json')), ...(await json('./playback-sources.json')) }
   // Local media files never leave this computer.
   if (process.env.VITE_CLOUD_DEPLOY === '1') for (const [id, { url }] of Object.entries(sources)) if (url.startsWith('/media/')) delete sources[id]
-  return filmList(await json('./live-videos.json'), sources)
+  return filmList(await json('./live-videos.json'), sources, await json('./launch-tags.json'), await json('./launch-numbers.json'))
 }
 
 // The browser gets a short list with only what it shows. Machines get the same list in their own formats.
@@ -29,7 +29,7 @@ const films = {
   async generateBundle() {
     const list = await loadFilms()
     const { bands, cards } = await pictures(list)
-    const files = { ...machinePages(list), 'pictures/large.json': JSON.stringify(largePictures(list)), _headers: CACHING }
+    const files = { ...machinePages(list), 'launches.json': JSON.stringify(breakdowns(list)), 'pictures/large.json': JSON.stringify(largePictures(list)), _headers: CACHING }
     for (const { name, file } of [...bands, ...cards]) files['pictures/' + name] = await readFile(file)
     for (const [fileName, source] of Object.entries(files)) this.emitFile({ type: 'asset', fileName, source })
   },
@@ -50,10 +50,11 @@ const films = {
     server.middlewares.use(async (request, response, next) => {
       const path = request.url.split('?')[0]
       const name = path === '/ai' ? 'ai.html' : path.slice(1)
-      if (!['ai.html', 'llms.txt', 'films.json'].includes(name)) return next()
+      if (!['ai.html', 'llms.txt', 'films.json', 'launches.json'].includes(name)) return next()
       try {
         response.setHeader('content-type', { html: 'text/html', txt: 'text/plain', json: 'application/json' }[name.split('.')[1]] + '; charset=utf-8')
-        response.end(machinePages(await loadFilms())[name])
+        const list = await loadFilms()
+        response.end(name === 'launches.json' ? JSON.stringify(breakdowns(list)) : machinePages(list)[name])
       } catch (error) { next(error) }
     })
   },

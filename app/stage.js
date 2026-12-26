@@ -1,4 +1,4 @@
-import { one, plainClick, root, toast } from './dom.js'
+import { bar, one, plainClick, root, toast } from './dom.js'
 import { large } from './film.js'
 import { velocity, wheelUnit } from './gallery.js'
 import { clamp, ease, rubber, swiped } from './motion.js'
@@ -20,6 +20,7 @@ export class Stage {
   beside = [one('[data-beside="-1"]'), one('[data-beside="1"]')]
   parts = [one('[data-lead]'), one('.stage__facts'), one('.stage__actions')]
   visit = one('[data-visit]')
+  pulse = one('[data-pulse]')
   player = new Player()
   frame = { x: 0, y: 0, w: 1, h: 1 }
   wing = { x: 0, y: 0, w: 1 }
@@ -119,18 +120,21 @@ export class Stage {
     one('[data-note]').textContent = film.note
     const letters = film.name.length + film.note.length
     one('[data-lead]').dataset.size = letters > 260 ? 's' : letters > 190 ? 'm' : letters > 112 ? 'l' : 'xl'
+    this.pulse.hidden = !film.launch
+    if (film.launch) one('[data-pulse-views]').replaceChildren(bar(film.power, film.spread), film.views + ' views')
+    this.visit.classList.toggle('button--pale', Boolean(film.launch))
     one('[data-types]').replaceChildren(...[film.founder && 'Founder-led', ...film.types].filter(Boolean).map(type => {
       const item = document.createElement('li')
       const tag = document.createElement('button')
       tag.type = 'button'
       tag.className = type === 'Founder-led' ? 'tag badge' : 'tag'
       tag.textContent = type
-      tag.addEventListener('click', () => this.ontype(type))
+      tag.addEventListener('click', () => this.onpick(type))
       item.append(tag)
       return item
     }))
     const date = film.day.length === 4 ? film.day : day.format(new Date(film.day))
-    one('[data-added]').textContent = [film.by && 'By ' + film.by, date].filter(Boolean).join(' · ')
+    one('[data-added]').textContent = [film.by && 'By ' + film.by + (film.studio ? ', who made the film' : ''), date].filter(Boolean).join(' · ')
     this.visit.href = film.post || film.url
     this.visit.textContent = film.source === 'youtube' ? 'Watch on YouTube' : film.source === 'x' || film.post ? 'View on X' : 'Visit ' + new URL(film.url).hostname.replace(/^www\./, '')
 
@@ -144,6 +148,7 @@ export class Stage {
       this.fill(link.firstElementChild, other)
     })
     this.fill(this.picture, film)
+    this.onfilm?.(film)
   }
 
   // Only the plain version needs real images. The wall draws its own.
@@ -321,6 +326,8 @@ export class Stage {
     floor.addEventListener('click', event => {
       if (ignoreClick) return event.preventDefault()
       if (!this.open || !plainClick(event)) return
+      // With the breakdown open, a tap beside it only closes that.
+      if (this.dismiss?.()) return event.preventDefault()
       const side = event.target.closest('[data-beside]')
       if (side) {
         event.preventDefault()

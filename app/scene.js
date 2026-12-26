@@ -8,6 +8,7 @@ const FLOATS = 20 // For each thing drawn.
 const MOST = 400 // Things in one frame.
 const FADE = 200 // A sharper picture's fade in, in ms.
 const STRIP = 20 // The caption's height.
+const BAR = 35 // The bar beside the views, and the space after it.
 const WIDE = 16 / 9
 const LARGE = 3 // Large pictures kept.
 const TOUCH = matchMedia('(pointer: coarse)').matches
@@ -167,6 +168,7 @@ export class Scene {
     this.page = rgb(style.getPropertyValue('--page'))
     this.ink = rgb(style.getPropertyValue('--ink'))
     this.badge = style.getPropertyValue('--accent-deep').trim()
+    this.accent = style.getPropertyValue('--accent').trim()
     this.font = getComputedStyle(document.body).fontFamily
     // Kept in ordinary memory: these are small, and copying them back from the graphics chip is slow.
     this.pen = document.createElement('canvas').getContext('2d', { willReadFrequently: true })
@@ -624,9 +626,9 @@ export class Scene {
     return Boolean(this.strip(film, 'number'))
   }
 
-  // The name on the left, and the number or the types on the right.
+  // The name on the left. On the right how far it went, or its number if nobody knows, or its types.
   setType(film, part, row) {
-    const { name, number, types, founder } = this.films[film]
+    const { name, number, types, founder, power, spread, views } = this.films[film]
     const { pen, gl } = this
     const width = this.captionSize
     pen.setTransform(this.scale, 0, 0, this.scale, 0, 0)
@@ -639,7 +641,7 @@ export class Scene {
     const label = 'FOUNDER-LED'
     const badge = founder ? Math.ceil(pen.measureText(label).width) + 10 : 0
     pen.font = numberFont
-    const numberWidth = pen.measureText(number).width
+    const numberWidth = power ? pen.measureText(views).width + BAR : pen.measureText(number).width
     pen.font = nameFont
     // Where there's no room for all three, the number goes.
     let nameWidth = pen.measureText(name).width
@@ -662,14 +664,21 @@ export class Scene {
       pen.fillText(label, nameWidth + 13, 13.25)
     }
     pen.font = numberFont
-    let text = crowded ? '' : number
+    let text = crowded ? '' : views ?? number
     if (part === 'types') {
       const space = width - nameWidth - (badge && badge + 8) - 24
       text = types.map((_, i) => types.slice(0, i + 1).join(', ')).filter(list => pen.measureText(list).width <= space).at(-1) ?? text
     }
-    pen.fillStyle = ink(part === 'types' ? 0.72 : 0.5)
+    pen.fillStyle = ink(part === 'types' || power ? 0.72 : 0.5)
     pen.textAlign = 'right'
     pen.fillText(text, width, 14.5)
+    if (power && text === views) {
+      const left = width - pen.measureText(views).width - BAR
+      for (let cell = 0; cell < 5; cell++) {
+        pen.fillStyle = cell >= power ? ink(0.2) : spread ? this.accent : ink(0.86)
+        pen.fillRect(left + cell * 6, 5, 4, 9.5)
+      }
+    }
 
     gl.activeTexture(gl.TEXTURE3)
     gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true)
