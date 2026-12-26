@@ -1,16 +1,23 @@
 import { one, root, toast } from './dom.js'
 
 const FRAME = 16 / 9
+const STAY = 350 // How long you've been with a film, in ms, before its player loads.
 
 // Plays the film in the middle of the stage. The drawn picture stays underneath the whole time,
 // so swapping it for the film, and back, never flashes.
+//
+// A phone only starts a film with sound from a tap inside the page that plays it. So X's and YouTube's players
+// get ready on their own, and their play button is the only one there is. Ours is for films we play ourselves.
 export class Player {
   shot = one('[data-shot]')
+  pan = one('[data-pan]')
   screen = one('[data-screen]')
   button = one('[data-play]')
   label = one('[data-play-label]')
   film = null
   media = null
+  home = { x: 0, y: 0 } // How far the box around the player is scrolled when nothing is swiping.
+  held = false // A swipe that began on the player needs it to stay until the swipe is over.
 
   constructor() {
     this.button.addEventListener('click', event => {
@@ -24,50 +31,45 @@ export class Player {
       const call = event.data?.['twttr.embed']
       if (call?.method === 'twttr.private.resize' && call.params?.[0]?.height > 100) this.ready()
     })
-    // A click inside X's player takes the focus with it: the film is playing, so hand over the controls.
-    addEventListener('blur', () => {
-      if (this.media && document.activeElement === this.media) this.shot.classList.add('is-open')
-    })
   }
 
   load(film) {
     if (this.film === film) return
     this.unload()
     this.film = film
+    const embed = film.play.type === 'embed'
     // X's player shows tall films inside a square.
-    const ratio = film.source === 'x' && film.play.type === 'embed' ? Math.max(1, film.ratio) : film.ratio
+    const ratio = film.source === 'x' && embed ? Math.max(1, film.ratio) : film.ratio
     this.screen.style.aspectRatio = String(ratio)
     this.screen.style.width = Math.min(1, ratio / FRAME) * 100 + '%'
     this.shot.classList.add('has-film')
+    this.shot.classList.toggle('is-embed', embed)
     this.label.textContent = 'Play ' + film.name
-    if (film.play.type !== 'embed' || film.source !== 'x') return
-    // X only plays after a click inside its own player, so that has to be there first.
+    if (!embed) return
     this.button.setAttribute('aria-busy', 'true')
     this.label.textContent = 'Loading ' + film.name
     // Its scripts are heavy enough to be felt, so they wait until you've stayed a moment.
-    this.starting = setTimeout(() => this.start(), 700)
+    this.starting = setTimeout(() => this.start(), STAY)
     this.giveUp = setTimeout(() => {
       this.button.removeAttribute('aria-busy')
-      this.label.textContent = 'Watch on X'
+      this.label.textContent = film.source === 'x' ? 'Watch on X' : 'Watch on YouTube'
     }, 15000)
   }
 
-  // Brings in X's player. Also called when someone points at the film, who'll want it soon.
+  // Brings in the player. Also called when someone points at the film, who'll want it soon.
   start() {
     const { film } = this
-    if (!film || this.media || film.play.type !== 'embed' || film.source !== 'x') return
+    if (!film || this.media || film.play.type !== 'embed') return
     clearTimeout(this.starting)
-    this.media = this.frame(film, film.play.url + '&theme=dark')
-    this.screen.append(this.media)
-  }
-
-  frame(film, url) {
     const frame = document.createElement('iframe')
     frame.title = film.name
     frame.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture'
     frame.referrerPolicy = 'strict-origin-when-cross-origin'
-    frame.src = url
-    return frame
+    frame.src = film.play.url + (film.source === 'x' ? '&theme=dark' : '')
+    if (film.source !== 'x') frame.onload = () => this.ready()
+    this.media = frame
+    this.centre()
+    this.screen.append(frame)
   }
 
   ready() {
@@ -76,35 +78,43 @@ export class Player {
     this.shot.classList.add('is-ready')
   }
 
-  // A click anywhere on the picture.
+  // A click on the picture, which is only ours to answer while no player covers it.
   press() {
     const { film } = this
-    if (!film) return
-    if (film.play.type === 'embed' && film.source === 'x') {
-      if (this.shot.classList.contains('is-ready')) this.shot.classList.add('is-open')
-      else if (!this.button.hasAttribute('aria-busy')) window.open(film.url, '_blank', 'noopener')
+    if (!film || this.button.hasAttribute('aria-busy') || this.shot.classList.contains('is-ready')) return
+    if (film.play.type === 'embed') {
+      window.open(film.url, '_blank', 'noopener')
       return
     }
-    if (this.media) return
-    if (film.play.type === 'embed') {
-      this.media = this.frame(film, film.play.url + '&autoplay=1')
-      this.media.onload = () => this.ready()
-    } else {
-      const video = document.createElement('video')
-      Object.assign(video, { controls: true, playsInline: true, autoplay: true, src: film.play.url })
-      video.setAttribute('aria-label', film.name)
-      video.onplaying = () => this.ready()
-      video.onerror = () => {
-        if (this.media !== video) return
-        this.unload()
-        this.load(film)
-        toast('This film didn’t load. Try again, or watch it at its source.', 4000)
-      }
-      this.media = video
+    const video = document.createElement('video')
+    Object.assign(video, { controls: true, playsInline: true, autoplay: true, src: film.play.url })
+    video.setAttribute('aria-label', film.name)
+    video.onplaying = () => this.ready()
+    video.onerror = () => {
+      if (this.media !== video) return
+      this.unload()
+      this.load(film)
+      toast('This film didn’t load. Try again, or watch it at its source.', 4000)
     }
+    this.media = video
     this.button.setAttribute('aria-busy', 'true')
     this.shot.classList.add('is-open')
-    this.screen.append(this.media)
+    this.screen.append(video)
+  }
+
+  // Puts the box around the player back in its middle, ready for the next swipe.
+  centre() {
+    const { offsetLeft: x, offsetTop: y } = one('i', this.pan)
+    this.home = { x, y }
+    this.pan.scrollTo({ left: x, top: y, behavior: 'instant' })
+  }
+
+  hold() { this.held = true }
+
+  letGo() {
+    this.held = false
+    if (this.shot.classList.contains('is-gone')) this.unload()
+    this.centre()
   }
 
   // Keeps the film on its card while that moves, dissolving into the picture as it leaves.
@@ -119,6 +129,11 @@ export class Player {
   unload() {
     clearTimeout(this.starting)
     clearTimeout(this.giveUp)
+    if (this.held) {
+      this.film = null
+      this.shot.classList.add('is-gone')
+      return
+    }
     if (document.activeElement === this.media) one('#stage').focus({ preventScroll: true })
     if (this.media?.pause) {
       this.media.pause()
@@ -128,7 +143,7 @@ export class Player {
     this.film = this.media = null
     this.screen.replaceChildren()
     this.button.removeAttribute('aria-busy')
-    this.shot.classList.remove('has-film', 'is-ready', 'is-open')
+    this.shot.classList.remove('has-film', 'is-embed', 'is-ready', 'is-open', 'is-gone')
     if (root.dataset.scene) this.shot.style.transform = this.shot.style.opacity = ''
   }
 }

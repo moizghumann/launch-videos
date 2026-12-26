@@ -15,6 +15,8 @@ npm run build
 
 Each live record contains its original source URL, author, date, description, categories and thumbnail. Every film in the catalog plays on its detail page: from the creator's own file in the browser's video player when there is one, otherwise in X's video-only player or YouTube's player. `scripts/playback-source.mjs` makes that choice, and a record with no way to play is left out. Players fill a responsive frame that follows the film's shape; X shows tall films inside a square. The X player address (`platform.twitter.com/embed/Tweet.html`) is where X's own video link redirects, not a documented API, so it could change.
 
+One tap plays any film. Phones only start a film with sound from a tap inside the page that plays it, so X's and YouTube's players load once you've stayed a moment and their own play button is the only one shown; ours is for files played directly. Swipes over those players still move between films: the player sits still inside a box that scrolls, and the browser gives taps to the player and scrolling to the box (`swipes` in `app/stage.js`).
+
 ## How it stays fast
 
 - **One request.** `npm run build` puts the styles, the code and a short film list into `index.html`. The list leaves out whatever the browser can work out from a film's id (`packed()` in `scripts/film-list.mjs`, read by `app/film.js`).

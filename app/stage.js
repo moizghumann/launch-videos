@@ -6,6 +6,7 @@ import { Player } from './player.js'
 
 const WHEEL = 460 // How far the wheel turns for one film.
 const PAUSE = 120 // The wheel has stopped after this many ms.
+const REST = 90 // And a swipe over the player after this many.
 const SLIDE = 90 // How far the words slide between films.
 const RISE = 28
 const day = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone: 'UTC' })
@@ -59,6 +60,7 @@ export class Stage {
     set('--wing-off', this.wing.x - width / 2)
     // On a very wide or short window the words still need some width.
     set('--words-w', low ? Math.min(width - side, 760) : phone ? width - 48 : Math.max(w, Math.min(width - side, 880)))
+    if (this.player.media && !this.player.held) this.player.centre()
   }
 
   show() {
@@ -69,6 +71,7 @@ export class Stage {
 
   hide() {
     this.open = false
+    this.drop()
     this.el.inert = true
     root.dataset.stage = 'closing'
     clearTimeout(this.waiting)
@@ -95,7 +98,7 @@ export class Stage {
     })
     this.floor.style.setProperty('--shown', (ease(0.7, 1, u) * away).toFixed(3))
     this.player.follow(centre, this.frame, Math.max(Math.abs(aside), 1 - u))
-    const settled = resting && this.open && u > 0.99
+    const settled = resting && this.open && u > 0.99 && !this.player.held
     if (!settled) {
       clearTimeout(this.waiting)
       this.waiting = 0
@@ -168,6 +171,71 @@ export class Stage {
     } catch { toast('Couldn’t copy the link. It’s in the address bar.') }
   }
 
+  // X's and YouTube's players keep every touch on them to themselves. But a swipe over a page with nothing to scroll
+  // moves whatever holds that page. So the player stays put inside a box that scrolls, and how far the box has moved
+  // is the swipe. Taps are left for the player, and the browser is the one telling the two apart.
+  swipes(turn) {
+    const { gallery, player } = this
+    const { pan } = player
+    const touch = matchMedia('(hover: none)')
+    let way = null
+    let from = 0
+    let read = 0
+    let still = 0
+    this.drop = () => {
+      clearTimeout(still)
+      way = null
+      player.letGo()
+    }
+    const settle = () => {
+      const { x, y } = player.home
+      // A finger can rest partway. Letting go moves the box again, back here or a whole step.
+      if ((way === 'across' || way === 'down') && Math.hypot(pan.scrollLeft - x, pan.scrollTop - y) > 2) return
+      const was = way
+      this.drop()
+      if (was === 'across') this.go(from)
+      else if (was === 'down') gallery.unpull()
+    }
+    // Far enough to be sure. The rest of this swipe is ignored, and the player may go.
+    const done = () => {
+      way = 'done'
+      player.held = false
+    }
+    pan.addEventListener('scroll', () => {
+      if (!this.open || !player.media) return
+      const { x, y } = player.home
+      const [dx, dy] = [pan.scrollLeft - x, y - pan.scrollTop]
+      if (!way) {
+        if (Math.hypot(dx, dy) < 3) return
+        way = !touch.matches ? 'wheel' : Math.abs(dy) > Math.abs(dx) ? 'down' : 'across'
+        from = Math.round(gallery.reel.target)
+        read = 0
+        player.hold()
+      }
+      clearTimeout(still)
+      still = setTimeout(settle, REST)
+      if (way === 'wheel') {
+        const all = Math.abs(dx) > Math.abs(dy) ? dx : -dy
+        turn(all - read)
+        read = all
+      } else if (way === 'across') {
+        if (Math.abs(dx) > x - 1) {
+          done()
+          this.go(this.bound(from + Math.sign(dx)))
+          return
+        }
+        const to = from + dx / (this.wing.x - this.frame.x)
+        const edge = this.bound(to)
+        gallery.slide(edge + rubber(to - edge, 0.3))
+      } else if (way === 'down') {
+        if (dy > y - 1) {
+          done()
+          this.close()
+        } else gallery.pull(0, dy > 0 ? dy : rubber(dy, 60))
+      }
+    }, { passive: true })
+  }
+
   listen() {
     const { gallery, floor } = this
     one('[data-copy]').addEventListener('click', () => this.copy())
@@ -176,12 +244,7 @@ export class Stage {
     let from = null
     let turned = 0
     let stopped = 0
-    this.el.addEventListener('wheel', event => {
-      if (event.ctrlKey) return
-      event.preventDefault()
-      if (!this.open) return
-      const unit = wheelUnit(event)
-      const delta = (Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY) * unit
+    const turn = delta => {
       if (from === null) [from, turned] = [Math.round(gallery.reel.target), 0]
       turned += delta / WHEEL
       gallery.slide(this.bound(from + turned))
@@ -193,12 +256,20 @@ export class Stage {
         from = null
         if (this.open) this.go(this.bound(to))
       }, PAUSE)
+    }
+    this.el.addEventListener('wheel', event => {
+      if (event.ctrlKey) return
+      event.preventDefault()
+      if (this.open) turn((Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY) * wheelUnit(event))
     }, { passive: false })
+    this.swipes(turn)
 
     let held = null
     let ignoreClick = false
     floor.addEventListener('pointerdown', event => {
       if (event.button !== 0 || !event.isPrimary || !this.open) return
+      // Beside a narrow film, the box around its player already takes the swipe.
+      if (event.pointerType !== 'mouse' && event.target.closest('.is-embed.is-ready [data-pan]')) return
       const { pointerId: id, clientX: x, clientY: y, timeStamp: t } = event
       held = { id, x, y, way: null, from: Math.round(gallery.reel.target), slack: event.pointerType === 'mouse' ? 4 : 7, path: [{ t, x, y }] }
     })
