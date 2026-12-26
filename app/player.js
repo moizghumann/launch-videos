@@ -2,6 +2,7 @@ import { one, root, toast } from './dom.js'
 
 const FRAME = 16 / 9
 const STAY = 350 // How long you've been with a film, in ms, before its player loads.
+const NARROWEST = 250 // X's player gets no narrower than this, in px.
 
 // Plays the film in the middle of the stage. The drawn picture stays underneath the whole time,
 // so swapping it for the film, and back, never flashes.
@@ -107,6 +108,16 @@ export class Player {
     const { offsetLeft: x, offsetTop: y } = one('i', this.pan)
     this.home = { x, y }
     this.pan.scrollTo({ left: x, top: y, behavior: 'instant' })
+    this.fit()
+  }
+
+  // In less room than it needs, X's page crops the film and scrolls, which takes the swipe from us. So there it's
+  // laid out as wide as it needs and drawn smaller.
+  fit() {
+    if (this.film?.source !== 'x' || this.film.play.type !== 'embed' || !this.media) return
+    const { clientWidth: width, clientHeight: height } = this.screen
+    const size = Math.min(1, width / NARROWEST)
+    Object.assign(this.media.style, size < 1 ? { width: NARROWEST + 'px', height: height / size + 'px', transform: `scale(${size})` } : { width: '', height: '', transform: '' })
   }
 
   hold() { this.held = true }
