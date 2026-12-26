@@ -120,9 +120,12 @@ export class Stage {
     one('[data-note]').textContent = film.note
     const letters = film.name.length + film.note.length
     one('[data-lead]').dataset.size = letters > 260 ? 's' : letters > 190 ? 'm' : letters > 112 ? 'l' : 'xl'
-    this.pulse.hidden = !film.launch
-    if (film.launch) one('[data-pulse-views]').replaceChildren(bar(film.power, film.spread), film.views + ' views')
-    this.visit.classList.toggle('button--pale', Boolean(film.launch))
+    this.pulse.hidden = !film.numbers
+    if (film.numbers) {
+      one('[data-pulse-views]').replaceChildren(bar(film.power, film.spread), film.count.join(' '))
+      one('[data-pulse-more]').textContent = film.launch ? 'How it spread' : film.whose
+    }
+    this.visit.classList.toggle('button--pale', Boolean(film.numbers))
     one('[data-types]').replaceChildren(...[film.founder && 'Founder-led', ...film.types].filter(Boolean).map(type => {
       const item = document.createElement('li')
       const tag = document.createElement('button')
@@ -136,7 +139,7 @@ export class Stage {
     const date = film.day.length === 4 ? film.day : day.format(new Date(film.day))
     one('[data-added]').textContent = [film.by && 'By ' + film.by + (film.studio ? ', who made the film' : ''), date].filter(Boolean).join(' · ')
     this.visit.href = film.post || film.url
-    this.visit.textContent = film.source === 'youtube' ? 'Watch on YouTube' : film.source === 'x' || film.post ? 'View on X' : 'Visit ' + new URL(film.url).hostname.replace(/^www\./, '')
+    this.visit.textContent = film.post || film.source === 'x' ? 'View on X' : film.source === 'youtube' ? 'Watch on YouTube' : 'Visit ' + new URL(film.url).hostname.replace(/^www\./, '')
 
     const at = Math.round(reel)
     this.beside.forEach((link, side) => {

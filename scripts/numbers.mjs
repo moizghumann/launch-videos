@@ -2,8 +2,10 @@ import { readFile, writeFile } from 'node:fs/promises'
 import { pathToFileURL } from 'node:url'
 import { setTimeout as wait } from 'node:timers/promises'
 import { loadCatalog } from './catalog.mjs'
+import { openingOf, postOf } from './film-list.mjs'
 
 // Refreshes launch-numbers.json: how far each launch post went, and who passed it on. Everything in it is public.
+// A film whose launch post nobody could find gets the numbers of the post it's from, and the site says whose they are.
 // It only looks at films that are already in the catalog and tagged in launch-tags.json, and never adds one.
 const root = new URL('../', import.meta.url)
 const API = 'https://api.fxtwitter.com/'
@@ -49,8 +51,21 @@ async function ask(path) {
   }
 }
 
-async function look(id, hn) {
-  const { tweet } = await ask('status/' + id)
+// Now and then a post is missing from one list and there in the other.
+async function read(id) {
+  try { return (await ask('status/' + id)).tweet } catch (error) {
+    const { status } = await ask('2/thread/' + id)
+    if (!status) throw error
+    return { ...status, retweets: status.reposts }
+  }
+}
+
+// Only how it was received: whoever made a film, or put money into it, didn't run its launch.
+const received = ({ views, likes, retweets: reposts, quotes, replies, bookmarks, author }) => ({ views: views ?? 0, likes, reposts, quotes: quotes ?? 0, replies, saves: bookmarks ?? 0, followers: author.followers })
+
+async function look({ id, linked }, by, hn) {
+  const tweet = await read(id)
+  if (by === 'studio' || by === 'backer' || !tweet.views) return received(tweet)
   const { thread } = await ask('2/thread/' + id)
   const found = new Map()
   let cursor = ''
@@ -61,21 +76,23 @@ async function look(id, hn) {
     cursor = next?.bottom
     if (!cursor || found.size === before) break
   }
-  return launchOf(tweet, thread ?? [], [...found.values()], hn)
+  const video = tweet.media?.videos?.[0]
+  return { ...launchOf(tweet, thread ?? [], [...found.values()], hn), ...(linked && { open: openingOf(tweet.text), ...(video && { seconds: Math.round(video.duration) }) }) }
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const file = new URL('launch-numbers.json', root)
-  const read = async name => JSON.parse(await readFile(new URL(name, root), 'utf8'))
-  const [videos, tags, numbers] = [await loadCatalog(), await read('launch-tags.json'), await read('launch-numbers.json')]
+  const load = async name => JSON.parse(await readFile(new URL(name, root), 'utf8'))
+  const [videos, tags, numbers] = [await loadCatalog(), await load('launch-tags.json'), await load('launch-numbers.json')]
   const only = process.argv.slice(2)
-  const waiting = videos.filter(({ id, source, excludedFromCatalog }) => source === 'x' && !excludedFromCatalog && tags[id] && tags[id].by !== 'studio' && (!only.length || only.includes(id)))
-  const untagged = videos.filter(({ id, source, excludedFromCatalog }) => source === 'x' && !excludedFromCatalog && !tags[id])
+  const posted = videos.filter(video => !video.excludedFromCatalog && postOf(video))
+  const waiting = posted.filter(({ id }) => tags[id] && (!only.length || only.includes(id)))
+  const untagged = posted.filter(({ id }) => !tags[id])
   let failed = 0
   // Three at a time: the service is free and shared.
   await Promise.all(Array.from({ length: 3 }, async () => {
     for (let video; (video = waiting.shift());) {
-      try { numbers.posts[video.id] = await look(video.id.slice(2), numbers.posts[video.id]?.hn) } catch (error) {
+      try { numbers.posts[video.id] = await look(postOf(video), tags[video.id].by, numbers.posts[video.id]?.hn) } catch (error) {
         failed++
         console.warn(video.title, error.message)
       }
@@ -83,6 +100,6 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   }))
   if (!only.length) numbers.checked = new Date().toISOString().slice(0, 10)
   await writeFile(file, '{\n"checked": ' + JSON.stringify(numbers.checked) + ',\n"posts": {\n' + Object.entries(numbers.posts).map(([id, launch]) => JSON.stringify(id) + ': ' + JSON.stringify(launch)).join(',\n') + '\n}\n}\n')
-  console.log(`Numbers for ${Object.keys(numbers.posts).length} launches.${failed ? ` ${failed} kept their old ones.` : ''}`)
+  console.log(`Numbers for ${Object.keys(numbers.posts).length} films.${failed ? ` ${failed} kept their old ones.` : ''}`)
   if (untagged.length) console.log('Not in launch-tags.json yet, so without numbers: ' + untagged.map(({ title }) => title).join(', '))
 }

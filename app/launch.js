@@ -165,6 +165,13 @@ export function pack(launch) {
   const marks = [launch.person && 'person', ...launch.plays, ...launch.news]
   return [...COUNTS.map(kind => rough(launch[kind])), launch.posts, launch.large, launch.seconds, DAYS.indexOf(launch.day) * 24 + launch.hour, marks.map(mark => LETTERS[mark] ?? '').join('')]
 }
+
+// Numbers that aren't a launch's own, and what the list calls them. They're never compared with a launch.
+export const ASIDES = { maker: 'maker’s post', backer: 'investor’s post', youtube: 'on YouTube', early: 'views not counted yet' }
+const KINDS = Object.keys(ASIDES)
+export const packAside = aside => [KINDS.indexOf(aside.kind), ...COUNTS.map(kind => rough(aside[kind] ?? 0))]
+export const unpackAside = ([kind, ...row]) => ({ kind: KINDS[kind], ...Object.fromEntries(COUNTS.map((name, i) => [name, row[i]])) })
+
 export function unpack(row, founder) {
   const [posts, large, seconds, time, letters] = row.slice(COUNTS.length)
   const marks = Object.keys(LETTERS).filter(mark => letters.includes(LETTERS[mark]))

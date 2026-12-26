@@ -2,7 +2,7 @@ import { bar, make, one } from './dom.js'
 import { norm } from './film.js'
 import { GROUPS, lift, MEANING, NAMES, ORDERS, RATES } from './launch.js'
 
-const RANKS = { views: launch => launch.views, beat: launch => lift(launch, norm()), saved: RATES.saved }
+const RANKS = { views: ({ numbers }) => numbers?.views, beat: ({ launch }) => launch && lift(launch, norm()), saved: ({ launch }) => launch && RATES.saved(launch) }
 
 // What the films are narrowed down by, and their order. Everything chosen has to be true of a film,
 // and a choice that would leave nothing can't be made.
@@ -72,7 +72,7 @@ export class Filters {
     const kept = films.filter(film => this.test(film))
     const rank = RANKS[this.order]
     if (!rank) return kept
-    const worth = new Map(kept.map(film => [film, film.launch ? rank(film.launch) : -1]))
+    const worth = new Map(kept.map(film => [film, rank(film) ?? -1]))
     return kept.sort((a, b) => worth.get(b) - worth.get(a))
   }
 

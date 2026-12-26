@@ -1,7 +1,7 @@
 import { Breakdown } from './breakdown.js'
 import { Dock, Ruler } from './dock.js'
 import { all, count, idle, one, plainClick, root, toast, typing } from './dom.js'
-import { breakdown, films, norm } from './film.js'
+import { breakdown, films, moved, norm } from './film.js'
 import { Filters } from './filters.js'
 import { Flat } from './flat.js'
 import { Gallery } from './gallery.js'
@@ -11,6 +11,7 @@ import { Stage } from './stage.js'
 
 const everything = films.map(film => film.index)
 const byPath = new Map(films.map(film => [film.path, film.index]))
+for (const [old, now] of Object.entries(moved)) byPath.set('/videos/' + old, byPath.get('/videos/' + now))
 let words = null // Made when there's time, or when someone starts typing.
 const find = query => (query ? search((words ??= indexOf(films)), query) : null)
 const input = one('[data-search]')
@@ -365,7 +366,7 @@ document.addEventListener('keydown', event => {
     } else if (key === 'Escape') close()
     else if (key === 'v') stage.visit.click()
     else if (key === 'c') stage.copy()
-    else if (key === 'b' && films[stage.film]?.launch) dock.choose(!dock.open)
+    else if (key === 'b' && films[stage.film]?.numbers) dock.choose(!dock.open)
     else return
     return event.preventDefault()
   }

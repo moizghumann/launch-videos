@@ -67,4 +67,5 @@ And an order: newest, most viewed, beat its size, most saved.
 - `launch-numbers.json`: public numbers from X, with the day they were checked. `npm run numbers` refreshes it. It never adds a film.
 - `launch-tags.json`: who posted, the news and the plays, judged from the words of each post. A new film from X needs an entry here before it gets a bar.
 - Followers are today's. X doesn't publish what they were on the day.
-- Films without numbers: studio posts, YouTube, and startups' own sites. They say so.
+- A film from a maker's portfolio, YouTube or a startup's site points at its launch post with `launchPostUrl`, matched by comparing the pictures of both films. Where only the maker's or an investor's post is known, its numbers are shown and labelled, and nothing is compared with them.
+- Never estimated: a film nobody posted in public shows no numbers.

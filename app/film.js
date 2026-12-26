@@ -1,5 +1,5 @@
 import raw from 'virtual:films'
-import { cells, marksOf, reach, short, spread, times, unpack, usual } from './launch.js'
+import { ASIDES, cells, marksOf, reach, short, spread, times, unpack, unpackAside, usual } from './launch.js'
 
 // How the sheet of small pictures is divided, the addresses of its bands, and a tiny blurred copy.
 export const { grid, sheet, blur } = raw
@@ -17,18 +17,27 @@ class Film {
     this.month = day.length === 4 ? day + '-00' : day.slice(0, 7)
     this.studio = Boolean(own?.studio)
     this.source = id.startsWith('x-') ? 'x' : id.startsWith('yt-') ? 'youtube' : 'creator'
-    // Only films shown in the post they were launched with have numbers.
     if (own?.launch) {
       this.launch = unpack(own.launch, founder)
-      this.power = cells(this.launch.views)
       this.spread = spread(this.launch)
-      this.views = short(this.launch.views)
       this.reach = times(reach(this.launch))
+    } else if (own?.aside) {
+      this.aside = unpackAside(own.aside)
+      this.whose = ASIDES[this.aside.kind]
+    }
+    // What's shown next to it, whoever's post that is.
+    this.numbers = this.launch ?? this.aside
+    if (this.numbers) {
+      const { views, likes } = this.numbers
+      this.power = views ? cells(views) : 0
+      this.count = [short(views || likes), views ? 'views' : 'likes']
     }
   }
 
   get key() { return this.id.slice(this.source === 'x' ? 2 : 3) }
-  get post() { return this.own?.post }
+  // Who posted the launch on X, and the number of that post. For any other film from X, its own.
+  get posted() { return this.own?.post?.split('/') ?? (this.source === 'x' ? [this.handle, this.key] : null) }
+  get post() { return this.own?.post && `https://x.com/${this.own.post.replace('/', '/status/')}` }
   get url() {
     if (this.source === 'creator') return this.own.url
     return this.source === 'x' ? `https://x.com/${this.handle}/status/${this.key}` : 'https://www.youtube.com/watch?v=' + this.key
@@ -44,6 +53,7 @@ class Film {
   card(size = 's') { return `/pictures/${size}/${this.id}.webp` }
 }
 
+export const moved = raw.moved ?? {}
 export const films = raw.films.map((row, index) => new Film(row, index))
 export const launches = films.flatMap(film => film.launch ?? [])
 

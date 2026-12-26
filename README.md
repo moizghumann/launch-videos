@@ -27,7 +27,7 @@ One tap plays any film. Phones only start a film with sound from a tap inside th
 
 ## How each launch spread
 
-For films from X, the site shows how far the launch post went and how it was run. The bar's length is views and its colour is how it got there: orange means at least ten views for each follower. `app/launch.js` holds every rule (what counts as viral, what's usual for an account's size, which patterns are worth showing), and the filters, the list, the film page and the tests all use it. The reasoning is in `docs/superpowers/specs/2026-12-26-launch-breakdown-design.md`.
+The site shows how far each film's launch post went on X and how it was run. The bar's length is views and its colour is how it got there: orange means at least ten views for each follower. `app/launch.js` holds every rule (what counts as viral, what's usual for an account's size, which patterns are worth showing), and the filters, the list, the film page and the tests all use it. The reasoning is in `docs/superpowers/specs/2026-12-26-launch-breakdown-design.md`.
 
 ```sh
 npm run numbers              # Refresh every launch's public numbers
@@ -35,10 +35,12 @@ npm run numbers -- x-123     # Or only some
 ```
 
 - `launch-numbers.json` holds the public numbers and the day they were checked. They come from X through api.fxtwitter.com, which is free and needs no key. The command only reads the catalog, so it can't add a film.
-- `launch-tags.json` says who posted each film, what the news was and which plays the post used. **A new film from X needs an entry here**, or it shows no numbers. Use `"by": "studio"` when the post is from whoever made the film: its views belong to a portfolio, not the launch, so they aren't shown.
+- `launch-tags.json` says who posted each film, what the news was and which plays the post used. **A new film from X needs an entry here**, or it shows no numbers.
+- Many films come from the maker's portfolio, YouTube or a startup's own site instead of the launch itself. When the launch post on X is known, put its address in the film's `launchPostUrl` in `live-videos.json`. The film keeps its player and its address, and gets that post's numbers. Compare the two films first: posts of the same length are often something else. If the post has a different cut, add `"cut": "cut"` to the tag, or `"cut": "other"` if it's another film altogether. The page then says so.
+- When the launch post can't be found, use `"by": "studio"` for the maker's own post, or `"by": "backer"` for an investor's, such as Y Combinator's. Those numbers are shown with whose they are, and never count in the filters, the patterns or what's usual.
 - `launches.json` is built from both and only loads when someone opens a film's breakdown.
 
-Followers are counted on the day of the check, not launch day. Films from YouTube and startups' own sites have no launch numbers.
+Followers are counted on the day of the check, not launch day. X shows no view counts for posts from before the end of 2022, so those show likes. A film nobody posted in public has no numbers.
 
 ## Free ingestion
 

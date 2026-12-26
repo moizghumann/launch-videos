@@ -1,4 +1,4 @@
-import { cells, lift, marksOf, moment, NAMES, pack, postedAt, reach, short, spread, times, usual } from '../app/launch.js'
+import { cells, lift, marksOf, moment, NAMES, pack, packAside, postedAt, reach, short, spread, times, usual } from '../app/launch.js'
 import { playback } from './playback-source.mjs'
 
 const EMOJI = /\p{Emoji_Presentation}|\p{Emoji_Modifier}|[\u2190-\u21ff\u2700-\u27bf\u2b00-\u2bff\ufe0f\u200d]/gu
@@ -41,14 +41,26 @@ export function openingOf(text) {
   return opening.length > 150 ? opening.slice(0, 140).replace(/[\s,;:–—-]+\S*$/, '') + '…' : opening
 }
 
-// How a film's own launch went. A studio's portfolio post isn't the launch, so its numbers would mislead.
-function launchOf(video, tag, found, checked) {
-  if (tag?.by === 'studio') return { studio: true }
-  if (!tag || !found?.views) return {}
-  const { by = [], names = 0, pages = 0, seen = 0, next, named, thanked, hn, ...counts } = found
+// The post on X that tells how a film did: the one it was launched with, or else the one it's from.
+export function postOf({ id, source, author, launchPostUrl }) {
+  const [, handle, post] = launchPostUrl?.match(/^https:\/\/x\.com\/(\w+)\/status\/(\d+)$/) ?? []
+  if (post) return { handle, id: post, linked: true }
+  return source === 'x' ? { handle: author?.handle, id: id.slice(2) } : null
+}
+
+// How a film did. Only a launch's own post says how the launch went. The numbers of whoever made the film, or
+// of an investor, are kept apart: they're shown for what they are and never compared with a launch.
+function numbersOf(video, tag, found, checked) {
+  const post = postOf(video)
+  const studio = video.source === 'x' && (tag?.by === 'studio' || post.linked) ? { studio: true } : {}
+  if (!found || (post && !tag)) return studio
+  const kind = !post ? 'youtube' : tag.by === 'studio' ? 'maker' : tag.by === 'backer' ? 'backer' : found.views ? '' : 'early'
+  if (kind) return { ...studio, aside: { kind, ...found }, how: { checked, ...(tag?.cut && { cut: tag.cut }) } }
+  const { by = [], names = 0, pages = 0, seen = 0, next, named, thanked, hn, open, seconds = Math.round(video.duration) || 0, ...counts } = found
   return {
-    launch: { ...counts, large: names + pages, seconds: Math.round(video.duration) || 0, ...moment(postedAt(video.id.slice(2))), person: tag.by === 'person', plays: tag.plays ?? [], news: tag.news ?? [] },
-    how: { open: openingOf(video.description ?? ''), by, names, pages, checked, ...(seen < counts.reposts * 0.8 && { seen }), ...(next !== undefined && { next }), ...(named > 1 && { named, thanked }), ...(hn && { hn }) },
+    ...studio,
+    launch: { ...counts, large: names + pages, seconds, ...moment(postedAt(post.id)), person: tag.by === 'person', plays: tag.plays ?? [], news: tag.news ?? [] },
+    how: { open: open ?? openingOf(video.description ?? ''), by, names, pages, checked, ...(tag.cut && { cut: tag.cut }), ...(seen < counts.reposts * 0.8 && { seen }), ...(next !== undefined && { next }), ...(named > 1 && { named, thanked }), ...(hn && { hn }) },
   }
 }
 
@@ -79,23 +91,25 @@ export function filmList(videos, sources = {}, tags = {}, numbers = { posts: {} 
     ratio: video.width > 0 && video.height > 0 ? video.width / video.height : 16 / 9,
     picture: largest(video.posterUrl || '/posters/' + video.id + '.webp'),
     play: playback(video, sources),
-    ...launchOf(video, tags[video.id], numbers.posts[video.id], numbers.checked),
+    ...numbersOf(video, tags[video.id], numbers.posts[video.id], numbers.checked),
   }))
 }
 
 // The list as the browser gets it: nothing it can work out by itself. app/film.js reads it.
-export function packed(films) {
+export function packed(films, moved = {}) {
   const types = [...new Set(films.flatMap(film => film.types))]
   return {
     types,
+    ...(Object.keys(moved).length && { moved }),
     films: films.map(film => {
       const day = film.month.endsWith('-00') ? film.month.slice(0, 4) : film.date.slice(0, 10)
       const own = {}
       if (film.source === 'creator') own.url = film.url
       if (film.play.type === 'native') own.file = film.play.url
-      if (film.post) own.post = film.post
+      if (film.post) own.post = film.post.replace(/^https:\/\/x\.com\/(\w+)\/status\//, '$1/')
       if (film.studio) own.studio = 1
       if (film.launch) own.launch = pack(film.launch)
+      if (film.aside) own.aside = packAside(film.aside)
       const row = [film.id, film.name, film.note, (film.founder ? 'f' : '') + film.types.map(type => types.indexOf(type)).join(''), film.by, film.handle, day, Math.abs(film.ratio - 16 / 9) < 0.02 ? 0 : Number(film.ratio.toFixed(4)), own]
       if (!Object.keys(own).length) row.pop()
       if (row.at(-1) === 0) row.pop()
@@ -114,7 +128,7 @@ const escape = text => text.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;'
 const about = count => `Launch films from startups, studios and a few giants, picked for how they move. ${count} films, newest first. No feature demos.`
 const when = film => (film.month.endsWith('00') ? film.month.slice(0, 4) : film.date.slice(0, 10))
 // The same numbers the wall shows, for machines.
-function facts({ launch, founder, how }, norm) {
+function facts({ launch, founder, how, post }, norm) {
   if (!launch) return undefined
   const { views, likes, reposts, quotes, replies, saves, followers, posts, large, day, hour, person } = launch
   const marks = marksOf({ ...launch, plays: [...launch.plays, ...(founder ? ['Founder-led'] : [])] }, norm)
@@ -122,18 +136,20 @@ function facts({ launch, founder, how }, norm) {
     views, likes, reposts, quotes, replies, saves, followersNow: followers, viewsPerFollower: Number(reach(launch).toPrecision(3)), timesUsualForSize: Number(lift(launch, norm).toPrecision(2)),
     power: cells(views), pastItsAudience: spread(launch), postedBy: person ? 'person' : 'company', posted: `${day} ${hour}:00 Pacific`, postsInThread: posts, largeAccountsThatShared: large,
     ...(how.hn && { hackerNews: { points: how.hn[1], url: 'https://news.ycombinator.com/item?id=' + how.hn[0] } }),
-    marks: marks.map(mark => NAMES[mark]), checked: how.checked,
+    marks: marks.map(mark => NAMES[mark]), ...(post && { post }), checked: how.checked,
   }
 }
+const WHOSE = { maker: 'whoever made the film', backer: 'an investor in it', youtube: 'YouTube', early: 'its own post, from before X counted views' }
+const others = ({ aside: { kind, ...counts }, how }) => ({ from: WHOSE[kind], ...Object.fromEntries(Object.entries(counts).filter(([, count]) => count)), checked: how.checked })
 const spoken = launch => (launch ? ` Launch post: ${short(launch.views)} views, ${times(launch.viewsPerFollower)} its followers. ${launch.marks.join(', ')}.` : '')
 const typesOf = film => [...(film.founder ? ['Founder-led'] : []), ...film.types].join(', ')
 
 // The same list for machines: as Markdown, as JSON, and as a page without the wall.
 export function machinePages(films) {
   const norm = usual(films.flatMap(film => film.launch ?? []))
-  const list = films.map(({ id, number, name, note, by, url, seconds, ...film }) => ({ id, number, name, note, by, types: typesOf(film).split(', '), date: when(film), seconds, url, page: '/videos/' + id, launch: facts(film, norm) }))
+  const list = films.map(({ id, number, name, note, by, url, seconds, ...film }) => ({ id, number, name, note, by, types: typesOf(film).split(', '), date: when(film), seconds, url, page: '/videos/' + id, launch: facts(film, norm), otherNumbers: film.aside && others(film) }))
   return {
-    'films.json': JSON.stringify({ name: 'Launch Videos', description: about(films.length), launches: 'Public numbers from X on the day in "checked". Followers are from that day too, not launch day. Films without "launch" are a studio’s own post, or not from X.', count: films.length, films: list }, null, 2),
+    'films.json': JSON.stringify({ name: 'Launch Videos', description: about(films.length), launches: 'Public numbers from X on the day in "checked". Followers are from that day too, not launch day. "otherNumbers" are of a post that isn’t the launch: a maker’s, an investor’s or YouTube’s. They say nothing about how the launch went.', count: films.length, films: list }, null, 2),
     'llms.txt': `# Launch Videos\n\n> ${about(films.length)}\n\n## Films\n\n` + list.map(film => `- [${film.name}](${film.url}) (${film.number}, by ${film.by}): ${film.note} Type: ${film.types.join(', ')}. ${film.date}.${spoken(film.launch)} Page: ${film.page}`).join('\n') + '\n',
     'ai.html': `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Launch Videos, for machines</title><meta name="theme-color" content="#11100f"><style>
 body{margin:0 auto;max-width:720px;padding:32px 20px 96px;background:#11100f;color:#f2efe8;font:16px/1.6 -apple-system,BlinkMacSystemFont,Inter,sans-serif;color-scheme:dark}

@@ -15,6 +15,20 @@ const link = (text, href) => {
   return a
 }
 const account = handle => link('@' + handle, 'https://x.com/' + handle)
+function table() {
+  const facts = make('dl', 'told__facts')
+  return { facts, fact: (name, ...value) => facts.append(make('div', '', make('dt', '', name), make('dd', '', ...value))) }
+}
+const ASIDE = {
+  maker: 'On the post of whoever made this film. Nobody could find the film in a launch post, so how the launch went isn’t known.',
+  backer: 'On an investor’s post about the launch. The startup’s own couldn’t be found, so this isn’t compared with other launches.',
+  youtube: 'On YouTube. This film couldn’t be found on X, so it isn’t compared with the launches there.',
+  early: 'X didn’t show how often a post was seen until the end of 2022, so there’s nothing to compare.',
+}
+const CUT = {
+  cut: 'The post has a different cut of this film.',
+  other: 'The post used another film for the same launch, so these are the launch’s numbers, not this film’s.',
+}
 const plural = (n, word) => n + ' ' + word + (n === 1 ? '' : 's')
 
 // How it compares with what's usual here for as many followers.
@@ -37,7 +51,7 @@ export class Breakdown {
     this.how = null
     this.draw()
     this.el.scrollTop = 0
-    const how = film.launch && (await breakdown(film))
+    const how = film.numbers && (await breakdown(film))
     if (!how || this.film !== film) return
     this.how = how
     this.draw()
@@ -45,18 +59,13 @@ export class Breakdown {
 
   draw() {
     const { film, how } = this
-    if (!film.launch) {
-      this.el.replaceChildren(
-        make('h3', 'told__title', 'No launch numbers'),
-        make('p', 'told__say', film.studio ? 'This is the post of whoever made the film. Its numbers wouldn’t say how the launch went.' : film.source === 'x' ? 'Nobody has gone through this one yet.' : 'It wasn’t launched with this film on X, so there are no public numbers to compare.'),
-      )
-      return
-    }
+    if (!film.launch) return this.aside()
     const { launch } = film
     const usual = norm()
     const head = make('div', 'told__head',
-      make('h3', 'told__title', bar(film.power, film.spread), ' ' + film.views + ' views'),
+      make('h3', 'told__title', bar(film.power, film.spread), ' ' + film.count.join(' ')),
       make('p', 'told__say', `${film.reach.slice(0, -1)} ${film.reach === '1×' ? 'view' : 'views'} for each of its ${short(launch.followers)} followers. ${verdict(launch, usual)}`.replace(/^u/, 'U')))
+    if (CUT[how?.cut]) head.append(make('p', 'told__say', CUT[how.cut]))
     if (launch.views >= 5e5 && RATES.liked(launch) < QUIET) head.append(make('p', 'told__say', 'It was seen far more than it was liked. Ads can do that, and so can a very wide audience. Public numbers can’t tell which.'))
 
     const rates = make('ul', 'told__rates')
@@ -70,11 +79,11 @@ export class Breakdown {
     }
     const reactions = make('section', 'told__part', make('h4', '', 'For every 10,000 views'), rates, make('p', 'told__small', 'The mark is what’s usual here.'))
 
-    const facts = make('dl', 'told__facts')
-    const fact = (name, ...value) => facts.append(make('div', '', make('dt', '', name), make('dd', '', ...value)))
+    const { facts, fact } = table()
+    const [handle, post] = film.posted
     if (how?.open) fact('Opened with', '“' + how.open.replace(/^["“]|["”]$/g, '') + '”')
-    fact('Posted', posted.format(postedAt(film.key)) + ' Pacific')
-    fact('By', account(film.handle), launch.person ? ', a person’s own account' : ', the company’s account')
+    fact('Posted', posted.format(postedAt(post)) + ' Pacific')
+    fact('By', account(handle), launch.person ? ', a person’s own account' : ', the company’s account')
     if (launch.posts > 1) fact('Followed by', plural(launch.posts - 1, 'more post') + (how?.next !== undefined ? `, ${launch.posts > 2 ? 'the first ' : ''}${wait(how.next)} later` : ''))
     if (launch.large) {
       const { by = [], names = launch.large, pages = 0, seen } = how ?? {}
@@ -98,7 +107,28 @@ export class Breakdown {
     }))
     picks.role = 'list'
     picks.setAttribute('aria-label', 'Find launches like it')
-    const foot = make('p', 'told__small', `Public numbers from X${how ? ', checked ' + dayOnly.format(new Date(how.checked)) : ''}. Followers are from then too, not launch day.`)
-    this.el.replaceChildren(head, reactions, run, make('div', 'told__foot', picks, foot))
+    this.el.replaceChildren(head, reactions, run, make('div', 'told__foot', picks, this.source('X', ' Followers are from then too, not launch day.')))
+  }
+
+  source = (place, more = '') => make('p', 'told__small', `Public numbers from ${place}${this.how ? ', checked ' + dayOnly.format(new Date(this.how.checked)) : ''}.${more}`)
+
+  // Numbers that aren't the launch's own: what they are, and whose. Nothing is compared.
+  aside() {
+    const { film } = this
+    const { aside } = film
+    const say = text => make('p', 'told__say', text)
+    if (!aside) return this.el.replaceChildren(make('h3', 'told__title', 'No public numbers'), say('Nobody seems to have posted this launch where views are counted in public.'))
+    const { facts, fact } = table()
+    for (const [name, kind] of [['Likes', 'likes'], ['Saves', 'saves'], ['Reposts', 'reposts'], ['Quotes', 'quotes'], ['Replies', 'replies']]) if (aside[kind]) fact(name, aside[kind].toLocaleString('en'))
+    if (film.posted) {
+      const [handle, post] = film.posted
+      fact('Posted', posted.format(postedAt(post)) + ' Pacific')
+      fact('By', account(handle), ', ' + short(aside.followers) + ' followers')
+    }
+    this.el.replaceChildren(
+      make('div', 'told__head', make('h3', 'told__title', ...(film.power ? [bar(film.power, false), ' '] : []), film.count.join(' ')), say(ASIDE[aside.kind]), ...(CUT[this.how?.cut] ? [say(CUT[this.how.cut])] : [])),
+      make('section', 'told__part', make('h4', '', 'How it was received'), facts),
+      make('div', 'told__foot', this.source(film.posted ? 'X' : 'YouTube')),
+    )
   }
 }

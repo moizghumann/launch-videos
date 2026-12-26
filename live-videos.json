@@ -21,7 +21,8 @@
     "height": 1080,
     "square": false,
     "publishedAt": "2026-12-23T13:56:43.000Z",
-    "classification": "reviewed"
+    "classification": "reviewed",
+    "launchPostUrl": "https://x.com/strikelabsapp/status/2124858135152373785"
   },
   {
     "id": "x-2135462592231727417",
@@ -290,7 +291,8 @@
     "height": 9,
     "square": false,
     "publishedAt": "2026-12-21T00:00:00.000Z",
-    "classification": "reviewed"
+    "classification": "reviewed",
+    "launchPostUrl": "https://x.com/OpenAI/status/2135014448427565210"
   },
   {
     "id": "yt-OA4coY6IbQ4",
@@ -562,7 +564,8 @@
     "height": 9,
     "square": false,
     "publishedAt": "2026-12-17T00:00:00.000Z",
-    "classification": "reviewed"
+    "classification": "reviewed",
+    "launchPostUrl": "https://x.com/AnthropicAI/status/2133613460378243115"
   },
   {
     "id": "x-2133343812269244461",
@@ -732,7 +735,8 @@
       "AI",
       "Design"
     ],
-    "classification": "rules"
+    "classification": "rules",
+    "launchPostUrl": "https://x.com/canva/status/2132847079060119813"
   },
   {
     "id": "x-2132613424874234252",
@@ -1034,7 +1038,8 @@
     "height": 1080,
     "square": false,
     "publishedAt": "2026-12-10T11:03:30.000Z",
-    "classification": "reviewed"
+    "classification": "reviewed",
+    "launchPostUrl": "https://x.com/assembleagents/status/2076713720944931032"
   },
   {
     "id": "yt-cqUgMrqNsog",
@@ -1058,7 +1063,8 @@
       "Developer",
       "Productivity"
     ],
-    "classification": "rules"
+    "classification": "rules",
+    "launchPostUrl": "https://x.com/linear/status/2130790323647631450"
   },
   {
     "id": "x-2130710782535249963",
@@ -1207,7 +1213,8 @@
     "height": 1080,
     "square": false,
     "publishedAt": "2026-12-08T14:17:25.000Z",
-    "classification": "reviewed"
+    "classification": "reviewed",
+    "launchPostUrl": "https://x.com/winninghunt/status/2128912411063148709"
   },
   {
     "id": "yt-OeY-ZfQWKOc",
@@ -2284,7 +2291,8 @@
     "height": 1080,
     "square": false,
     "publishedAt": "2026-11-13T17:49:10.000Z",
-    "classification": "reviewed"
+    "classification": "reviewed",
+    "launchPostUrl": "https://x.com/davidim/status/2120895944241930311"
   },
   {
     "id": "x-2121294533879267683",
@@ -2802,7 +2810,8 @@
     "height": 2160,
     "square": false,
     "publishedAt": "2026-11-03T15:02:53.000Z",
-    "classification": "reviewed"
+    "classification": "reviewed",
+    "launchPostUrl": "https://x.com/thaiscbranco_/status/2099919975867908300"
   },
   {
     "id": "x-2117333603608932710",
@@ -3226,7 +3235,8 @@
     "categories": [
       "Developer"
     ],
-    "classification": "rules"
+    "classification": "rules",
+    "launchPostUrl": "https://x.com/runwayml/status/2114805465658036425"
   },
   {
     "id": "x-2113732628025319739",
@@ -5045,7 +5055,8 @@
     "square": false,
     "publishedAt": "2026-09-28T09:34:21.000Z",
     "classification": "reviewed",
-    "posterUrl": "/posters/creator-vexo-launch.jpg"
+    "posterUrl": "/posters/creator-vexo-launch.jpg",
+    "launchPostUrl": "https://x.com/realharismalik/status/2121289799617462738"
   },
   {
     "id": "x-2104230761666887745",
@@ -5093,7 +5104,8 @@
     "height": 1080,
     "square": false,
     "publishedAt": "2026-09-27T05:06:00.000Z",
-    "classification": "reviewed"
+    "classification": "reviewed",
+    "launchPostUrl": "https://x.com/everygen/status/2100481567436992783"
   },
   {
     "id": "x-2103797412133584991",
@@ -5117,7 +5129,8 @@
     "height": 1080,
     "square": false,
     "publishedAt": "2026-09-26T10:42:44.000Z",
-    "classification": "reviewed"
+    "classification": "reviewed",
+    "launchPostUrl": "https://x.com/hyojun_at/status/2069497198879048131"
   },
   {
     "id": "x-2103724650215899259",
@@ -5159,12 +5172,12 @@
     "height": 9,
     "brands": [],
     "square": false,
-    "publishedAt": "2026-09-26T00:00:00.000Z",
+    "publishedAt": "2026-09-23T11:58:48.000Z",
     "categories": [
       "Hardware"
     ],
     "classification": "reviewed",
-    "dateApproximate": true
+    "launchPostUrl": "https://x.com/eightsleep/status/2102729393260855566"
   },
   {
     "id": "x-2103161414919872628",
@@ -5238,7 +5251,8 @@
     "height": 2048,
     "square": true,
     "publishedAt": "2026-09-24T11:26:25.000Z",
-    "classification": "reviewed"
+    "classification": "reviewed",
+    "launchPostUrl": "https://x.com/PineLabs/status/2097646545080377479"
   },
   {
     "id": "x-2102851025350623646",
@@ -5639,7 +5653,8 @@
     "height": 1080,
     "square": false,
     "publishedAt": "2026-09-17T15:11:29.000Z",
-    "classification": "reviewed"
+    "classification": "reviewed",
+    "launchPostUrl": "https://x.com/CompleteSkeptic/status/2099925682726002904"
   },
   {
     "id": "x-2100295136261349802",
@@ -5837,7 +5852,8 @@
     "square": false,
     "publishedAt": "2026-09-12T10:00:15.000Z",
     "classification": "reviewed",
-    "posterUrl": "/posters/creator-tilion-launch.jpg"
+    "posterUrl": "/posters/creator-tilion-launch.jpg",
+    "launchPostUrl": "https://x.com/tiliondev/status/2077162199739752933"
   },
   {
     "id": "creator-openscaffold-launch",
@@ -6607,7 +6623,8 @@
     "square": false,
     "publishedAt": "2026-08-23T23:49:21.000Z",
     "classification": "reviewed",
-    "posterUrl": "/posters/creator-ethos-space-resources-launch.jpg"
+    "posterUrl": "/posters/creator-ethos-space-resources-launch.jpg",
+    "launchPostUrl": "https://x.com/ethosspace/status/2094518582780846435"
   },
   {
     "id": "x-2091388713993666659",
@@ -8149,7 +8166,8 @@
     "square": false,
     "publishedAt": "2026-07-09T04:51:00.000Z",
     "classification": "reviewed",
-    "posterUrl": "/posters/creator-moonshot-launch.jpg"
+    "posterUrl": "/posters/creator-moonshot-launch.jpg",
+    "launchPostUrl": "https://x.com/ojaskandy/status/2120211254619107808"
   },
   {
     "id": "x-2074907025537224840",
@@ -8417,12 +8435,12 @@
     "height": 9,
     "brands": [],
     "square": false,
-    "publishedAt": "2026-06-28T00:00:00.000Z",
+    "publishedAt": "2026-05-28T17:19:00.000Z",
     "categories": [
       "Developer"
     ],
     "classification": "reviewed",
-    "dateApproximate": true
+    "launchPostUrl": "https://x.com/linear/status/2060048202796040655"
   },
   {
     "id": "x-2070151536257503519",
@@ -8646,7 +8664,8 @@
       "Design",
       "AI"
     ],
-    "classification": "reviewed"
+    "classification": "reviewed",
+    "launchPostUrl": "https://x.com/framer/status/2066939366568804508"
   },
   {
     "id": "x-2066912871649574945",
@@ -8747,7 +8766,8 @@
     "categories": [
       "AI"
     ],
-    "classification": "reviewed"
+    "classification": "reviewed",
+    "launchPostUrl": "https://x.com/ElevenLabs/status/2065129866471551160"
   },
   {
     "id": "x-2064771411894567373",
@@ -9045,7 +9065,9 @@
       "Productivity"
     ],
     "classification": "reviewed",
-    "dateApproximate": true
+    "dateApproximate": true,
+    "excludedFromCatalog": true,
+    "replacedBy": "x-2049897250449391850"
   },
   {
     "id": "x-2060131741193429387",
@@ -9273,7 +9295,8 @@
     "height": 1080,
     "square": false,
     "publishedAt": "2026-05-26T11:34:10.000Z",
-    "classification": "reviewed"
+    "classification": "reviewed",
+    "launchPostUrl": "https://x.com/hypertune_/status/2057177261586137134"
   },
   {
     "id": "yt-p6EBMG8OEBI",
@@ -9674,7 +9697,8 @@
     "square": false,
     "publishedAt": "2026-05-05T04:05:45.000Z",
     "classification": "reviewed",
-    "posterUrl": "/posters/creator-anoria-launch.jpg"
+    "posterUrl": "/posters/creator-anoria-launch.jpg",
+    "launchPostUrl": "https://x.com/michaelblhssn/status/2051708754086051876"
   },
   {
     "id": "creator-youart-launch",
@@ -10341,7 +10365,8 @@
     "height": 2160,
     "square": false,
     "publishedAt": "2026-04-13T13:41:00.000Z",
-    "classification": "reviewed"
+    "classification": "reviewed",
+    "launchPostUrl": "https://x.com/shivsakhuja/status/2042313656604770375"
   },
   {
     "id": "x-2042628443045576876",
@@ -10443,7 +10468,8 @@
     "height": 1080,
     "square": false,
     "publishedAt": "2026-04-06T21:54:49.000Z",
-    "classification": "reviewed"
+    "classification": "reviewed",
+    "launchPostUrl": "https://x.com/secureframe/status/2031354383552680303"
   },
   {
     "id": "yt-8tbyVaWkYfY",
@@ -10461,13 +10487,13 @@
     "height": 9,
     "brands": [],
     "square": false,
-    "publishedAt": "2026-03-30T00:00:00.000Z",
+    "publishedAt": "2026-03-24T18:56:10.000Z",
     "categories": [
       "Design",
       "AI"
     ],
     "classification": "reviewed",
-    "dateApproximate": true
+    "launchPostUrl": "https://x.com/splinetool/status/2036517448112021863"
   },
   {
     "id": "x-2036825558084878467",
@@ -10543,7 +10569,8 @@
     "height": 2160,
     "square": false,
     "publishedAt": "2026-03-23T16:15:00.000Z",
-    "classification": "reviewed"
+    "classification": "reviewed",
+    "launchPostUrl": "https://x.com/sanctumso/status/2036113357108056147"
   },
   {
     "id": "creator-kimpton-launch",
@@ -10567,7 +10594,8 @@
     "square": false,
     "publishedAt": "2026-03-20T20:48:36.000Z",
     "classification": "reviewed",
-    "posterUrl": "/posters/creator-kimpton-launch.jpg"
+    "posterUrl": "/posters/creator-kimpton-launch.jpg",
+    "launchPostUrl": "https://x.com/KimptonAI/status/2021296379029500026"
   },
   {
     "id": "x-2034589318862590131",
@@ -11163,7 +11191,8 @@
     "square": false,
     "publishedAt": "2026-01-31T16:27:29.000Z",
     "classification": "reviewed",
-    "posterUrl": "/posters/creator-stilta-launch.jpg"
+    "posterUrl": "/posters/creator-stilta-launch.jpg",
+    "launchPostUrl": "https://x.com/ycombinator/status/2020950832171143317"
   },
   {
     "id": "x-2016927440023539864",
@@ -11187,7 +11216,8 @@
     "height": 720,
     "square": false,
     "publishedAt": "2026-01-29T17:32:29.000Z",
-    "classification": "reviewed"
+    "classification": "reviewed",
+    "launchPostUrl": "https://x.com/fal/status/2016746472931283366"
   },
   {
     "id": "x-2016595100714095039",
@@ -11346,7 +11376,8 @@
     "square": false,
     "publishedAt": "2026-01-14T23:30:44.000Z",
     "classification": "reviewed",
-    "posterUrl": "/posters/creator-brumby-launch.jpg"
+    "posterUrl": "/posters/creator-brumby-launch.jpg",
+    "launchPostUrl": "https://x.com/ycombinator/status/2018383922099630298"
   },
   {
     "id": "creator-seeing-systems-launch",
@@ -11370,7 +11401,8 @@
     "square": false,
     "publishedAt": "2026-01-14T20:25:48.000Z",
     "classification": "reviewed",
-    "posterUrl": "/posters/creator-seeing-systems-launch.jpg"
+    "posterUrl": "/posters/creator-seeing-systems-launch.jpg",
+    "launchPostUrl": "https://x.com/ycombinator/status/2019440883767103602"
   },
   {
     "id": "x-2010805682434666759",
@@ -11419,7 +11451,8 @@
     "square": false,
     "publishedAt": "2026-01-06T22:58:49.000Z",
     "classification": "reviewed",
-    "posterUrl": "/posters/creator-gru-space-launch.jpg"
+    "posterUrl": "/posters/creator-gru-space-launch.jpg",
+    "launchPostUrl": "https://x.com/ycombinator/status/2010743573206212757"
   },
   {
     "id": "x-2006685910453424143",
@@ -11486,12 +11519,12 @@
     "height": 9,
     "brands": [],
     "square": false,
-    "publishedAt": "2025-12-25T00:00:00.000Z",
+    "publishedAt": "2025-07-24T15:13:07.000Z",
     "categories": [
       "Productivity"
     ],
     "classification": "reviewed",
-    "dateApproximate": true
+    "launchPostUrl": "https://x.com/linear/status/1948401060692779228"
   },
   {
     "id": "yt-IV6G0I_VBCk",
@@ -11591,7 +11624,8 @@
     "square": false,
     "publishedAt": "2025-12-06T04:54:20.000Z",
     "classification": "reviewed",
-    "posterUrl": "/posters/creator-pocket-launch.jpg"
+    "posterUrl": "/posters/creator-pocket-launch.jpg",
+    "launchPostUrl": "https://x.com/ycombinator/status/2028878066630709455"
   },
   {
     "id": "x-1993018357432586391",
@@ -11945,7 +11979,8 @@
     "categories": [
       "AI"
     ],
-    "classification": "reviewed"
+    "classification": "reviewed",
+    "launchPostUrl": "https://x.com/Lovable/status/1915481869585703191"
   },
   {
     "id": "x-1884775169480380652",
@@ -11988,13 +12023,13 @@
     "height": 9,
     "brands": [],
     "square": false,
-    "publishedAt": "2024-12-25T00:00:00.000Z",
+    "publishedAt": "2024-04-30T14:06:41.000Z",
     "categories": [
       "Consumer",
       "Productivity"
     ],
     "classification": "reviewed",
-    "dateApproximate": true
+    "launchPostUrl": "https://x.com/browsercompany/status/1785309803201405116"
   },
   {
     "id": "x-1855958679385960840",
@@ -12087,13 +12122,13 @@
     "height": 9,
     "brands": [],
     "square": false,
-    "publishedAt": "2023-12-26T00:00:00.000Z",
+    "publishedAt": "2023-03-30T13:00:27.000Z",
     "categories": [
       "Consumer",
       "iOS"
     ],
     "classification": "reviewed",
-    "dateApproximate": true
+    "launchPostUrl": "https://x.com/browsercompany/status/1641425154449489921"
   },
   {
     "id": "x-1362063324230209537",

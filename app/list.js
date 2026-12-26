@@ -213,8 +213,9 @@ export class List {
   gauge(film) {
     const { pulse } = film.body
     film.body.measure = this.measure
-    if (!film.launch) return pulse.replaceChildren()
-    pulse.replaceChildren(bar(film.power, film.spread), make('span', 'row__views', film.views, make('span', 'unseen', ' views')), ' ', make('span', 'row__reach', this.measure?.(film) ?? film.reach + ' followers'))
+    if (!film.numbers) return pulse.replaceChildren()
+    const [count, of] = film.count
+    pulse.replaceChildren(bar(film.power, film.spread), make('span', 'row__views', count, of === 'views' ? make('span', 'unseen', ' views') : ' ' + of), ' ', make('span', 'row__reach', film.whose ?? this.measure?.(film) ?? film.reach + ' followers'))
   }
 
   undress(film) {
