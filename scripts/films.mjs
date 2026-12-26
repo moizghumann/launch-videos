@@ -6,7 +6,7 @@ import { join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { promisify } from 'node:util'
 import { ACTORS, startRun, waitForRun, dataset } from './apify.mjs'
-import { classify, loadCatalog, mergeCatalog } from './catalog.mjs'
+import { addApproved, classify, loadCatalog } from './catalog.mjs'
 
 const run = promisify(execFile)
 const root = new URL('../', import.meta.url)
@@ -195,6 +195,28 @@ export async function discover({ weeks = 3, profiles = true } = {}) {
   console.log({ searches: viral.length + followed.length, posts: rows.length, launches: fresh.length, founderLed: fresh.filter(film => film.closeUps >= 0.3).length })
 }
 
+// The queue with these finds at the end, minus those that were already found, kept or dropped.
+export function withFinds(queue, catalog, records, kind) {
+  const ids = new Set([...queue.map(film => film.record.id), ...catalog.map(video => video.id)])
+  const posters = new Set([...queue.map(film => film.record.posterUrl), ...catalog.map(video => video.posterUrl)])
+  const fresh = []
+  for (const record of records) {
+    if (ids.has(record.id) || posters.has(record.posterUrl)) continue
+    ids.add(record.id)
+    posters.add(record.posterUrl)
+    fresh.push({ previewUrl: record.videoUrl ?? null, score: 0, status: 'found', kind, record })
+  }
+  return [...queue, ...fresh]
+}
+
+// For the scheduled sync and other searches: puts their finds up for review. The catalog isn't touched.
+export async function suggest(records, kind) {
+  const queue = await loadReview()
+  const next = withFinds(queue, await loadCatalog(), records, kind)
+  if (next.length > queue.length) await save(queuePath, next)
+  return next.length - queue.length
+}
+
 // Moves films onto the review page: the ones named, or the highest scoring until the page is full.
 export async function fill(ids = []) {
   const queue = await loadReview()
@@ -212,7 +234,7 @@ export async function decide(id, status, founderLed) {
   if (!film) throw new Error('Unknown film: ' + id)
   if (typeof founderLed === 'boolean') film.record.categories = [...film.record.categories.filter(name => name !== 'Founder-led'), ...(founderLed ? ['Founder-led'] : [])]
   if (film.status === 'kept' && status !== 'kept') await save(catalogPath, (await loadCatalog()).filter(video => video.id !== id))
-  if (status === 'kept') await mergeCatalog([film.record])
+  if (status === 'kept') await addApproved([{ ...film.record, classification: 'reviewed' }])
   film.status = status
   await save(queuePath, queue)
   return film

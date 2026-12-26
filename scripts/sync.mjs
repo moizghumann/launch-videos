@@ -1,6 +1,7 @@
 import { ACTORS, budget, startRun, waitForRun, dataset } from './apify.mjs'
 import { launchQueries } from './sources.mjs'
-import { normalize, loadCatalog, mergeCatalog } from './catalog.mjs'
+import { normalize, loadCatalog } from './catalog.mjs'
+import { fill, suggest } from './films.mjs'
 import { classifyBatch } from './classifier.mjs'
 import { syncMedia } from './media-sync.mjs'
 import { syncYouTube } from './youtube.mjs'
@@ -54,14 +55,15 @@ try {
       const valid = enriched.map(normalize).filter(Boolean)
       const classified = await classifyBatch(valid)
       const accepted = classified.filter(r=>r.decision).map(({video,decision})=>({...video,...decision}))
-      const catalog = await mergeCatalog(accepted)
+      const toReview = await suggest(accepted, 'sync')
       for (const result of enriched) {
         const id = result.id || result.input
         if (['OK','NO_VIDEO'].includes(result.status) && /^\d{12,24}$/.test(id??'')) seen.add(id)
       }
       await saveSeen(seen)
-      console.log({discovered:rows.length,uniqueNew:ids.length,validVideos:valid.length,accepted:accepted.length,catalog:catalog.length})
+      console.log({discovered:rows.length,uniqueNew:ids.length,validVideos:valid.length,accepted:accepted.length,toReview})
     }
+    await fill()
     console.log('Free-credit usage after sync:', await budget())
   }
 } finally {

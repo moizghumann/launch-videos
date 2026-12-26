@@ -5,7 +5,7 @@ import { createServer } from 'node:http'
 import { promisify } from 'node:util'
 import { pathToFileURL } from 'node:url'
 import { handles as largeAccounts } from './sources.mjs'
-import { classify, loadCatalog, mergeCatalog } from './catalog.mjs'
+import { addApproved, classify, loadCatalog } from './catalog.mjs'
 import { ACTORS, startRun, waitForRun, dataset } from './apify.mjs'
 
 const run = promisify(execFile)
@@ -318,7 +318,7 @@ export async function discoverStartups({ months = 15, days = 90, limit = 120, xR
 export async function approveStartups(ids) {
   const queue = await loadQueue()
   const chosen = queue.filter(item => ids.includes(item.id) && item.status === 'pending')
-  await mergeCatalog(chosen.map(item => {
+  await addApproved(chosen.map(item => {
     const record = toRecord(item)
     return { ...record, posterUrl: '/posters/' + record.id + '.jpg' }
   }))

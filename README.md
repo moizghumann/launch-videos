@@ -28,7 +28,7 @@ Each live record contains its original source URL, author, date, description, ca
 Save an Apify API token in the ignored `.env.local` file as `APIFY_TOKEN=...`. The sync refuses to start on paid plans, accounts without a verified $5-or-lower monthly usage limit, or when less than $0.75 of free credit remains. Each Actor run is capped at $0.25 of included credit and 180 seconds. The program never upgrades the account or adds payment details.
 
 ```sh
-npm run sync       # Discover, enrich, classify and merge new videos
+npm run sync       # Find and check new videos, then put them up for review
 npm run sync -- --backfill # Search the past 90 days within the same free-credit caps
 npm run sync:watch # Sync immediately, then every 12 hours while running
 ```
@@ -60,7 +60,7 @@ npm run films -- show x-123 x-456  # Put specific finds on the review page
 
 The search looks for launches that went big: at least a million views, or 300,000 from a small account. It also checks the startups and founders in `launch-accounts.json` and the founder profiles linked from YC's public company pages (cached in the ignored `.founders.json`), where 150,000 views is enough. It skips large established accounts, sports, entertainment, politics, tokens and tutorials. Views can be bought, so a very low like rate counts against a film and is shown during review. X sometimes drops a group of searches without an error; those are asked again up to three times.
 
-Finds wait in the ignored `.review-queue.json` and nothing is added automatically. The search uses the free Apify credit (`APIFY_TOKEN`) with the same spending cap as the sync.
+**Nothing joins the catalog without approval.** Everything found automatically, by this search, the 12-hour sync or the YouTube feeds, waits in the ignored `.review-queue.json`. `scripts/approval.test.mjs` fails if any other script starts writing to the catalog. The search uses the free Apify credit (`APIFY_TOKEN`) with the same spending cap as the sync.
 
 With `npm run dev` running, open `/review` to watch up to 20 finds and keep (K), drop (D) or undo (U) each one. The Founder-led box (F) sets that category. It is pre-ticked when the Mac's own face detection sees someone close up in at least 3 of 10 sampled frames, which is only a hint: actors count too. Kept films join the catalog. The review page exists only on the local server.
 

@@ -30,7 +30,7 @@ function show() {
   frame.onload = () => frame.classList.add('ready')
   media.append(poster, frame)
   $('#video-title').textContent = record.title
-  $('#meta').textContent = [record.author.name + ' (@' + record.author.handle + ')', record.duration + 's', film.views > 0 && Number(film.views).toLocaleString('en') + ' views', film.likesPerThousand < 0.7 && 'few likes for its views, may be promoted'].filter(Boolean).join(' · ')
+  $('#meta').textContent = [record.author.name + ' (@' + record.author.handle + ')', record.duration && record.duration + 's', film.views > 0 && Number(film.views).toLocaleString('en') + ' views', film.likesPerThousand < 0.7 && 'few likes for its views, may be promoted'].filter(Boolean).join(' · ')
   $('#founder').checked = record.categories.includes('Founder-led')
   $('.review-text').textContent = record.description
   $('#source').href = record.sourceUrl

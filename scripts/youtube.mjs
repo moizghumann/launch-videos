@@ -1,7 +1,8 @@
 import { XMLParser } from 'fast-xml-parser'
 import { existsSync, realpathSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
-import { classify, mergeCatalog, launchEligibility } from './catalog.mjs'
+import { classify, launchEligibility } from './catalog.mjs'
+import { suggest } from './films.mjs'
 
 // Public channel IDs, resolved and checked against each channel's displayed name.
 export const defaultChannels = [
@@ -68,8 +69,7 @@ export async function syncYouTube() {
   for (let index = 0; index < channels.length; index += 5) {
     await Promise.all(channels.slice(index, index + 5).map(fetchChannel))
   }
-  if (entries.length) await mergeCatalog(entries)
-  console.log('YouTube launch feed results:', entries.length)
+  console.log('YouTube launch feed results:', entries.length, '· new to review:', await suggest(entries, 'youtube'))
   return entries
 }
 

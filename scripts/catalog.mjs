@@ -88,7 +88,9 @@ export async function loadCatalog() {
   catch (error) { if (error.code === 'ENOENT') return []; throw error }
 }
 
-export async function mergeCatalog(entries) {
+// Only for films someone has said yes to. Anything found automatically goes to suggest() in films.mjs,
+// which puts it on the review page. scripts/approval.test.mjs checks who uses this.
+export async function addApproved(entries) {
   const existing = await loadCatalog()
   const index = new Map(existing.map(video => [video.id, video]))
   const posters = new Set(existing.map(video => video.posterUrl))
