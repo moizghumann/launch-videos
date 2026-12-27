@@ -1,4 +1,5 @@
 import { blur, grid, large, sheet } from './film.js'
+import { pictureAt } from './picture.js'
 import { clamp } from './motion.js'
 
 // Draws every card and caption of a frame in a single call.
@@ -115,10 +116,7 @@ const rgb = value => (value.trim().match(/[\da-f]{2}/gi) ?? ['11', '10', '0f']).
 const cover = (own, frame) => (own > frame ? [frame / own, 1] : [1, own / frame])
 const contain = (own, frame) => (own > frame ? [1, own / frame] : [frame / own, 1])
 
-const bitmapOf = async response => {
-  if (!response.ok || !response.headers.get('content-type')?.startsWith('image/')) throw new Error(response.status)
-  return createImageBitmap(await response.blob(), { premultiplyAlpha: 'none' })
-}
+const bitmapAt = async (address, options) => createImageBitmap(await (await pictureAt(address, options)).blob(), { premultiplyAlpha: 'none' })
 
 // Start on the setting that suited this machine last time.
 function remembered() {
@@ -302,7 +300,7 @@ export class Scene {
     const { program } = this
     try {
       // Behind the cards in front of you, which are fetched at the usual priority.
-      const bitmap = await bitmapOf(await fetch(address, { priority: 'low' }))
+      const bitmap = await bitmapAt(address, { priority: 'low' })
       if (this.lost || program !== this.program) return
       use(bitmap)
       this.changed()
@@ -381,7 +379,7 @@ export class Scene {
     card.state = 'loading'
     this.loading++
     try {
-      const bitmap = await bitmapOf(await fetch(this.films[card.film].card(pool.size)))
+      const bitmap = await bitmapAt(this.films[card.film].card(pool.size))
       if (this.cards.get(card.film) === card && pool === this.pool) this.arrived.push({ card, bitmap })
       else bitmap.close?.()
     } catch {
@@ -437,7 +435,7 @@ export class Scene {
     try {
       const address = await large(this.films[film], pixels)
       if (!address) return
-      picture.bitmap = await bitmapOf(await fetch(address))
+      picture.bitmap = await bitmapAt(address)
       this.changed()
     } catch {
       setTimeout(() => { this.close = this.close.filter(other => other !== picture) }, 8000)
