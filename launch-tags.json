@@ -273,6 +273,7 @@
 "x-2049897250449391850": {"by": "company", "news": ["product"]},
 "x-2049445378399846720": {"by": "studio"},
 "x-2049157990604025896": {"by": "company", "news": ["product"]},
+"x-2048799663638171746": {"by": "person", "news": ["update"], "plays": ["enemy"]},
 "x-2048752260457378033": {"by": "company", "news": ["company"], "plays": ["first"]},
 "x-2047748402457547025": {"by": "person", "news": ["product"]},
 "x-2047733788046737839": {"by": "company", "news": ["product"], "cut": "cut"},

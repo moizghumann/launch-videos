@@ -5348,31 +5348,6 @@
     "classification": "reviewed"
   },
   {
-    "id": "yt-NcU-eQTlvj8",
-    "source": "youtube",
-    "sourceUrl": "https://www.youtube.com/watch?v=NcU-eQTlvj8",
-    "title": "Eight Sleep Pod 6",
-    "description": "Introducing Pod 6: A smaller Pod for bigger dreams | Eight Sleep",
-    "author": {
-      "name": "Eight Sleep",
-      "handle": "eight_sleep"
-    },
-    "posterUrl": "https://i.ytimg.com/vi/NcU-eQTlvj8/maxresdefault.jpg",
-    "duration": 128,
-    "width": 16,
-    "height": 9,
-    "brands": [],
-    "square": false,
-    "publishedAt": "2026-09-23T11:58:48.000Z",
-    "categories": [
-      "Hardware"
-    ],
-    "classification": "reviewed",
-    "launchPostUrl": "https://x.com/eightsleep/status/2102729393260855566",
-    "excludedFromCatalog": true,
-    "replacedBy": "x-2102729393260855566"
-  },
-  {
     "id": "x-2103161414919872628",
     "source": "x",
     "sourceUrl": "https://x.com/perplexity_ai/status/2103161414919872628",
@@ -5470,6 +5445,31 @@
     "square": false,
     "publishedAt": "2026-09-23T20:02:08.000Z",
     "classification": "reviewed"
+  },
+  {
+    "id": "yt-NcU-eQTlvj8",
+    "source": "youtube",
+    "sourceUrl": "https://www.youtube.com/watch?v=NcU-eQTlvj8",
+    "title": "Eight Sleep Pod 6",
+    "description": "Introducing Pod 6: A smaller Pod for bigger dreams | Eight Sleep",
+    "author": {
+      "name": "Eight Sleep",
+      "handle": "eight_sleep"
+    },
+    "posterUrl": "https://i.ytimg.com/vi/NcU-eQTlvj8/maxresdefault.jpg",
+    "duration": 128,
+    "width": 16,
+    "height": 9,
+    "brands": [],
+    "square": false,
+    "publishedAt": "2026-09-23T11:58:48.000Z",
+    "categories": [
+      "Hardware"
+    ],
+    "classification": "reviewed",
+    "launchPostUrl": "https://x.com/eightsleep/status/2102729393260855566",
+    "excludedFromCatalog": true,
+    "replacedBy": "x-2102729393260855566"
   },
   {
     "id": "x-2102729393260855566",
@@ -8722,80 +8722,6 @@
     "classification": "reviewed"
   },
   {
-    "id": "x-2066939366568804508",
-    "source": "x",
-    "sourceUrl": "https://x.com/framer/status/2066939366568804508",
-    "title": "Framer 3.0",
-    "description": "Introducing Framer 3.0 with Agents, Branching, Community, and an all-new design. See everything that’s new below.",
-    "categories": [
-      "Design",
-      "AI"
-    ],
-    "brands": [],
-    "author": {
-      "name": "Framer",
-      "handle": "framer",
-      "avatarUrl": "https://pbs.twimg.com/profile_images/2001241755329376257/sVbl4dmW_200x200.jpg"
-    },
-    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2066939268514426880/img/eREuteMWJmZVFHUZ.jpg",
-    "videoUrl": "https://video.twimg.com/amplify_video/2066939268514426880/vid/avc1/1280x720/y75bLn4hRZ9Jo4W3.mp4?tag=14",
-    "duration": 75,
-    "width": 1920,
-    "height": 1080,
-    "square": false,
-    "publishedAt": "2026-06-16T17:42:01.000Z",
-    "classification": "reviewed"
-  },
-  {
-    "id": "x-2065129866471551160",
-    "source": "x",
-    "sourceUrl": "https://x.com/ElevenLabs/status/2065129866471551160",
-    "title": "ElevenCreative Avatars",
-    "description": "Introducing Avatars in @ElevenCreative. \n\nThe best AI voices, now with a face. Create studio-grade talking videos from a script, a voice, and an avatar - all in one place.",
-    "categories": [
-      "AI"
-    ],
-    "brands": [],
-    "author": {
-      "name": "ElevenLabs",
-      "handle": "ElevenLabs",
-      "avatarUrl": "https://pbs.twimg.com/profile_images/2110017247381274625/UlZuSZjC_200x200.png"
-    },
-    "posterUrl": "https://pbs.twimg.com/ext_tw_video_thumb/2065129724221784064/pu/img/ZxmkzdfN7SUupEHy.jpg",
-    "videoUrl": "https://video.twimg.com/ext_tw_video/2065129724221784064/pu/vid/avc1/1280x720/O3rKOj0cKICgeTBR.mp4?tag=12",
-    "duration": 52,
-    "width": 1920,
-    "height": 1080,
-    "square": false,
-    "publishedAt": "2026-06-11T17:51:43.000Z",
-    "classification": "reviewed"
-  },
-  {
-    "id": "yt-7gZBxBTapDQ",
-    "source": "youtube",
-    "sourceUrl": "https://www.youtube.com/watch?v=7gZBxBTapDQ",
-    "title": "Linear Diffs",
-    "description": "Introducing Linear Diffs",
-    "author": {
-      "name": "Linear",
-      "handle": "linear"
-    },
-    "posterUrl": "https://i.ytimg.com/vi/7gZBxBTapDQ/maxresdefault.jpg",
-    "duration": 52,
-    "width": 16,
-    "height": 9,
-    "brands": [],
-    "square": false,
-    "publishedAt": "2026-05-28T17:19:00.000Z",
-    "categories": [
-      "Developer"
-    ],
-    "classification": "reviewed",
-    "launchPostUrl": "https://x.com/linear/status/2060048202796040655",
-    "excludedFromCatalog": true,
-    "replacedBy": "x-2060048202796040655"
-  },
-  {
     "id": "x-2070151536257503519",
     "source": "x",
     "sourceUrl": "https://x.com/shcallaway/status/2070151536257503519",
@@ -8996,6 +8922,31 @@
     "classification": "reviewed"
   },
   {
+    "id": "x-2066939366568804508",
+    "source": "x",
+    "sourceUrl": "https://x.com/framer/status/2066939366568804508",
+    "title": "Framer 3.0",
+    "description": "Introducing Framer 3.0 with Agents, Branching, Community, and an all-new design. See everything that’s new below.",
+    "categories": [
+      "Design",
+      "AI"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Framer",
+      "handle": "framer",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/2001241755329376257/sVbl4dmW_200x200.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2066939268514426880/img/eREuteMWJmZVFHUZ.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2066939268514426880/vid/avc1/1280x720/y75bLn4hRZ9Jo4W3.mp4?tag=14",
+    "duration": 75,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-06-16T17:42:01.000Z",
+    "classification": "reviewed"
+  },
+  {
     "id": "yt-6aioEoCdBJw",
     "source": "youtube",
     "sourceUrl": "https://www.youtube.com/watch?v=6aioEoCdBJw",
@@ -9099,6 +9050,30 @@
     "publishedAt": "2026-06-11T18:44:22.000Z",
     "classification": "reviewed",
     "excludedFromCatalog": true
+  },
+  {
+    "id": "x-2065129866471551160",
+    "source": "x",
+    "sourceUrl": "https://x.com/ElevenLabs/status/2065129866471551160",
+    "title": "ElevenCreative Avatars",
+    "description": "Introducing Avatars in @ElevenCreative. \n\nThe best AI voices, now with a face. Create studio-grade talking videos from a script, a voice, and an avatar - all in one place.",
+    "categories": [
+      "AI"
+    ],
+    "brands": [],
+    "author": {
+      "name": "ElevenLabs",
+      "handle": "ElevenLabs",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/2110017247381274625/UlZuSZjC_200x200.png"
+    },
+    "posterUrl": "https://pbs.twimg.com/ext_tw_video_thumb/2065129724221784064/pu/img/ZxmkzdfN7SUupEHy.jpg",
+    "videoUrl": "https://video.twimg.com/ext_tw_video/2065129724221784064/pu/vid/avc1/1280x720/O3rKOj0cKICgeTBR.mp4?tag=12",
+    "duration": 52,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-06-11T17:51:43.000Z",
+    "classification": "reviewed"
   },
   {
     "id": "yt-WbD89DyeuvM",
@@ -9474,6 +9449,31 @@
     "publishedAt": "2026-05-28T17:24:47.000Z",
     "classification": "reviewed",
     "excludedFromCatalog": true
+  },
+  {
+    "id": "yt-7gZBxBTapDQ",
+    "source": "youtube",
+    "sourceUrl": "https://www.youtube.com/watch?v=7gZBxBTapDQ",
+    "title": "Linear Diffs",
+    "description": "Introducing Linear Diffs",
+    "author": {
+      "name": "Linear",
+      "handle": "linear"
+    },
+    "posterUrl": "https://i.ytimg.com/vi/7gZBxBTapDQ/maxresdefault.jpg",
+    "duration": 52,
+    "width": 16,
+    "height": 9,
+    "brands": [],
+    "square": false,
+    "publishedAt": "2026-05-28T17:19:00.000Z",
+    "categories": [
+      "Developer"
+    ],
+    "classification": "reviewed",
+    "launchPostUrl": "https://x.com/linear/status/2060048202796040655",
+    "excludedFromCatalog": true,
+    "replacedBy": "x-2060048202796040655"
   },
   {
     "id": "x-2060048202796040655",
@@ -10254,6 +10254,32 @@
     "classification": "reviewed"
   },
   {
+    "id": "x-2048799663638171746",
+    "source": "x",
+    "sourceUrl": "https://x.com/greynguyen/status/2048799663638171746",
+    "title": "Bevel 3.0",
+    "description": "Introducing Bevel 3.0\n\nYour health data is scattered across a dozen apps that don't talk to each other. Bevel brings them all together: your biometrics, medical records, and life context. Bevel helps you make sense of it all.\n\nIt's like having a 24/7 health coach and data analyst in your pocket, working around the clock to help you reach your goals.\n\nCheck the videos in the thread below to see a breakdown of all the features. \n\nNow available in the App Store.",
+    "categories": [
+      "Consumer",
+      "AI",
+      "iOS"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Bevel",
+      "handle": "greynguyen",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1679607108482859011/TsCN-VkF_200x200.jpg"
+    },
+    "posterUrl": "/posters/x-2048799663638171746.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2048799593001857025/vid/avc1/2560x1440/W49NgGoQHKpRMyhK.mp4?tag=21",
+    "duration": 80,
+    "width": 2560,
+    "height": 1440,
+    "square": false,
+    "publishedAt": "2026-04-27T16:21:19.000Z",
+    "classification": "reviewed"
+  },
+  {
     "id": "x-2048752260457378033",
     "source": "x",
     "sourceUrl": "https://x.com/Markets_xyz/status/2048752260457378033",
@@ -10859,32 +10885,6 @@
     "launchPostUrl": "https://x.com/secureframe/status/2031354383552680303"
   },
   {
-    "id": "yt-8tbyVaWkYfY",
-    "source": "youtube",
-    "sourceUrl": "https://www.youtube.com/watch?v=8tbyVaWkYfY",
-    "title": "Omma by Spline",
-    "description": "Introducing Omma - 3D, Apps, and Websites  - By Spline",
-    "author": {
-      "name": "Spline",
-      "handle": "splinetool"
-    },
-    "posterUrl": "https://i.ytimg.com/vi/8tbyVaWkYfY/maxresdefault.jpg",
-    "duration": 39,
-    "width": 16,
-    "height": 9,
-    "brands": [],
-    "square": false,
-    "publishedAt": "2026-03-24T18:56:10.000Z",
-    "categories": [
-      "Design",
-      "AI"
-    ],
-    "classification": "reviewed",
-    "launchPostUrl": "https://x.com/splinetool/status/2036517448112021863",
-    "excludedFromCatalog": true,
-    "replacedBy": "x-2036517448112021863"
-  },
-  {
     "id": "x-2036825558084878467",
     "source": "x",
     "sourceUrl": "https://x.com/linear/status/2036825558084878467",
@@ -10910,6 +10910,32 @@
     "publishedAt": "2026-03-25T15:20:30.000Z",
     "classification": "reviewed",
     "excludedFromCatalog": true
+  },
+  {
+    "id": "yt-8tbyVaWkYfY",
+    "source": "youtube",
+    "sourceUrl": "https://www.youtube.com/watch?v=8tbyVaWkYfY",
+    "title": "Omma by Spline",
+    "description": "Introducing Omma - 3D, Apps, and Websites  - By Spline",
+    "author": {
+      "name": "Spline",
+      "handle": "splinetool"
+    },
+    "posterUrl": "https://i.ytimg.com/vi/8tbyVaWkYfY/maxresdefault.jpg",
+    "duration": 39,
+    "width": 16,
+    "height": 9,
+    "brands": [],
+    "square": false,
+    "publishedAt": "2026-03-24T18:56:10.000Z",
+    "categories": [
+      "Design",
+      "AI"
+    ],
+    "classification": "reviewed",
+    "launchPostUrl": "https://x.com/splinetool/status/2036517448112021863",
+    "excludedFromCatalog": true,
+    "replacedBy": "x-2036517448112021863"
   },
   {
     "id": "x-2036517448112021863",
@@ -12076,54 +12102,6 @@
     "excludedFromCatalog": true
   },
   {
-    "id": "yt-8Njlv_LwlQM",
-    "source": "youtube",
-    "sourceUrl": "https://www.youtube.com/watch?v=8Njlv_LwlQM",
-    "title": "Linear Dashboards",
-    "description": "Introducing Dashboards in Linear",
-    "author": {
-      "name": "Linear",
-      "handle": "linear"
-    },
-    "posterUrl": "https://i.ytimg.com/vi/8Njlv_LwlQM/maxresdefault.jpg",
-    "duration": 44,
-    "width": 16,
-    "height": 9,
-    "brands": [],
-    "square": false,
-    "publishedAt": "2025-07-24T15:13:07.000Z",
-    "categories": [
-      "Productivity"
-    ],
-    "classification": "reviewed",
-    "launchPostUrl": "https://x.com/linear/status/1948401060692779228",
-    "excludedFromCatalog": true,
-    "replacedBy": "x-1948401060692779228"
-  },
-  {
-    "id": "yt-IV6G0I_VBCk",
-    "source": "youtube",
-    "sourceUrl": "https://www.youtube.com/watch?v=IV6G0I_VBCk",
-    "title": "EP–40 Riddim",
-    "description": "introducing EP–40 riddim n'  EP–2350 ting",
-    "author": {
-      "name": "teenage engineering",
-      "handle": "teenageengineering"
-    },
-    "posterUrl": "https://i.ytimg.com/vi/IV6G0I_VBCk/maxresdefault.jpg",
-    "duration": 93,
-    "width": 16,
-    "height": 9,
-    "brands": [],
-    "square": false,
-    "publishedAt": "2025-11-04T00:00:00.000Z",
-    "categories": [
-      "Hardware"
-    ],
-    "classification": "reviewed",
-    "excludedFromCatalog": true
-  },
-  {
     "id": "x-2001324002791616974",
     "source": "x",
     "sourceUrl": "https://x.com/figma/status/2001324002791616974",
@@ -12359,6 +12337,29 @@
     "classification": "reviewed"
   },
   {
+    "id": "yt-IV6G0I_VBCk",
+    "source": "youtube",
+    "sourceUrl": "https://www.youtube.com/watch?v=IV6G0I_VBCk",
+    "title": "EP–40 Riddim",
+    "description": "introducing EP–40 riddim n'  EP–2350 ting",
+    "author": {
+      "name": "teenage engineering",
+      "handle": "teenageengineering"
+    },
+    "posterUrl": "https://i.ytimg.com/vi/IV6G0I_VBCk/maxresdefault.jpg",
+    "duration": 93,
+    "width": 16,
+    "height": 9,
+    "brands": [],
+    "square": false,
+    "publishedAt": "2025-11-04T00:00:00.000Z",
+    "categories": [
+      "Hardware"
+    ],
+    "classification": "reviewed",
+    "excludedFromCatalog": true
+  },
+  {
     "id": "x-1983661036533379486",
     "source": "x",
     "sourceUrl": "https://x.com/OpenAI/status/1983661036533379486",
@@ -12483,6 +12484,31 @@
     "square": false,
     "publishedAt": "2025-09-08T16:41:42.000Z",
     "classification": "reviewed"
+  },
+  {
+    "id": "yt-8Njlv_LwlQM",
+    "source": "youtube",
+    "sourceUrl": "https://www.youtube.com/watch?v=8Njlv_LwlQM",
+    "title": "Linear Dashboards",
+    "description": "Introducing Dashboards in Linear",
+    "author": {
+      "name": "Linear",
+      "handle": "linear"
+    },
+    "posterUrl": "https://i.ytimg.com/vi/8Njlv_LwlQM/maxresdefault.jpg",
+    "duration": 44,
+    "width": 16,
+    "height": 9,
+    "brands": [],
+    "square": false,
+    "publishedAt": "2025-07-24T15:13:07.000Z",
+    "categories": [
+      "Productivity"
+    ],
+    "classification": "reviewed",
+    "launchPostUrl": "https://x.com/linear/status/1948401060692779228",
+    "excludedFromCatalog": true,
+    "replacedBy": "x-1948401060692779228"
   },
   {
     "id": "x-1948401060692779228",
@@ -12634,32 +12660,6 @@
     "classification": "reviewed"
   },
   {
-    "id": "yt-LJQsAOon6og",
-    "source": "youtube",
-    "sourceUrl": "https://www.youtube.com/watch?v=LJQsAOon6og",
-    "title": "Arc on Windows",
-    "description": "Arc on Windows. Download now.",
-    "author": {
-      "name": "The Browser Company",
-      "handle": "thebrowsercompany"
-    },
-    "posterUrl": "https://i.ytimg.com/vi/LJQsAOon6og/maxresdefault.jpg",
-    "duration": 37,
-    "width": 16,
-    "height": 9,
-    "brands": [],
-    "square": false,
-    "publishedAt": "2024-04-30T14:06:41.000Z",
-    "categories": [
-      "Consumer",
-      "Productivity"
-    ],
-    "classification": "reviewed",
-    "launchPostUrl": "https://x.com/browsercompany/status/1785309803201405116",
-    "excludedFromCatalog": true,
-    "replacedBy": "x-1785309803201405116"
-  },
-  {
     "id": "x-1855958679385960840",
     "source": "x",
     "sourceUrl": "https://x.com/family/status/1855958679385960840",
@@ -12733,6 +12733,32 @@
     "square": false,
     "publishedAt": "2024-06-10T14:08:35.000Z",
     "classification": "reviewed"
+  },
+  {
+    "id": "yt-LJQsAOon6og",
+    "source": "youtube",
+    "sourceUrl": "https://www.youtube.com/watch?v=LJQsAOon6og",
+    "title": "Arc on Windows",
+    "description": "Arc on Windows. Download now.",
+    "author": {
+      "name": "The Browser Company",
+      "handle": "thebrowsercompany"
+    },
+    "posterUrl": "https://i.ytimg.com/vi/LJQsAOon6og/maxresdefault.jpg",
+    "duration": 37,
+    "width": 16,
+    "height": 9,
+    "brands": [],
+    "square": false,
+    "publishedAt": "2024-04-30T14:06:41.000Z",
+    "categories": [
+      "Consumer",
+      "Productivity"
+    ],
+    "classification": "reviewed",
+    "launchPostUrl": "https://x.com/browsercompany/status/1785309803201405116",
+    "excludedFromCatalog": true,
+    "replacedBy": "x-1785309803201405116"
   },
   {
     "id": "x-1785309803201405116",
