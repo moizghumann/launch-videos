@@ -91,6 +91,8 @@ export async function loadCatalog() {
 // Only for films someone has said yes to. Anything found automatically goes to suggest() in films.mjs,
 // which puts it on the review page. scripts/approval.test.mjs checks who uses this.
 export async function addApproved(entries) {
+  const other = entries.find(item => item.source !== 'x')
+  if (other) throw new Error(`${other.title} isn’t from X. Every film shown plays from its launch post there.`)
   const existing = await loadCatalog()
   const index = new Map(existing.map(video => [video.id, video]))
   const posters = new Set(existing.map(video => video.posterUrl))

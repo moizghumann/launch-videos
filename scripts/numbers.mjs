@@ -77,7 +77,7 @@ async function watch(id) {
   return counts
 }
 
-async function look({ id, linked }, by, hn) {
+async function look({ id, linked }, by, { hn, open } = {}) {
   const tweet = await read(id)
   if (by === 'studio' || by === 'backer' || !tweet.views) return received(tweet)
   const { thread } = await ask('2/thread/' + id)
@@ -91,7 +91,7 @@ async function look({ id, linked }, by, hn) {
     if (!cursor || found.size === before) break
   }
   const video = tweet.media?.videos?.[0]
-  return { ...launchOf(tweet, thread ?? [], [...found.values()], hn), ...(linked && { open: openingOf(tweet.text), ...(video && { seconds: Math.round(video.duration) }) }) }
+  return { ...launchOf(tweet, thread ?? [], [...found.values()], hn), ...((linked || open) && { open: openingOf(tweet.text) }), ...(linked && video && { seconds: Math.round(video.duration) }) }
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
@@ -107,7 +107,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   // Three at a time: the service is free and shared.
   await Promise.all(Array.from({ length: 3 }, async () => {
     for (let video; (video = waiting.shift());) {
-      try { numbers.posts[video.id] = postOf(video) ? await look(postOf(video), tags[video.id].by, numbers.posts[video.id]?.hn) : await watch(video.id.slice(3)) } catch (error) {
+      try { numbers.posts[video.id] = postOf(video) ? await look(postOf(video), tags[video.id].by, numbers.posts[video.id]) : await watch(video.id.slice(3)) } catch (error) {
         failed++
         console.warn(video.title, error.message)
       }

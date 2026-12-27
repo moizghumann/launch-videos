@@ -4,7 +4,6 @@ import { normalize, loadCatalog } from './catalog.mjs'
 import { fill, suggest } from './films.mjs'
 import { classifyBatch } from './classifier.mjs'
 import { syncMedia } from './media-sync.mjs'
-import { syncYouTube } from './youtube.mjs'
 import { syncCreatorSources } from './creator-sources.mjs'
 import { archiveStaged } from './archive-staged.mjs'
 import { open, unlink, readFile, writeFile, rename } from 'node:fs/promises'
@@ -38,7 +37,6 @@ try {
   if (process.env.CATALOG_DISCOVERY_PAUSED === '1' && !process.argv.includes('--discover')) {
     console.log('Catalog discovery paused; syncing existing playback sources only.')
   } else {
-    await syncYouTube().catch(error => console.error('YouTube sync deferred:', error.message))
     console.log('Free-credit usage before sync:', await budget())
     const backfill = process.argv.includes('--backfill')
     const since = new Date(Date.now()-(backfill ? 90 : 7)*86400000).toISOString().slice(0,10)

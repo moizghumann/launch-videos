@@ -4,36 +4,26 @@ const FRAME = 16 / 9
 const STAY = 350 // How long you've been with a film, in ms, before its player loads.
 const NARROWEST = 250 // X's player gets no narrower than this, in px.
 
-// Not for people who've asked for less movement or to use less data.
-const startsAlone = () => !matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData
-
 // Plays the film in the middle of the stage. The drawn picture stays underneath the whole time,
 // so swapping it for the film, and back, never flashes.
 //
-// Films start on their own once you've come to them. Browsers only allow that without sound, so one tap turns it on,
-// and it stays on for the films you go to next. X's player can't be started from out here at all: it only starts from
-// a tap inside it. So it gets ready on its own, and its play button is the only one there is.
+// A phone only starts a film with sound from a tap inside the page that plays it. So X's and YouTube's players
+// get ready on their own, and their play button is the only one there is. Ours is for films we play ourselves.
 export class Player {
   shot = one('[data-shot]')
   pan = one('[data-pan]')
   screen = one('[data-screen]')
   button = one('[data-play]')
   label = one('[data-play-label]')
-  sound = one('[data-sound]')
   film = null
   media = null
   home = { x: 0, y: 0 } // How far the box around the player is scrolled when nothing is swiping.
   held = false // A swipe that began on the player needs it to stay until the swipe is over.
-  loud = false // Whether you've asked for sound.
 
   constructor() {
     this.button.addEventListener('click', event => {
       event.stopPropagation()
       this.press()
-    })
-    this.sound.addEventListener('click', event => {
-      event.stopPropagation()
-      this.hear()
     })
     for (const sign of ['pointerenter', 'pointerdown']) this.shot.addEventListener(sign, () => this.start())
     // X says when its player has been drawn, by its height.
@@ -44,7 +34,7 @@ export class Player {
     })
   }
 
-  load(film, alone = startsAlone()) {
+  load(film) {
     if (this.film === film) return
     this.unload()
     this.film = film
@@ -56,10 +46,7 @@ export class Player {
     this.shot.classList.add('has-film')
     this.shot.classList.toggle('is-embed', embed)
     this.label.textContent = 'Play ' + film.name
-    if (!embed) {
-      if (alone) this.play(this.loud)
-      return
-    }
+    if (!embed) return
     this.button.setAttribute('aria-busy', 'true')
     this.label.textContent = 'Loading ' + film.name
     // Its scripts are heavy enough to be felt, so they wait until you've stayed a moment.
@@ -79,7 +66,7 @@ export class Player {
     frame.title = film.name
     frame.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture'
     frame.referrerPolicy = 'strict-origin-when-cross-origin'
-    frame.src = film.play.url + (film.source === 'x' ? '&theme=dark' : startsAlone() ? '&autoplay=1&mute=1' : '')
+    frame.src = film.play.url + (film.source === 'x' ? '&theme=dark' : '')
     if (film.source !== 'x') frame.onload = () => this.ready()
     this.media = frame
     this.centre()
@@ -95,58 +82,25 @@ export class Player {
   // A click on the picture, which is only ours to answer while no player covers it.
   press() {
     const { film } = this
-    if (this.shot.classList.contains('is-silent')) return this.hear()
     if (!film || this.button.hasAttribute('aria-busy') || this.shot.classList.contains('is-ready')) return
     if (film.play.type === 'embed') {
       window.open(film.url, '_blank', 'noopener')
       return
     }
-    this.play(true)
-  }
-
-  // Plays a film ourselves. It's always the same element, because a phone remembers which one you've allowed sound.
-  play(loud) {
-    const { film } = this
-    const video = (this.video ??= this.element())
-    this.media = video
-    this.shot.classList.add('is-open')
-    this.shot.classList.toggle('is-silent', !loud)
-    this.button.setAttribute('aria-busy', 'true')
-    Object.assign(video, { muted: !loud, controls: loud, src: film.play.url })
-    video.setAttribute('aria-label', film.name)
-    this.screen.append(video)
-    video.play().catch(({ name }) => {
-      if (name !== 'NotAllowedError' || this.film !== film) return
-      if (loud) return this.play(false)
-      // Not even without sound, as when a phone is saving power. Then it's up to the button.
-      this.unload()
-      this.load(film, false)
-    })
-  }
-
-  element() {
     const video = document.createElement('video')
-    video.playsInline = true
-    video.onplaying = () => this.media === video && this.ready()
-    video.onvolumechange = () => { if (this.media === video && !this.shot.classList.contains('is-silent')) this.loud = !video.muted }
+    Object.assign(video, { controls: true, playsInline: true, autoplay: true, src: film.play.url })
+    video.setAttribute('aria-label', film.name)
+    video.onplaying = () => this.ready()
     video.onerror = () => {
-      const { film } = this
       if (this.media !== video) return
       this.unload()
-      this.load(film, false)
+      this.load(film)
       toast('This film didn’t load. Try again, or watch it at its source.', 4000)
     }
-    return video
-  }
-
-  // Turns the sound on, and brings the controls with it.
-  hear() {
-    const { video } = this
-    this.loud = true
-    this.shot.classList.remove('is-silent')
-    Object.assign(video, { muted: false, controls: true })
-    video.play().catch(() => {})
-    video.focus({ preventScroll: true })
+    this.media = video
+    this.button.setAttribute('aria-busy', 'true')
+    this.shot.classList.add('is-open')
+    this.screen.append(video)
   }
 
   // Puts the box around the player back in its middle, ready for the next swipe.
@@ -200,7 +154,7 @@ export class Player {
     this.film = this.media = null
     this.screen.replaceChildren()
     this.button.removeAttribute('aria-busy')
-    this.shot.classList.remove('has-film', 'is-embed', 'is-ready', 'is-open', 'is-silent', 'is-gone')
+    this.shot.classList.remove('has-film', 'is-embed', 'is-ready', 'is-open', 'is-gone')
     if (root.dataset.scene) this.shot.style.transform = this.shot.style.opacity = ''
   }
 }

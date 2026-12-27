@@ -21,9 +21,14 @@ test('only approvals add films to the catalog', async () => {
   assert.deepEqual(writers.sort(), WRITE)
 })
 
-test('finds wait for review, once each', () => {
-  const film = (id, posterUrl = id) => ({ id, posterUrl, videoUrl: 'v-' + id })
+test('every film shown is from X', async () => {
+  const videos = JSON.parse(await readFile(new URL('../live-videos.json', import.meta.url), 'utf8'))
+  assert.deepEqual(videos.filter(video => !video.excludedFromCatalog && video.source !== 'x').map(video => video.title), [])
+})
+
+test('finds wait for review, once each, and only from X', () => {
+  const film = (id, posterUrl = id) => ({ id, source: 'x', posterUrl, videoUrl: 'v-' + id })
   const queue = [{ status: 'dropped', record: film('dropped') }, { status: 'pending', record: film('waiting') }]
-  const next = withFinds(queue, [film('shown')], ['dropped', 'waiting', 'shown', 'new', 'new'].map(id => film(id)).concat(film('again', 'shown')), 'sync')
+  const next = withFinds(queue, [film('shown')], ['dropped', 'waiting', 'shown', 'new', 'new'].map(id => film(id)).concat(film('again', 'shown'), { ...film('tube'), source: 'youtube' }), 'sync')
   assert.deepEqual(next.map(item => [item.record.id, item.status]), [['dropped', 'dropped'], ['waiting', 'pending'], ['new', 'found']])
 })

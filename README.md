@@ -11,11 +11,11 @@ npm run build
 
 ## Live catalog
 
-`live-videos.json` is the normalized catalog, sorted newest first. It shows 341 launch films (311 from X, 19 from YouTube and 11 hosted by the startups themselves), including 116 of the 118 on recent.design/launch-videos as of 26 December 2026. The other two were removed by their owners. Another 145 records, such as feature updates, talking heads, demos and films with no public numbers, stay stored with `excludedFromCatalog: true` and are hidden. Remove that field to show one again. The earlier prototype records in `videos.json` remain available by their original routes.
+`live-videos.json` is the normalized catalog, sorted newest first. It shows 336 launch films. **Every one plays from a post on X**, and `scripts/approval.test.mjs` fails if a film from anywhere else is shown. A copy that used to play from YouTube or a startup's own site has `replacedBy` with the id of the one from X, and its old address opens that one. Another 174 records, such as feature updates, talking heads, demos, those copies, films with no public numbers and films with no launch post on X that other sites may show, stay stored with `excludedFromCatalog: true` and are hidden. Remove that field to show one again. The earlier prototype records in `videos.json` remain available by their original routes.
 
 Each live record contains its original source URL, author, date, description, categories and thumbnail. Every film in the catalog plays on its detail page: from the creator's own file in the browser's video player when there is one, otherwise in X's video-only player or YouTube's player. `scripts/playback-source.mjs` makes that choice, and a record with no way to play is left out. Players fill a responsive frame that follows the film's shape; X shows tall films inside a square. The X player address (`platform.twitter.com/embed/Tweet.html`) is where X's own video link redirects, not a documented API, so it could change.
 
-Films played directly and films on YouTube start on their own once you open them or swipe to them. Browsers only allow that without sound, so they start silent and one tap turns it on; for files played directly it then stays on for the next ones. Nothing starts on its own for people who've asked for less movement or to save data, and a phone in low power mode shows the play button instead. X's player can't be started from outside: its address takes no autoplay option and it listens to no messages. So films from X get ready after a moment and take one tap, on X's own play button. Swipes over those players still move between films: the player sits still inside a box that scrolls, and the browser gives taps to the player and scrolling to the box (`swipes` in `app/stage.js`).
+One tap plays any film. Phones only start a film with sound from a tap inside the page that plays it, so X's and YouTube's players load once you've stayed a moment and their own play button is the only one shown; ours is for files played directly. X's player can't be started from outside: its address takes no autoplay option and it listens to no messages, so a film from X never starts on its own. Swipes over those players still move between films: the player sits still inside a box that scrolls, and the browser gives taps to the player and scrolling to the box (`swipes` in `app/stage.js`).
 
 ## How it stays fast
 
@@ -36,11 +36,11 @@ npm run numbers -- x-123     # Or only some
 
 - `launch-numbers.json` holds the public numbers and the day they were checked. They come from X through api.fxtwitter.com, which is free and needs no key. The command only reads the catalog, so it can't add a film.
 - `launch-tags.json` says who posted each film, what the news was and which plays the post used. **A new film from X needs an entry here**, or it shows no numbers.
-- Many films come from the maker's portfolio, YouTube or a startup's own site instead of the launch itself. When the launch post on X is known, put its address in the film's `launchPostUrl` in `live-videos.json`. The film keeps its player and its address, and gets that post's numbers. Compare the two films first: posts of the same length are often something else. If the post has a different cut, add `"cut": "cut"` to the tag, or `"cut": "other"` if it's another film altogether. The page then says so.
+- Many films come from the maker's portfolio instead of the launch itself. When the launch post on X is known, put its address in the film's `launchPostUrl` in `live-videos.json`. The film keeps its player and its address, and gets that post's numbers. Compare the two films first: posts of the same length are often something else. If the post has a different cut, add `"cut": "cut"` to the tag, or `"cut": "other"` if it's another film altogether. The page then says so.
 - When the launch post can't be found, use `"by": "studio"` for the maker's own post, or `"by": "backer"` for an investor's, such as Y Combinator's. Those numbers are shown with whose they are, and never count in the filters, the patterns or what's usual.
 - `launches.json` is built from both and only loads when someone opens a film's breakdown.
 
-Followers are counted on the day of the check, not launch day. X shows no view counts for posts from before the end of 2022, so those show likes. A film that's only on YouTube shows its views there; YouTube sometimes refuses to answer, and then the film keeps the numbers it had. A film nobody posted in public has no numbers.
+Followers are counted on the day of the check, not launch day. X shows no view counts for posts from before the end of 2022, so those show likes. A film nobody posted in public has no numbers.
 
 ## Free ingestion
 
@@ -79,7 +79,7 @@ npm run films -- show x-123 x-456  # Put specific finds on the review page
 
 The search looks for launches that went big: at least a million views, or 300,000 from a small account. It also checks the startups and founders in `launch-accounts.json` and the founder profiles linked from YC's public company pages (cached in the ignored `.founders.json`), where 150,000 views is enough. It skips large established accounts, sports, entertainment, politics, tokens and tutorials. Views can be bought, so a very low like rate counts against a film and is shown during review. X sometimes drops a group of searches without an error; those are asked again up to three times.
 
-**Nothing joins the catalog without approval.** Everything found automatically, by this search, the 12-hour sync or the YouTube feeds, waits in the ignored `.review-queue.json`. `scripts/approval.test.mjs` fails if any other script starts writing to the catalog. The search uses the free Apify credit (`APIFY_TOKEN`) with the same spending cap as the sync.
+**Nothing joins the catalog without approval.** Everything found automatically, by this search or the 12-hour sync, waits in the ignored `.review-queue.json`, and only posts on X are taken. `scripts/approval.test.mjs` fails if any other script starts writing to the catalog. The search uses the free Apify credit (`APIFY_TOKEN`) with the same spending cap as the sync.
 
 With `npm run dev` running, open `/review` to watch up to 20 finds and keep (K), drop (D) or undo (U) each one. The Founder-led box (F) sets that category. It is pre-ticked when the Mac's own face detection sees someone close up in at least 3 of 10 sampled frames, which is only a hint: actors count too. Kept films join the catalog. The review page exists only on the local server.
 
@@ -97,7 +97,7 @@ This source provides native in-page playback. The source plays in the existing n
 
 ## Startup launch films
 
-`npm run startups` finds launch films that startups host on their own sites. It reads the YC directory, Launch HN and, when `APIFY_TOKEN` is set, X posts with high views for their follower count. Films are checked in Chrome and queued in the ignored `.startup-queue.json`; nothing is added automatically.
+`npm run startups` finds launch films that startups host on their own sites. They can't be shown from there any more, so use it to find a launch and then look for its post on X. It reads the YC directory, Launch HN and, when `APIFY_TOKEN` is set, X posts with high views for their follower count. Films are checked in Chrome and queued in the ignored `.startup-queue.json`; nothing is added automatically.
 
 ```sh
 npm run startups                    # Find new films
@@ -111,7 +111,7 @@ Films stream from the startup's site and are not copied, so a film stops working
 
 While playback coverage is being resolved, the local schedule has `CATALOG_DISCOVERY_PAUSED=1` in `.env.local`. The sync continues processing existing media and creator source matches. Explicit `npm run sync -- --discover` resumes discovery for a single run. Discovery screens for genuine launches and rejects feature demos, roundups, routine updates and integration announcements. Sixteen previously collected non-launch or supplemental demonstration entries are excluded from catalog browsing while their original records remain stored.
 
-The scheduled sync also polls the public YouTube Atom feeds for 25 verified product and technology channels, including OpenAI, Figma, Anthropic, Framer, Linear, Notion, Raycast, ElevenLabs, and Google DeepMind. Set `YOUTUBE_CHANNEL_IDS` to a comma-separated list of official channel IDs in `.env.local` to customize the feed. `npm run youtube:sync` runs discovery independently. YouTube records retain source attribution and play in YouTube's player. Atom feeds omit video duration, so this field is left blank. Feed failures leave the catalog intact. The expanded feed scan returned 27 launch records, adding 22 to the catalog without paid API usage.
+The scheduled sync no longer asks YouTube, because every film shown plays from X. `scripts/youtube.mjs` can still read the public YouTube Atom feeds for 25 verified product and technology channels, including OpenAI, Figma, Anthropic, Framer, Linear, Notion, Raycast, ElevenLabs, and Google DeepMind. Set `YOUTUBE_CHANNEL_IDS` to a comma-separated list of official channel IDs in `.env.local` to customize the feed. `npm run youtube:sync` only says how many it found. Atom feeds omit video duration, so this field is left blank. Feed failures leave the catalog intact. The expanded feed scan returned 27 launch records, adding 22 to the catalog without paid API usage.
 
 ## Native media automation
 

@@ -325,8 +325,6 @@ mark { background: rgb(228 57 16 / .42); color: inherit; border-radius: 2px }
 .stage__play[aria-busy] svg { opacity: 0 }
 .stage__play[aria-busy]::after { opacity: 1; animation: wait .9s linear infinite }
 @keyframes wait { to { rotate: 1turn } }
-.stage__sound { place-self: end center; display: flex; align-items: center; gap: 8px; height: 40px; margin-bottom: 14px; padding: 0 16px 0 12px; border-radius: 20px; font-size: 14px; font-weight: 500; opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity .3s, visibility .3s, transform .34s var(--out) }
-.is-silent.is-ready .stage__sound { opacity: 1; visibility: visible; transform: none }
 @media (hover: hover) { .has-film:hover .stage__play { transform: scale(1.06) } }
 .stage__words {
   position: absolute;

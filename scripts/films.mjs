@@ -195,13 +195,13 @@ export async function discover({ weeks = 3, profiles = true } = {}) {
   console.log({ searches: viral.length + followed.length, posts: rows.length, launches: fresh.length, founderLed: fresh.filter(film => film.closeUps >= 0.3).length })
 }
 
-// The queue with these finds at the end, minus those that were already found, kept or dropped.
+// The queue with these finds at the end, minus those that were already found, kept or dropped, or aren't from X.
 export function withFinds(queue, catalog, records, kind) {
   const ids = new Set([...queue.map(film => film.record.id), ...catalog.map(video => video.id)])
   const posters = new Set([...queue.map(film => film.record.posterUrl), ...catalog.map(video => video.posterUrl)])
   const fresh = []
   for (const record of records) {
-    if (ids.has(record.id) || posters.has(record.posterUrl)) continue
+    if (record.source !== 'x' || ids.has(record.id) || posters.has(record.posterUrl)) continue
     ids.add(record.id)
     posters.add(record.posterUrl)
     fresh.push({ previewUrl: record.videoUrl ?? null, score: 0, status: 'found', kind, record })

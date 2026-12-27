@@ -26,7 +26,7 @@ test('the live catalog contains real, uniquely sourced launch records',async()=>
     assert(/^x-\d+$/.test(v.id))
     assert(v.title&&v.description&&v.author.handle&&v.duration>0)
     assert(v.sourceUrl.endsWith('/status/'+v.id.slice(2)))
-    assert(new URL(v.posterUrl).hostname==='pbs.twimg.com')
+    assert(v.posterUrl==='/posters/'+v.id+'.jpg'||new URL(v.posterUrl).hostname==='pbs.twimg.com')
     assert(/^video(-cf)?\.twimg\.com$/.test(new URL(v.videoUrl).hostname))
     assert(v.categories.length&&v.categories.every(tag=>categories.includes(tag)))
   }

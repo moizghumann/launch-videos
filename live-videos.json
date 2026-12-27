@@ -247,6 +247,31 @@
     "classification": "reviewed"
   },
   {
+    "id": "x-2135014448427565210",
+    "source": "x",
+    "sourceUrl": "https://x.com/OpenAI/status/2135014448427565210",
+    "title": "Introducing OpenAI Voyager",
+    "description": "We are extending the frontier of AI beyond our lab with a new program, OpenAI Voyager, giving companies and researchers access to the next major leaps in AI capabilities to solve longstanding problems and achieve previously impossible results.\n\nThe first model in this program is GPT-Ada. In early testing, it has already been transformative in areas including:\n- Chip design\n- Kernel optimization\n- Software engineering\n- Animation and game development\n- Physical engineering\n- Forecasting and quantitative research\n- Cosmology\n- Particle physics\n…and more.\n\nTo help partners achieve breakthroughs on their most important projects, we’ll give them access to emerging AI capabilities and work alongside them to develop entirely new ones. We’re excited to explore it in many real-world applications.\n\nWe named GPT-Ada after Ada Lovelace, the 19th-century mathematician who imagined that a machine designed to do arithmetic could one day compose music. Her spirit of discovery embodies what we aim to accelerate with this model.\n\nVoyager builds on the principle of iterative deployment. As our research advances, we'll continue to bring new models and capabilities to Voyager partners. We’ll use what we learn across these partnerships to advance the models we make available to everyone as quickly and safely as we can.\n\nhttps://openai.com/index/voyager",
+    "categories": [
+      "AI",
+      "Developer"
+    ],
+    "brands": [],
+    "author": {
+      "name": "OpenAI",
+      "handle": "OpenAI",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1885410181409820672/ztsaR0JW_200x200.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2135010920837566466/img/OVOMWxcmE-Lt-FuO.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2135010920837566466/vid/avc1/2720x1530/ZK__o-R3mMWF9ilM.mp4?tag=29",
+    "duration": 78,
+    "width": 2720,
+    "height": 1530,
+    "square": false,
+    "publishedAt": "2026-12-21T14:08:05.000Z",
+    "classification": "reviewed"
+  },
+  {
     "id": "x-2135012466723631274",
     "source": "x",
     "sourceUrl": "https://x.com/moonpay/status/2135012466723631274",
@@ -292,7 +317,9 @@
     "square": false,
     "publishedAt": "2026-12-21T00:00:00.000Z",
     "classification": "reviewed",
-    "launchPostUrl": "https://x.com/OpenAI/status/2135014448427565210"
+    "launchPostUrl": "https://x.com/OpenAI/status/2135014448427565210",
+    "excludedFromCatalog": true,
+    "replacedBy": "x-2135014448427565210"
   },
   {
     "id": "yt-OA4coY6IbQ4",
@@ -495,6 +522,30 @@
     "classification": "reviewed"
   },
   {
+    "id": "x-2133613460378243115",
+    "source": "x",
+    "sourceUrl": "https://x.com/AnthropicAI/status/2133613460378243115",
+    "title": "Introducing Claude Conjectures",
+    "description": "We’ve worked with Claude to produce tens of thousands of candidate discoveries in molecular biology.\n\nWe’re now sharing the first several hundred of these Claude Conjectures—and providing up to $100m in grant funding for scientists to test them.\n\nhttps://www.anthropic.com/conjectures",
+    "categories": [
+      "AI"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Anthropic",
+      "handle": "AnthropicAI",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1798110641414443008/XP8gyBaY_200x200.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2133612376008114176/img/TVucP6WTlZYO3-2l.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2133612376008114176/vid/avc1/1920x1080/JtIn_pRk6AWb3EMK.mp4?tag=29",
+    "duration": 20,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-12-17T17:21:04.000Z",
+    "classification": "reviewed"
+  },
+  {
     "id": "yt-BvrOZOhvGhE",
     "source": "youtube",
     "sourceUrl": "https://www.youtube.com/watch?v=BvrOZOhvGhE",
@@ -565,7 +616,9 @@
     "square": false,
     "publishedAt": "2026-12-17T00:00:00.000Z",
     "classification": "reviewed",
-    "launchPostUrl": "https://x.com/AnthropicAI/status/2133613460378243115"
+    "launchPostUrl": "https://x.com/AnthropicAI/status/2133613460378243115",
+    "excludedFromCatalog": true,
+    "replacedBy": "x-2133613460378243115"
   },
   {
     "id": "x-2133343812269244461",
@@ -716,6 +769,31 @@
     "excludedFromCatalog": true
   },
   {
+    "id": "x-2132847079060119813",
+    "source": "x",
+    "sourceUrl": "https://x.com/canva/status/2132847079060119813",
+    "title": "Meet the new Dream Lab | Imagine anything. Then bring it to life.",
+    "description": "Meet the new Dream Lab. 💭 \n\nWith 15+ of the world’s leading AI models for image, video and audio built in, Dream Lab is a playground to bring your boldest ideas to life.\n\nTry the latest models, compare frames, and bring it all together as a publish-ready video that’s easy to edit and share.\n\nHere’s what’s new 👇",
+    "categories": [
+      "AI",
+      "Design"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Canva",
+      "handle": "canva",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1542647040756568064/YbE5Hs-5_200x200.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2132846329961574400/img/dXlkPwHjCTc7Mns0.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2132846329961574400/vid/avc1/1920x1080/Hgl8rjv5KwxUcZ34.mp4?tag=29",
+    "duration": 92,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-12-15T14:35:44.000Z",
+    "classification": "reviewed"
+  },
+  {
     "id": "yt-_ef7EFUN0x8",
     "source": "youtube",
     "sourceUrl": "https://www.youtube.com/watch?v=_ef7EFUN0x8",
@@ -737,7 +815,9 @@
       "Design"
     ],
     "classification": "rules",
-    "launchPostUrl": "https://x.com/canva/status/2132847079060119813"
+    "launchPostUrl": "https://x.com/canva/status/2132847079060119813",
+    "excludedFromCatalog": true,
+    "replacedBy": "x-2132847079060119813"
   },
   {
     "id": "x-2132613424874234252",
@@ -1066,7 +1146,35 @@
       "Productivity"
     ],
     "classification": "rules",
-    "launchPostUrl": "https://x.com/linear/status/2130790323647631450"
+    "launchPostUrl": "https://x.com/linear/status/2130790323647631450",
+    "excludedFromCatalog": true,
+    "replacedBy": "x-2130790323647631450"
+  },
+  {
+    "id": "x-2130790323647631450",
+    "source": "x",
+    "sourceUrl": "https://x.com/linear/status/2130790323647631450",
+    "title": "Introducing the new Linear",
+    "description": "Today at Orbit, we are unveiling the new Linear. The place where your team builds.\n\nGo from customer feedback to working code, then review it against the problem it’s meant to solve. All in Linear.  \n\n⏵ Workbench: A cloud IDE for all your agents\n\n⏵ Linear Code: Automate or send fixes to our cloud agent. Test changes in a live preview\n\n⏵ Review Agent:  Code review that checks PRs against product plans and past decisions\n\n⏵ Signals: See where customers get stuck and what’s worth fixing next\n\n⏵ Autopilot: Move triage, projects, and PRs forward without manual follow-ups\n\n⏵ Documents: Keep plans and decisions with the work they shape  \n\nSee what's new and try what's rolling out today ↓\nhttps://linear.app/releases/2026",
+    "categories": [
+      "AI",
+      "Developer",
+      "Productivity"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Linear",
+      "handle": "linear",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1882353118530224128/l8meBvMg_200x200.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2130785938586632192/img/9fP2Atf7MIHi2rxt.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2130785938586632192/vid/avc1/3840x2160/dE-GLxXk6-2inrXY.mp4?tag=29",
+    "duration": 54,
+    "width": 3840,
+    "height": 2160,
+    "square": false,
+    "publishedAt": "2026-12-09T22:22:55.000Z",
+    "classification": "reviewed"
   },
   {
     "id": "x-2130710782535249963",
@@ -2326,6 +2434,30 @@
     "excludedFromCatalog": true
   },
   {
+    "id": "x-2121289799617462738",
+    "source": "x",
+    "sourceUrl": "https://x.com/realharismalik/status/2121289799617462738",
+    "title": "Vexo",
+    "description": "Backed by YC and Paul Graham, we're building Vexo, an always-listening AI bracelet that turns your conversations into action.\n\nBuilt by engineers from Tesla, AMD, and Amazon.\n\nOne sentence to Vexo can:\n•Get Claude building the feature you wanted\n•Text the family\n•Block your calendar for dinner\n•Order the groceries\n•Find the founder you met at last week's event\n\nEvery conversation adds context, so you explain less and get more done.\nGet yours now, shipping start January 30th 2027\n\nhttp://vexoai.com/checkout",
+    "categories": [
+      "AI"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Vexo",
+      "handle": "realharismalik",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/2123281330872233984/0cwk3shs_200x200.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2121289483031339008/img/qROBg8Pt1pEeftQ9.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2121289483031339008/vid/avc1/3840x2160/HKLVg3U6anr4LDRc.mp4?tag=29",
+    "duration": 136,
+    "width": 3840,
+    "height": 2160,
+    "square": false,
+    "publishedAt": "2026-11-13T17:11:14.000Z",
+    "classification": "reviewed"
+  },
+  {
     "id": "x-2120953876211970282",
     "source": "x",
     "sourceUrl": "https://x.com/Replit/status/2120953876211970282",
@@ -2482,6 +2614,30 @@
       "https://openai.com/index/introducing-businesses-chatgpt/"
     ],
     "excludedFromCatalog": true
+  },
+  {
+    "id": "x-2120211254619107808",
+    "source": "x",
+    "sourceUrl": "https://x.com/ojaskandy/status/2120211254619107808",
+    "title": "Moonshot",
+    "description": "AI can now tap your shoulder\n\nThis is Luna, and it speaks up before you have to ask\n\nBack Luna on Kickstarter now: https://moonshot.computer/luna",
+    "categories": [
+      "Consumer"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Moonshot",
+      "handle": "ojaskandy",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/2129039619559976960/lSYYcQP4_200x200.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2120202841071697921/img/H00nSA9A2_sDtWOP.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2120202841071697921/vid/avc1/1920x1080/wSm_BEpPq4XivJKF.mp4?tag=29",
+    "duration": 204,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-11-10T17:45:29.000Z",
+    "classification": "reviewed"
   },
   {
     "id": "x-2119867114450268322",
@@ -3197,6 +3353,30 @@
     "classification": "reviewed"
   },
   {
+    "id": "x-2114805465658036425",
+    "source": "x",
+    "sourceUrl": "https://x.com/runwayml/status/2114805465658036425",
+    "title": "Introducing App Studio | Runway",
+    "description": "Introducing Runway App Studio.\n\nBuild the creative app you wish existed, just by describing it. It generates images, video and audio with Runway’s models and your Brand Kits, ready for you or your whole team. No code required.\n\nSee examples in the thread below.",
+    "categories": [
+      "Developer"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Runway",
+      "handle": "runwayml",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1999115192232292353/zOq5-uwB_200x200.jpg"
+    },
+    "posterUrl": "/posters/x-2114805465658036425.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2114804967898763264/vid/avc1/1920x1080/BdNS9S-mmkMg4qVA.mp4?tag=29",
+    "duration": 57,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-10-26T19:44:48.000Z",
+    "classification": "reviewed"
+  },
+  {
     "id": "x-2114793714531102901",
     "source": "x",
     "sourceUrl": "https://x.com/build/status/2114793714531102901",
@@ -3243,7 +3423,9 @@
       "Developer"
     ],
     "classification": "rules",
-    "launchPostUrl": "https://x.com/runwayml/status/2114805465658036425"
+    "launchPostUrl": "https://x.com/runwayml/status/2114805465658036425",
+    "excludedFromCatalog": true,
+    "replacedBy": "x-2114805465658036425"
   },
   {
     "id": "x-2113732628025319739",
@@ -5063,7 +5245,9 @@
     "publishedAt": "2026-09-28T09:34:21.000Z",
     "classification": "reviewed",
     "posterUrl": "/posters/creator-vexo-launch.jpg",
-    "launchPostUrl": "https://x.com/realharismalik/status/2121289799617462738"
+    "launchPostUrl": "https://x.com/realharismalik/status/2121289799617462738",
+    "excludedFromCatalog": true,
+    "replacedBy": "x-2121289799617462738"
   },
   {
     "id": "x-2104230761666887745",
@@ -5184,7 +5368,9 @@
       "Hardware"
     ],
     "classification": "reviewed",
-    "launchPostUrl": "https://x.com/eightsleep/status/2102729393260855566"
+    "launchPostUrl": "https://x.com/eightsleep/status/2102729393260855566",
+    "excludedFromCatalog": true,
+    "replacedBy": "x-2102729393260855566"
   },
   {
     "id": "x-2103161414919872628",
@@ -5283,6 +5469,30 @@
     "height": 1080,
     "square": false,
     "publishedAt": "2026-09-23T20:02:08.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2102729393260855566",
+    "source": "x",
+    "sourceUrl": "https://x.com/eightsleep/status/2102729393260855566",
+    "title": "Eight Sleep Pod 6",
+    "description": "Introducing Pod 6. The sixth generation of our award-winning sleep system.\n\n✅ The new Hub is small enough to fit under your bed frame\n✅ More powerful than ever\n✅ With 9x more sensors for enhanced accuracy\n✅ In new Solo sizes, at our lowest starting price yet\n\nGet yours today at http://eightsleep.com",
+    "categories": [
+      "Hardware"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Eight Sleep",
+      "handle": "eightsleep",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1786444182929723393/O0d1qLcF_200x200.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2102729148930088960/img/5jDHhMv5Vpn0gHmA.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2102729148930088960/vid/avc1/3840x2160/-MqSczgtrQ_SahGX.mp4?tag=29",
+    "duration": 128,
+    "width": 3840,
+    "height": 2160,
+    "square": false,
+    "publishedAt": "2026-09-23T11:58:48.000Z",
     "classification": "reviewed"
   },
   {
@@ -5861,7 +6071,9 @@
     "publishedAt": "2026-09-12T10:00:15.000Z",
     "classification": "reviewed",
     "posterUrl": "/posters/creator-tilion-launch.jpg",
-    "launchPostUrl": "https://x.com/tiliondev/status/2077162199739752933"
+    "launchPostUrl": "https://x.com/tiliondev/status/2077162199739752933",
+    "excludedFromCatalog": true,
+    "replacedBy": "x-2077162199739752933"
   },
   {
     "id": "creator-openscaffold-launch",
@@ -5994,6 +6206,31 @@
     "classification": "reviewed"
   },
   {
+    "id": "x-2097779754720178234",
+    "source": "x",
+    "sourceUrl": "https://x.com/gregjoz/status/2097779754720178234",
+    "title": "iPhone 18 Pro",
+    "description": "Meet iPhone 18 Pro and iPhone 18 Pro Max! We’ve made huge advancements to our camera (hello, variable aperture!), battery life, and performance, making this lineup our most powerful and intelligent yet.",
+    "categories": [
+      "Hardware",
+      "iOS"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Apple",
+      "handle": "gregjoz",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1535411147087790081/5qbJDG-P_200x200.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2097779600134934528/img/Ft17UfuX__6j_-Y1.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2097779600134934528/vid/avc1/1920x1080/JoMO6ga4i6ZA2OeE.mp4?tag=29",
+    "duration": 172,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-09-09T20:10:43.000Z",
+    "classification": "reviewed"
+  },
+  {
     "id": "yt-Q3zwkxqh1t0",
     "source": "youtube",
     "sourceUrl": "https://www.youtube.com/watch?v=Q3zwkxqh1t0",
@@ -6016,7 +6253,9 @@
       "iOS"
     ],
     "classification": "reviewed",
-    "launchPostUrl": "https://x.com/gregjoz/status/2097779754720178234"
+    "launchPostUrl": "https://x.com/gregjoz/status/2097779754720178234",
+    "excludedFromCatalog": true,
+    "replacedBy": "x-2097779754720178234"
   },
   {
     "id": "x-2097720025234936066",
@@ -6363,6 +6602,30 @@
     "classification": "reviewed"
   },
   {
+    "id": "x-2094518582780846435",
+    "source": "x",
+    "sourceUrl": "https://x.com/ethosspace/status/2094518582780846435",
+    "title": "Ethos Space Resources",
+    "description": "Ethos: YC S26\nSilicon on the Moon for Kardashev scaling data centers.",
+    "categories": [
+      "Consumer"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Ethos Space Resources",
+      "handle": "ethosspace",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1797801644182405120/-VMgEd7z_200x200.jpg"
+    },
+    "posterUrl": "/posters/x-2094518582780846435.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2094518222305611776/vid/avc1/1920x1080/Ha1-4iKkHPaz0StL.mp4?tag=29",
+    "duration": 88,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-08-31T20:11:59.000Z",
+    "classification": "reviewed"
+  },
+  {
     "id": "x-2094455827448885255",
     "source": "x",
     "sourceUrl": "https://x.com/linear/status/2094455827448885255",
@@ -6635,7 +6898,9 @@
     "publishedAt": "2026-08-23T23:49:21.000Z",
     "classification": "reviewed",
     "posterUrl": "/posters/creator-ethos-space-resources-launch.jpg",
-    "launchPostUrl": "https://x.com/ethosspace/status/2094518582780846435"
+    "launchPostUrl": "https://x.com/ethosspace/status/2094518582780846435",
+    "excludedFromCatalog": true,
+    "replacedBy": "x-2094518582780846435"
   },
   {
     "id": "x-2091388713993666659",
@@ -7933,6 +8198,30 @@
     "classification": "reviewed"
   },
   {
+    "id": "x-2077162199739752933",
+    "source": "x",
+    "sourceUrl": "https://x.com/tiliondev/status/2077162199739752933",
+    "title": "Tilion",
+    "description": "agents are the next generation of users of the internet, but the web keeps turning them away.\n\nnot anymore. \n\ntoday we're launching tilion, for enabling the next evolution of the web. \n\nsign up for closed beta today.",
+    "categories": [
+      "Consumer"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Tilion",
+      "handle": "tiliondev",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/2130223943554637824/joR9nRYf_200x200.jpg"
+    },
+    "posterUrl": "/posters/x-2077162199739752933.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2077160173135966208/vid/avc1/3840x2160/7ty7u4__GRnQbv1n.mp4?tag=28",
+    "duration": 45,
+    "width": 3840,
+    "height": 2160,
+    "square": false,
+    "publishedAt": "2026-07-14T22:43:54.000Z",
+    "classification": "reviewed"
+  },
+  {
     "id": "x-2077065390295769103",
     "source": "x",
     "sourceUrl": "https://x.com/YDaftary/status/2077065390295769103",
@@ -8178,7 +8467,9 @@
     "publishedAt": "2026-07-09T04:51:00.000Z",
     "classification": "reviewed",
     "posterUrl": "/posters/creator-moonshot-launch.jpg",
-    "launchPostUrl": "https://x.com/ojaskandy/status/2120211254619107808"
+    "launchPostUrl": "https://x.com/ojaskandy/status/2120211254619107808",
+    "excludedFromCatalog": true,
+    "replacedBy": "x-2120211254619107808"
   },
   {
     "id": "x-2074907025537224840",
@@ -8431,6 +8722,55 @@
     "classification": "reviewed"
   },
   {
+    "id": "x-2066939366568804508",
+    "source": "x",
+    "sourceUrl": "https://x.com/framer/status/2066939366568804508",
+    "title": "Framer 3.0",
+    "description": "Introducing Framer 3.0 with Agents, Branching, Community, and an all-new design. See everything that’s new below.",
+    "categories": [
+      "Design",
+      "AI"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Framer",
+      "handle": "framer",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/2001241755329376257/sVbl4dmW_200x200.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2066939268514426880/img/eREuteMWJmZVFHUZ.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2066939268514426880/vid/avc1/1280x720/y75bLn4hRZ9Jo4W3.mp4?tag=14",
+    "duration": 75,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-06-16T17:42:01.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2065129866471551160",
+    "source": "x",
+    "sourceUrl": "https://x.com/ElevenLabs/status/2065129866471551160",
+    "title": "ElevenCreative Avatars",
+    "description": "Introducing Avatars in @ElevenCreative. \n\nThe best AI voices, now with a face. Create studio-grade talking videos from a script, a voice, and an avatar - all in one place.",
+    "categories": [
+      "AI"
+    ],
+    "brands": [],
+    "author": {
+      "name": "ElevenLabs",
+      "handle": "ElevenLabs",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/2110017247381274625/UlZuSZjC_200x200.png"
+    },
+    "posterUrl": "https://pbs.twimg.com/ext_tw_video_thumb/2065129724221784064/pu/img/ZxmkzdfN7SUupEHy.jpg",
+    "videoUrl": "https://video.twimg.com/ext_tw_video/2065129724221784064/pu/vid/avc1/1280x720/O3rKOj0cKICgeTBR.mp4?tag=12",
+    "duration": 52,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-06-11T17:51:43.000Z",
+    "classification": "reviewed"
+  },
+  {
     "id": "yt-7gZBxBTapDQ",
     "source": "youtube",
     "sourceUrl": "https://www.youtube.com/watch?v=7gZBxBTapDQ",
@@ -8451,7 +8791,9 @@
       "Developer"
     ],
     "classification": "reviewed",
-    "launchPostUrl": "https://x.com/linear/status/2060048202796040655"
+    "launchPostUrl": "https://x.com/linear/status/2060048202796040655",
+    "excludedFromCatalog": true,
+    "replacedBy": "x-2060048202796040655"
   },
   {
     "id": "x-2070151536257503519",
@@ -8676,7 +9018,9 @@
       "AI"
     ],
     "classification": "reviewed",
-    "launchPostUrl": "https://x.com/framer/status/2066939366568804508"
+    "launchPostUrl": "https://x.com/framer/status/2066939366568804508",
+    "excludedFromCatalog": true,
+    "replacedBy": "x-2066939366568804508"
   },
   {
     "id": "x-2066912871649574945",
@@ -8778,7 +9122,9 @@
       "AI"
     ],
     "classification": "reviewed",
-    "launchPostUrl": "https://x.com/ElevenLabs/status/2065129866471551160"
+    "launchPostUrl": "https://x.com/ElevenLabs/status/2065129866471551160",
+    "excludedFromCatalog": true,
+    "replacedBy": "x-2065129866471551160"
   },
   {
     "id": "x-2064771411894567373",
@@ -9136,24 +9482,22 @@
     "title": "Linear Diffs",
     "description": "Code review, but faster.\n\nIntroducing Diffs. A new way to review PRs, directly inside Linear.\n\n• Realtime updates\n• Guided reviews with Al (beta)\n• Focused notifications\n• Iterate with coding agents\n• Threaded comments",
     "categories": [
-      "Developer",
-      "Productivity"
+      "Developer"
     ],
     "brands": [],
     "author": {
       "name": "Linear",
       "handle": "linear",
-      "avatarUrl": "https://pbs.twimg.com/profile_images/1882353118530224128/l8meBvMg_400x400.jpg"
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1882353118530224128/l8meBvMg_200x200.jpg"
     },
     "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2060047713962545155/img/o_-TdleeR_Y5Wao8.jpg",
-    "videoUrl": "https://video.twimg.com/amplify_video/2060047713962545155/vid/avc1/1280x720/xNKIv6yiVMPLJueE.mp4?tag=27",
+    "videoUrl": "https://video.twimg.com/amplify_video/2060047713962545155/vid/avc1/3840x2160/7Ket2JAVFI505SzM.mp4?tag=27",
     "duration": 52,
     "width": 3840,
     "height": 2160,
     "square": false,
     "publishedAt": "2026-05-28T17:19:00.000Z",
-    "classification": "reviewed",
-    "excludedFromCatalog": true
+    "classification": "reviewed"
   },
   {
     "id": "x-2060015607928819876",
@@ -9330,7 +9674,8 @@
     "categories": [
       "AI"
     ],
-    "classification": "reviewed"
+    "classification": "reviewed",
+    "excludedFromCatalog": true
   },
   {
     "id": "x-2056753060198633732",
@@ -9662,6 +10007,30 @@
     "classification": "reviewed"
   },
   {
+    "id": "x-2051708754086051876",
+    "source": "x",
+    "sourceUrl": "https://x.com/michaelblhssn/status/2051708754086051876",
+    "title": "ANORIA",
+    "description": "Meet Anoria.\nThe first wearable that reads your emotions so you can enhance your EQ.\n\nWelcome to the EQ era. \n\nRT + comment \"EQ\" to receive an invitation to pre-order.",
+    "categories": [
+      "Consumer"
+    ],
+    "brands": [],
+    "author": {
+      "name": "ANORIA",
+      "handle": "michaelblhssn",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/2044464682623553536/ZN0RLkrJ_200x200.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2051698992212549635/img/f_ZS8ecM1YA65vcl.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2051698992212549635/vid/avc1/3568x2160/sP1XZ12NBtlvEyju.mp4?tag=27",
+    "duration": 68,
+    "width": 3568,
+    "height": 2160,
+    "square": false,
+    "publishedAt": "2026-05-05T17:01:00.000Z",
+    "classification": "reviewed"
+  },
+  {
     "id": "x-2051693893473935372",
     "source": "x",
     "sourceUrl": "https://x.com/perplexity_ai/status/2051693893473935372",
@@ -9709,7 +10078,9 @@
     "publishedAt": "2026-05-05T04:05:45.000Z",
     "classification": "reviewed",
     "posterUrl": "/posters/creator-anoria-launch.jpg",
-    "launchPostUrl": "https://x.com/michaelblhssn/status/2051708754086051876"
+    "launchPostUrl": "https://x.com/michaelblhssn/status/2051708754086051876",
+    "excludedFromCatalog": true,
+    "replacedBy": "x-2051708754086051876"
   },
   {
     "id": "creator-youart-launch",
@@ -10509,7 +10880,9 @@
       "AI"
     ],
     "classification": "reviewed",
-    "launchPostUrl": "https://x.com/splinetool/status/2036517448112021863"
+    "launchPostUrl": "https://x.com/splinetool/status/2036517448112021863",
+    "excludedFromCatalog": true,
+    "replacedBy": "x-2036517448112021863"
   },
   {
     "id": "x-2036825558084878467",
@@ -10537,6 +10910,31 @@
     "publishedAt": "2026-03-25T15:20:30.000Z",
     "classification": "reviewed",
     "excludedFromCatalog": true
+  },
+  {
+    "id": "x-2036517448112021863",
+    "source": "x",
+    "sourceUrl": "https://x.com/splinetool/status/2036517448112021863",
+    "title": "Omma by Spline",
+    "description": "Today, we're releasing Omma.\n\nCreate 3D, Websites, and Apps with AI agents.",
+    "categories": [
+      "Design",
+      "AI"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Spline",
+      "handle": "splinetool",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1583261404001435648/oL_UX6EJ_200x200.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2036504146715742208/img/g18h8ehvu6J1rJ3n.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2036504146715742208/vid/avc1/3840x2160/xDQ-qHGKORwX0pDV.mp4?tag=21",
+    "duration": 37,
+    "width": 3840,
+    "height": 2160,
+    "square": false,
+    "publishedAt": "2026-03-24T18:56:10.000Z",
+    "classification": "reviewed"
   },
   {
     "id": "x-2036179677014900796",
@@ -10611,7 +11009,9 @@
     "publishedAt": "2026-03-20T20:48:36.000Z",
     "classification": "reviewed",
     "posterUrl": "/posters/creator-kimpton-launch.jpg",
-    "launchPostUrl": "https://x.com/KimptonAI/status/2021296379029500026"
+    "launchPostUrl": "https://x.com/KimptonAI/status/2021296379029500026",
+    "excludedFromCatalog": true,
+    "replacedBy": "x-2021296379029500026"
   },
   {
     "id": "x-2034589318862590131",
@@ -10658,7 +11058,8 @@
     "categories": [
       "Hardware"
     ],
-    "classification": "reviewed"
+    "classification": "reviewed",
+    "excludedFromCatalog": true
   },
   {
     "id": "x-2034321542889480577",
@@ -10856,6 +11257,30 @@
     "height": 2160,
     "square": false,
     "publishedAt": "2026-03-04T13:03:03.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2028878066630709455",
+    "source": "x",
+    "sourceUrl": "https://x.com/ycombinator/status/2028878066630709455",
+    "title": "Pocket",
+    "description": "Take Notes in the Real World",
+    "categories": [
+      "Consumer"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Pocket",
+      "handle": "ycombinator",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1623777064821358592/9CApQWXe_200x200.png"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2028860010416287745/img/VLkQF97NbrT4PmP7.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2028860010416287745/vid/avc1/3840x2160/mu_lBSTpBYRkvLwU.mp4?tag=21",
+    "duration": 56,
+    "width": 3840,
+    "height": 2160,
+    "square": false,
+    "publishedAt": "2026-03-03T17:00:00.000Z",
     "classification": "reviewed"
   },
   {
@@ -11138,6 +11563,54 @@
     "classification": "reviewed"
   },
   {
+    "id": "x-2021296379029500026",
+    "source": "x",
+    "sourceUrl": "https://x.com/KimptonAI/status/2021296379029500026",
+    "title": "Kimpton",
+    "description": "Introducing Kimpton. Cursor for investing. \n\nMulti-agent orchestration, 27 financial tools. Live data on 120,000+ assets. Equities, futures, ETFs, crypto. Connected to your portfolio in 2500+ brokerages through Plaid. \n\nEvery answer is grounded in real computation. Every chart is interactive. Every query runs against your actual holdings. \n\nWe're augmenting traders of the future. For our next act, we'll be automating it. \n\nCome try it for free. http://www.kimpton.ai",
+    "categories": [
+      "Consumer"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Kimpton",
+      "handle": "KimptonAI",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/2101709683010494464/J-bKf7mO_200x200.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2021295778204160000/img/BsAmzFM0zNcqSDXL.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2021295778204160000/vid/avc1/1796x1080/o2Dm4FxhJ7GdK0iQ.mp4?tag=21",
+    "duration": 64,
+    "width": 1796,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-02-10T18:53:05.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2020950832171143317",
+    "source": "x",
+    "sourceUrl": "https://x.com/ycombinator/status/2020950832171143317",
+    "title": "Stilta",
+    "description": "Agentic AI for intellectual property",
+    "categories": [
+      "AI"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Stilta",
+      "handle": "ycombinator",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1623777064821358592/9CApQWXe_200x200.png"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2020933510987644931/img/g0OiLT4EiOOYP0nU.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2020933510987644931/vid/avc1/3840x2160/fiP4Qx4Jng7t70Si.mp4?tag=21",
+    "duration": 50,
+    "width": 3840,
+    "height": 2160,
+    "square": false,
+    "publishedAt": "2026-02-09T20:00:00.000Z",
+    "classification": "reviewed"
+  },
+  {
     "id": "x-2019467372609040752",
     "source": "x",
     "sourceUrl": "https://x.com/claudeai/status/2019467372609040752",
@@ -11159,6 +11632,30 @@
     "height": 1080,
     "square": false,
     "publishedAt": "2026-02-05T17:45:16.000Z",
+    "classification": "reviewed"
+  },
+  {
+    "id": "x-2019467305764417557",
+    "source": "x",
+    "sourceUrl": "https://x.com/S2_INC/status/2019467305764417557",
+    "title": "Seeing Systems",
+    "description": "Modular AI-Commanded Drones for Defence",
+    "categories": [
+      "AI"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Seeing Systems",
+      "handle": "S2_INC",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/2011339882246127616/IoLepzdq_200x200.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2018555184587096064/img/v3791F2aZqPVg0mR.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2018555184587096064/vid/avc1/1280x720/PvMfpdQwk73figdd.mp4?tag=14",
+    "duration": 19,
+    "width": 2560,
+    "height": 1440,
+    "square": false,
+    "publishedAt": "2026-02-05T17:45:00.000Z",
     "classification": "reviewed"
   },
   {
@@ -11187,6 +11684,31 @@
     "classification": "reviewed"
   },
   {
+    "id": "x-2018383922099630298",
+    "source": "x",
+    "sourceUrl": "https://x.com/ycombinator/status/2018383922099630298",
+    "title": "Brumby",
+    "description": "Robot Cowboys that Herd Cattle with AI Drones",
+    "categories": [
+      "AI",
+      "Hardware"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Brumby",
+      "handle": "ycombinator",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1623777064821358592/9CApQWXe_200x200.png"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2018356180280889344/img/fTqHXCD-U-sPfux5.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2018356180280889344/vid/avc1/1920x1080/IHKnYb4Go02jLkkI.mp4?tag=21",
+    "duration": 126,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2026-02-02T18:00:01.000Z",
+    "classification": "reviewed"
+  },
+  {
     "id": "creator-stilta-launch",
     "source": "creator",
     "startup": true,
@@ -11209,7 +11731,9 @@
     "publishedAt": "2026-01-31T16:27:29.000Z",
     "classification": "reviewed",
     "posterUrl": "/posters/creator-stilta-launch.jpg",
-    "launchPostUrl": "https://x.com/ycombinator/status/2020950832171143317"
+    "launchPostUrl": "https://x.com/ycombinator/status/2020950832171143317",
+    "excludedFromCatalog": true,
+    "replacedBy": "x-2020950832171143317"
   },
   {
     "id": "x-2016927440023539864",
@@ -11394,7 +11918,9 @@
     "publishedAt": "2026-01-14T23:30:44.000Z",
     "classification": "reviewed",
     "posterUrl": "/posters/creator-brumby-launch.jpg",
-    "launchPostUrl": "https://x.com/ycombinator/status/2018383922099630298"
+    "launchPostUrl": "https://x.com/ycombinator/status/2018383922099630298",
+    "excludedFromCatalog": true,
+    "replacedBy": "x-2018383922099630298"
   },
   {
     "id": "creator-seeing-systems-launch",
@@ -11419,7 +11945,9 @@
     "publishedAt": "2026-01-14T20:25:48.000Z",
     "classification": "reviewed",
     "posterUrl": "/posters/creator-seeing-systems-launch.jpg",
-    "launchPostUrl": "https://x.com/ycombinator/status/2019440883767103602"
+    "launchPostUrl": "https://x.com/ycombinator/status/2019440883767103602",
+    "excludedFromCatalog": true,
+    "replacedBy": "x-2019467305764417557"
   },
   {
     "id": "x-2010805682434666759",
@@ -11447,6 +11975,30 @@
     "classification": "reviewed"
   },
   {
+    "id": "x-2010743573206212757",
+    "source": "x",
+    "sourceUrl": "https://x.com/ycombinator/status/2010743573206212757",
+    "title": "GRU Space",
+    "description": "Moon Hotel -> The Intergalactic Construction Company of Earth",
+    "categories": [
+      "Consumer"
+    ],
+    "brands": [],
+    "author": {
+      "name": "GRU Space",
+      "handle": "ycombinator",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1623777064821358592/9CApQWXe_200x200.png"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/2010710975113285632/img/3vYCNjTmc81d7JZk.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/2010710975113285632/vid/avc1/2560x1440/uNjyYL3T6yUpPtNI.mp4?tag=21",
+    "duration": 39,
+    "width": 2560,
+    "height": 1440,
+    "square": false,
+    "publishedAt": "2026-01-12T16:00:00.000Z",
+    "classification": "reviewed"
+  },
+  {
     "id": "creator-gru-space-launch",
     "source": "creator",
     "startup": true,
@@ -11469,7 +12021,9 @@
     "publishedAt": "2026-01-06T22:58:49.000Z",
     "classification": "reviewed",
     "posterUrl": "/posters/creator-gru-space-launch.jpg",
-    "launchPostUrl": "https://x.com/ycombinator/status/2010743573206212757"
+    "launchPostUrl": "https://x.com/ycombinator/status/2010743573206212757",
+    "excludedFromCatalog": true,
+    "replacedBy": "x-2010743573206212757"
   },
   {
     "id": "x-2006685910453424143",
@@ -11518,7 +12072,8 @@
       "iOS"
     ],
     "classification": "reviewed",
-    "dateApproximate": true
+    "dateApproximate": true,
+    "excludedFromCatalog": true
   },
   {
     "id": "yt-8Njlv_LwlQM",
@@ -11541,7 +12096,9 @@
       "Productivity"
     ],
     "classification": "reviewed",
-    "launchPostUrl": "https://x.com/linear/status/1948401060692779228"
+    "launchPostUrl": "https://x.com/linear/status/1948401060692779228",
+    "excludedFromCatalog": true,
+    "replacedBy": "x-1948401060692779228"
   },
   {
     "id": "yt-IV6G0I_VBCk",
@@ -11563,7 +12120,8 @@
     "categories": [
       "Hardware"
     ],
-    "classification": "reviewed"
+    "classification": "reviewed",
+    "excludedFromCatalog": true
   },
   {
     "id": "x-2001324002791616974",
@@ -11641,7 +12199,9 @@
     "publishedAt": "2025-12-06T04:54:20.000Z",
     "classification": "reviewed",
     "posterUrl": "/posters/creator-pocket-launch.jpg",
-    "launchPostUrl": "https://x.com/ycombinator/status/2028878066630709455"
+    "launchPostUrl": "https://x.com/ycombinator/status/2028878066630709455",
+    "excludedFromCatalog": true,
+    "replacedBy": "x-2028878066630709455"
   },
   {
     "id": "x-1993018357432586391",
@@ -11925,6 +12485,30 @@
     "classification": "reviewed"
   },
   {
+    "id": "x-1948401060692779228",
+    "source": "x",
+    "sourceUrl": "https://x.com/linear/status/1948401060692779228",
+    "title": "Linear Dashboards",
+    "description": "Introducing Dashboards.\nA single, modular view to monitor key metrics.",
+    "categories": [
+      "Productivity"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Linear",
+      "handle": "linear",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1882353118530224128/l8meBvMg_200x200.jpg"
+    },
+    "posterUrl": "/posters/x-1948401060692779228.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/1948392385378983936/vid/avc1/3840x1920/kPRIaKBy62rFU390.mp4?tag=21",
+    "duration": 44,
+    "width": 3840,
+    "height": 1920,
+    "square": false,
+    "publishedAt": "2025-07-24T15:13:07.000Z",
+    "classification": "reviewed"
+  },
+  {
     "id": "x-1935364399440564306",
     "source": "x",
     "sourceUrl": "https://x.com/family/status/1935364399440564306",
@@ -11996,7 +12580,33 @@
       "AI"
     ],
     "classification": "reviewed",
-    "launchPostUrl": "https://x.com/Lovable/status/1915481869585703191"
+    "launchPostUrl": "https://x.com/Lovable/status/1915481869585703191",
+    "excludedFromCatalog": true,
+    "replacedBy": "x-1915481869585703191"
+  },
+  {
+    "id": "x-1915481869585703191",
+    "source": "x",
+    "sourceUrl": "https://x.com/Lovable/status/1915481869585703191",
+    "title": "Lovable 2.0",
+    "description": "Introducing Lovable 2.0 – now smarter, multiplayer, and more secure.",
+    "categories": [
+      "AI"
+    ],
+    "brands": [],
+    "author": {
+      "name": "Lovable",
+      "handle": "Lovable",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1915780454092779520/PIxdzAvI_200x200.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/amplify_video_thumb/1915481423919931393/img/ZjjnCaeHPaBQMyp9.jpg",
+    "videoUrl": "https://video.twimg.com/amplify_video/1915481423919931393/vid/avc1/1280x720/ndydz_RFOZs8t69Y.mp4?tag=14",
+    "duration": 80,
+    "width": 2560,
+    "height": 1440,
+    "square": false,
+    "publishedAt": "2025-04-24T19:04:00.000Z",
+    "classification": "reviewed"
   },
   {
     "id": "x-1884775169480380652",
@@ -12045,7 +12655,9 @@
       "Productivity"
     ],
     "classification": "reviewed",
-    "launchPostUrl": "https://x.com/browsercompany/status/1785309803201405116"
+    "launchPostUrl": "https://x.com/browsercompany/status/1785309803201405116",
+    "excludedFromCatalog": true,
+    "replacedBy": "x-1785309803201405116"
   },
   {
     "id": "x-1855958679385960840",
@@ -12123,6 +12735,31 @@
     "classification": "reviewed"
   },
   {
+    "id": "x-1785309803201405116",
+    "source": "x",
+    "sourceUrl": "https://x.com/browsercompany/status/1785309803201405116",
+    "title": "Arc on Windows",
+    "description": "Arc on Windows is finally here.\n\nNo more waitlists, no more betas.\n\nDownload Arc today.",
+    "categories": [
+      "Consumer",
+      "Productivity"
+    ],
+    "brands": [],
+    "author": {
+      "name": "The Browser Company",
+      "handle": "browsercompany",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1255292847030484994/7Q5YBotD_200x200.jpg"
+    },
+    "posterUrl": "https://pbs.twimg.com/ext_tw_video_thumb/1785307598062788608/pu/img/SBgaDUYjA3cK3liv.jpg",
+    "videoUrl": "https://video.twimg.com/ext_tw_video/1785307598062788608/pu/vid/avc1/1280x720/MvCTjTQP2-5leCTi.mp4?tag=12",
+    "duration": 37,
+    "width": 1920,
+    "height": 1080,
+    "square": false,
+    "publishedAt": "2024-04-30T14:06:41.000Z",
+    "classification": "reviewed"
+  },
+  {
     "id": "yt-kEE8GhLy6U4",
     "source": "youtube",
     "sourceUrl": "https://www.youtube.com/watch?v=kEE8GhLy6U4",
@@ -12144,7 +12781,8 @@
       "iOS"
     ],
     "classification": "reviewed",
-    "launchPostUrl": "https://x.com/browsercompany/status/1641425154449489921"
+    "launchPostUrl": "https://x.com/browsercompany/status/1641425154449489921",
+    "excludedFromCatalog": true
   },
   {
     "id": "x-1362063324230209537",
