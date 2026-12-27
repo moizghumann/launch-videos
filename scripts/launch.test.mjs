@@ -1,25 +1,25 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { test } from 'node:test'
-import { busiest, cells, clock, common, GROUPS, length, lift, marksOf, median, moment, pack, packAside, postedAt, short, spread, times, unpack, unpackAside, usual, wait } from '../app/launch.js'
+import { along, CHOICES, GROUPS, length, level, lift, marksOf, median, moment, odds, pack, packAside, postedAt, short, spread, standing, times, unpack, unpackAside, usual } from '../app/launch.js'
 import { breakdowns, filmList, machinePages, openingOf, packed, postOf } from './film-list.mjs'
 import { countsOf, general, launchOf } from './numbers.mjs'
 
 const launch = more => ({ views: 1e6, followers: 1e4, likes: 2000, saves: 1000, reposts: 200, quotes: 100, replies: 200, posts: 1, large: 0, seconds: 45, day: 'Tue', hour: 9, person: false, plays: [], news: ['product'], ...more })
 const read = async name => JSON.parse(await readFile(new URL('../' + name, import.meta.url), 'utf8'))
 
-test('the bar is views, and its colour is how far past its followers it went', () => {
-  assert.deepEqual([0, 99_999, 1e5, 1e6, 4_999_999, 5e6, 1e7, 9e7].map(cells), [1, 1, 2, 3, 3, 4, 5, 5])
+test('a bolt for every ten times more views, coloured by how far past its followers it went', () => {
+  assert.deepEqual([0, 99_999, 1e5, 999_999, 1e6, 9_999_999, 1e7, 9e7].map(level), [1, 1, 2, 2, 3, 3, 4, 4])
   assert.equal(spread(launch({ views: 1e6, followers: 1e5 })), true)
   assert.equal(spread(launch({ views: 9e6, followers: 1e6 })), false)
   assert.equal(spread(launch({ views: 50, followers: 0 })), true)
 })
 
-test('a launch is compared with what accounts its size usually get', () => {
-  const norm = usual([[1e3, 1e5], [1e4, 1e6], [1e5, 1e7]].map(([followers, views]) => launch({ followers, views })))
-  assert.ok(Math.abs(norm.views(1e4) - 1e6) < 1)
-  assert.ok(Math.abs(lift(launch({ followers: 1e5, views: 3e7 }), norm) - 3) < 1e-6)
-  assert.equal(norm.views(3), norm.views(100)) // A handful of followers says nothing.
+test('a launch is compared with the middle one from accounts its size', () => {
+  const norm = usual([[5e3, 1e5], [9e3, 3e5], [1e4, 1e6], [5e4, 4e6]].map(([followers, views]) => launch({ followers, views })))
+  assert.deepEqual([0, 9999, 1e4, 99_999].map(norm.views), [2e5, 2e5, 2.5e6, 2.5e6])
+  assert.equal(norm.views(5e6), 6.5e5) // None that size here, so the middle of them all.
+  assert.equal(lift(launch({ followers: 2e3, views: 6e5 }), norm), 3)
   assert.equal(median([3, 1, 2]), 2)
   assert.equal(median([4, 1, 2, 3]), 2.5)
   assert.equal(median([]), 0)
@@ -28,17 +28,48 @@ test('a launch is compared with what accounts its size usually get', () => {
 test('finds the marks a launch can be narrowed down by', () => {
   const norm = { ...usual([launch(), launch({ followers: 1e5 })]), saved: 10, talked: 3 }
   assert.deepEqual(marksOf(launch({ person: true, large: 3, posts: 3, plays: ['first'] }), norm), ['viral', '10k-100k', 'person', 'first', 'large', 'thread', 'product'])
-  assert.ok(marksOf(launch({ views: 4e6, saves: 9000, replies: 3000 }), norm).join().includes('beat,saved,talked'))
+  assert.ok(marksOf(launch({ views: 2e6, saves: 4500, replies: 1500 }), norm).join().includes('beat,saved,talked'))
+  assert.ok(!marksOf(launch({ views: 1.9e6 }), norm).includes('beat'))
   assert.ok(!marksOf(launch({ views: 2e6, followers: 2e6 }), norm).includes('viral'))
 })
 
-test('only tells what the best had in common when it’s clear', () => {
-  const some = Array.from({ length: 60 }, (_, i) => launch({ views: 1e5 * (i + 1), followers: i % 4 < 2 ? 1e4 : 1e5, person: i >= 38, seconds: i % 2 ? 90 : 20 }))
-  const found = common(some, usual(some))
-  assert.deepEqual(found.map(({ key }) => key), ['person'])
-  assert.equal(found[0].best, 0.95)
-  assert.deepEqual(common(some.slice(0, 23), usual(some)), [])
-  assert.equal(busiest([8, 8, 9, 9, 9, 14].map(hour => launch({ hour }))), 8)
+test('says how often each choice went with beating its size', () => {
+  // Twenty of sixty went far, all of them posted by a person. The film's length made no difference.
+  const some = Array.from({ length: 60 }, (_, i) => launch({ views: i >= 40 ? 1e6 : 1e5, person: i >= 30, seconds: i % 2 ? 90 : 20 }))
+  const found = Object.fromEntries(odds(some, usual(some)).map(choice => [choice.key, choice]))
+  assert.deepEqual(found.by.options.map(({ name, n, share }) => [name, n, share]), [['The company', 30, 0], ['A person', 30, 2 / 3]])
+  assert.deepEqual([found.by.best, found.by.clear], [1, true])
+  assert.deepEqual(found.length.options.map(({ n }) => n), [30, 0, 30, 0])
+  assert.equal(found.length.clear, false)
+  // A handful of launches is never the best, however well they did.
+  const few = [...some, ...Array.from({ length: 7 }, () => launch({ views: 9e6, large: 12 }))]
+  const { large } = Object.fromEntries(odds(few, usual(few)).map(choice => [choice.key, choice]))
+  assert.deepEqual([large.options[3].share, large.options[3].few, large.best], [1, true, 0])
+  assert.deepEqual(odds(some.slice(0, 23), usual(some)), [])
+})
+
+test('every launch made each choice one way, whatever its numbers', async () => {
+  const [videos, tags, numbers] = await Promise.all(['live-videos.json', 'launch-tags.json', 'launch-numbers.json'].map(read))
+  const launches = filmList(videos, {}, tags, numbers).flatMap(film => film.launch ?? [])
+  assert.ok(launches.length > 200)
+  for (const { key, many, options } of CHOICES) {
+    for (const each of launches) {
+      const own = options.filter(({ has }) => has(each)).length
+      const none = (key === 'length' && !each.seconds) || (key === 'news' && !each.news.length) // A brand film has no news.
+      assert.ok(none ? !own : many ? own >= 1 : own === 1, key + ' ' + JSON.stringify(each))
+    }
+  }
+})
+
+test('places a launch among those from accounts its size', () => {
+  const small = [3e5, 1e5, 2e5].map(views => launch({ views, followers: 500 }))
+  assert.deepEqual(standing(small[2], [...small, launch({ views: 9e6, followers: 1e5 })]), { views: [1e5, 2e5, 3e5], at: 1 })
+})
+
+test('puts views on one scale, the same step for every ten times more', () => {
+  assert.deepEqual([0, 12, 500, 1e8, 3e9].map(along), [0, 0, 0, 1, 1])
+  const [a, b, c] = [1e5, 1e6, 1e7].map(along)
+  assert.equal((b - a).toFixed(9), (c - b).toFixed(9))
 })
 
 test('tells the time of a post from its number', () => {
@@ -49,9 +80,7 @@ test('tells the time of a post from its number', () => {
 test('says numbers the way people do', () => {
   assert.deepEqual([0, 940, 999.6, 8100, 12_400, 999_600, 1_154_955, 1_150_000, 65e6].map(short), ['0', '940', '1K', '8.1K', '12K', '1M', '1.2M', '1.2M', '65M'])
   assert.deepEqual([0.02, 0.4, 3, 37.4, 6172].map(times), ['under 0.1×', '0.4×', '3×', '37×', '6.2K×'])
-  assert.deepEqual([0, 8, 12, 23, 24].map(clock), ['12 am', '8 am', '12 pm', '11 pm', '12 am'])
   assert.deepEqual([19, 60, 95].map(length), ['19s', '1m', '1m 35s'])
-  assert.deepEqual([0, 20, 600, 7200, 260_000].map(wait), ['1 seconds', '20 seconds', '10 minutes', '2 hours', '3 days'].map((text, i) => (i ? text : '1 second')))
 })
 
 test('arrives in the browser as it was, to four digits', () => {

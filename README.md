@@ -27,7 +27,7 @@ One tap plays any film. Phones only start a film with sound from a tap inside th
 
 ## How each launch spread
 
-The site shows how far each film's launch post went on X and how it was run. The bar's length is views and its colour is how it got there: orange means at least ten views for each follower. `app/launch.js` holds every rule (what counts as viral, what's usual for an account's size, which patterns are worth showing), and the filters, the list, the film page and the tests all use it. The reasoning is in `docs/superpowers/specs/2026-12-26-launch-breakdown-design.md`.
+The site shows how far each film's launch post went on X and how it was run. One to four lightning bolts stand for its views (100K, 1M and 10M each add one), and they're orange when it got at least ten views for each follower. What's usual is the middle launch here from accounts the same size: under 10K followers, 10K to 100K, 100K to 1M, or over 1M. A launch beat its size when it got at least twice that. `app/launch.js` holds every rule, and the filters, the list, the dashboard above it (`app/playbook.js`), the breakdown on a film's page (`app/breakdown.js`) and the tests all use it. The reasoning is in `docs/superpowers/specs/2026-12-26-launch-breakdown-design.md`.
 
 ```sh
 npm run numbers              # Refresh every launch's public numbers

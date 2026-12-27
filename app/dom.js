@@ -11,11 +11,23 @@ export const make = (tag, className, ...inside) => {
   element.append(...inside)
   return element
 }
-// Five cells for how many views, orange if it went far past its own followers.
-export function bar(power, spread) {
-  const cells = make('i', spread ? 'bar bar--spread' : 'bar')
-  cells.style.setProperty('--n', power)
-  return cells
+// One bolt for every ten times more views, orange if it went far past its own followers.
+export function bolts(power, spread) {
+  const row = make('i', spread ? 'bolts bolts--spread' : 'bolts')
+  row.style.setProperty('--n', power)
+  return row
+}
+// Drawn with a line, like the bolts.
+const ICONS = {
+  like: 'M8 13.3C4.6 11 2.2 8.9 2.2 6.3a2.95 2.95 0 0 1 5.8-.9 2.95 2.95 0 0 1 5.8.9c0 2.6-2.4 4.7-5.8 7z',
+  save: 'M4.2 2.6h7.6v10.8L8 10.6l-3.8 2.8z',
+  reply: 'M8 2.7c3.2 0 5.7 2.1 5.7 4.8s-2.5 4.8-5.7 4.8c-.5 0-1-.1-1.5-.2L3.7 13.5l.3-2.7C2.9 9.9 2.3 8.8 2.3 7.5 2.3 4.8 4.8 2.7 8 2.7z',
+  repost: 'M2.2 6.2l2.3-2.3 2.3 2.3M4.5 4.1v6.2c0 .8.6 1.4 1.4 1.4h2.5M13.8 9.8l-2.3 2.3-2.3-2.3M11.5 11.9V5.7c0-.8-.6-1.4-1.4-1.4H7.6',
+}
+export function icon(name) {
+  const holder = make('span')
+  holder.innerHTML = `<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICONS[name]}"/></svg>`
+  return holder.firstChild
 }
 export const count = n => n + (n === 1 ? ' film' : ' films')
 

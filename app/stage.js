@@ -1,4 +1,4 @@
-import { bar, one, plainClick, root, toast } from './dom.js'
+import { bolts, one, plainClick, root, toast } from './dom.js'
 import { large } from './film.js'
 import { velocity, wheelUnit } from './gallery.js'
 import { clamp, ease, rubber, swiped } from './motion.js'
@@ -122,7 +122,7 @@ export class Stage {
     one('[data-lead]').dataset.size = letters > 260 ? 's' : letters > 190 ? 'm' : letters > 112 ? 'l' : 'xl'
     this.pulse.hidden = !film.numbers
     if (film.numbers) {
-      one('[data-pulse-views]').replaceChildren(bar(film.power, film.spread), film.count.join(' '))
+      one('[data-pulse-views]').replaceChildren(bolts(film.power, film.spread), film.count.join(' '))
       one('[data-pulse-more]').textContent = film.launch ? 'How it spread' : film.whose
     }
     this.visit.classList.toggle('button--pale', Boolean(film.numbers))

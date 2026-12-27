@@ -66,6 +66,8 @@ export class Player {
     frame.title = film.name
     frame.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture'
     frame.referrerPolicy = 'strict-origin-when-cross-origin'
+    // X's page can come out a pixel taller than its frame, and would take the first notch of the wheel for that.
+    frame.scrolling = 'no'
     frame.src = film.play.url + (film.source === 'x' ? '&theme=dark' : '')
     if (film.source !== 'x') frame.onload = () => this.ready()
     this.media = frame

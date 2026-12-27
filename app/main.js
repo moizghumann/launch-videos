@@ -227,6 +227,7 @@ function fillSearch() {
 }
 
 let shown = ''
+let still = false
 function filter({ address = true } = {}) {
   const query = input.value.trim()
   const hits = find(query)
@@ -243,6 +244,8 @@ function filter({ address = true } = {}) {
   one('[data-types-clear]').classList.toggle('is-on', !filters.plain)
   one('[data-search-count]').textContent = query ? order.length : ''
   fillSearch()
+  // A size chosen in the playbook changes what's below it. What's above stays, so nothing jumps.
+  root.toggleAttribute('data-titled', still && (root.hasAttribute('data-titled') || !root.hasAttribute('data-narrowed')))
   root.toggleAttribute('data-narrowed', narrowed)
   one('[data-none]').hidden = order.length > 0
   one('[data-none-text]').textContent = query ? `Nothing here matches “${query}”${filters.picked.size ? ' with those filters' : ''}.` : 'No film matches all of that.'
@@ -252,8 +255,8 @@ function filter({ address = true } = {}) {
   if (key === shown) return
   const first = !shown
   shown = key
-  list.show(order, { hits: found && order.map(film => found.get(film)), ranked: Boolean(hits) || filters.order !== 'newest', measure: filters.order })
-  if (gallery.view === 'list' && !first) scrollTo(0, 0)
+  list.show(order, { hits: found && order.map(film => found.get(film)), ranked: Boolean(hits) || filters.order !== 'newest', measure: filters.order, choice: filters.choice(pool) })
+  if (gallery.view === 'list' && !first && !still) scrollTo(0, 0)
   if (!first || narrowed || filters.order !== 'newest') gallery.find(order, { grid: narrowed })
   if (first && narrowed) gallery.title?.jump(0)
   if (!first) status.textContent = count(order.length)
@@ -305,13 +308,18 @@ one('[data-types-clear]').addEventListener('click', () => {
   filters.clear()
   filter()
 })
-// What the best of these had in common is above the list, and here the best come first.
-one('[data-see-common]').addEventListener('click', () => {
+list.playbook.onpick = (key, mark) => {
+  still = true
+  filters.choose(key, mark)
+  still = false
+}
+// What worked for these is above the list, and here the best come first.
+one('[data-see-playbook]').addEventListener('click', () => {
   dock.choose(false)
   filters.order = 'beat'
   filter()
   if (gallery.view !== 'list') view('list')
-  const top = () => list.common.el.getBoundingClientRect().top + scrollY - 96
+  const top = () => list.playbook.el.getBoundingClientRect().top + scrollY - 96
   requestAnimationFrame(() => scrollTo({ top: Math.max(0, top()), behavior: drawn ? 'smooth' : 'auto' }))
 })
 one('[data-none-clear]').addEventListener('click', clearFilters)

@@ -9,7 +9,8 @@ const FLOATS = 20 // For each thing drawn.
 const MOST = 400 // Things in one frame.
 const FADE = 200 // A sharper picture's fade in, in ms.
 const STRIP = 20 // The caption's height.
-const BAR = 35 // The bar beside the views, and the space after it.
+const BOLT = new Path2D('M5.7.9 1.3 7.9h3.2l-.6 5.2 4.4-7H5.1z') // As in app/app.css, nine wide.
+const STEP = 8 // From one bolt to the next.
 const WIDE = 16 / 9
 const LARGE = 3 // Large pictures kept.
 const TOUCH = matchMedia('(pointer: coarse)').matches
@@ -626,7 +627,8 @@ export class Scene {
 
   // The name on the left. On the right how far it went, or its number if nobody knows, or its types.
   setType(film, part, row) {
-    const { name, number, types, founder, power, spread, views } = this.films[film]
+    const { name, number, types, founder, power, spread, count } = this.films[film]
+    const views = power ? count[0] : null
     const { pen, gl } = this
     const width = this.captionSize
     pen.setTransform(this.scale, 0, 0, this.scale, 0, 0)
@@ -639,7 +641,8 @@ export class Scene {
     const label = 'FOUNDER-LED'
     const badge = founder ? Math.ceil(pen.measureText(label).width) + 10 : 0
     pen.font = numberFont
-    const numberWidth = power ? pen.measureText(views).width + BAR : pen.measureText(number).width
+    const bolts = power ? power * STEP + 5 : 0 // And the space after them.
+    const numberWidth = pen.measureText(views ?? number).width + bolts
     pen.font = nameFont
     // Where there's no room for all three, the number goes.
     let nameWidth = pen.measureText(name).width
@@ -670,11 +673,13 @@ export class Scene {
     pen.fillStyle = ink(part === 'types' || power ? 0.72 : 0.5)
     pen.textAlign = 'right'
     pen.fillText(text, width, 14.5)
-    if (power && text === views) {
-      const left = width - pen.measureText(views).width - BAR
-      for (let cell = 0; cell < 5; cell++) {
-        pen.fillStyle = cell >= power ? ink(0.2) : spread ? this.accent : ink(0.86)
-        pen.fillRect(left + cell * 6, 5, 4, 9.5)
+    if (bolts && text === views) {
+      const left = width - pen.measureText(views).width - bolts
+      const size = (this.scale * STEP) / 9
+      Object.assign(pen, { strokeStyle: spread ? this.accent : ink(0.86), lineWidth: 1.25, lineJoin: 'round' })
+      for (let bolt = 0; bolt < power; bolt++) {
+        pen.setTransform(size, 0, 0, size, this.scale * (left + bolt * STEP), this.scale * 3.6)
+        pen.stroke(BOLT)
       }
     }
 

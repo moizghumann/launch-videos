@@ -38,13 +38,13 @@ These films were picked for how they look, and many because they went big. The n
 
 1. **A separate dashboard page.** Room for charts, but it splits the site in two and founders would leave the films behind.
 2. **Numbers printed on every card.** Quick, but it turns the wall into a spreadsheet and spoils it for designers.
-3. **One small bar on every card, and the rest a tap away.** Chosen. The wall stays a wall. The filter panel, the list and the film page each answer one question.
+3. **One small mark on every card, and the rest a tap away.** Chosen. The wall stays a wall. The filter panel, the list and the film page each answer one question.
 
 ## The parts
 
-**The energy bar.** Five cells, beside the views, where the film's number used to be.
-Length is views: under 100K, 100K, 1M, 5M, 10M. Colour is how it got there: orange if it was seen at least ten times for each follower, plain if its own audience could account for it.
-A film with no launch numbers of its own keeps its number and gets no bar.
+**The bolts.** One to four stroked lightning bolts beside the views, where the film's number used to be.
+How many is views: one, then one more at 100K, 1M and 10M. Colour is how it got there: orange if it was seen at least ten times for each follower, plain if its own audience could account for it. Orange always means *more than you'd expect*, everywhere on the site.
+A film that nobody posted in public would keep its number and get no bolts.
 
 **Filters**, in five tabs so the panel stays small:
 
@@ -56,16 +56,26 @@ A film with no launch numbers of its own keeps its number and gets no bar.
 
 And an order: newest, most viewed, beat its size, most saved.
 
-**Beat its size** compares a launch with what the number of followers predicts among the launches here (a straight line through both on a log scale). Views per follower alone would hand every prize to accounts with twelve followers.
+**What's usual** is the middle launch here from accounts the same size, in the same four sizes as the filter. **Beat its size** means at least twice that. An earlier version drew a line through followers and views and asked for three times what it predicted; nobody could check that by eye, and it picked nearly the same launches (95 then, 92 now). Views per follower alone would hand every prize to accounts with twelve followers.
 
-**The breakdown**, on each film: views and the bar, a sentence that puts them in proportion, how it did against the typical launch here on likes, saves, talk and reposts, and how it was run.
+**The breakdown**, on each film, answers in this order: how big it got, how people took it, how it compares, how it was run, who passed it on, and where to find others like it.
 
-**What the best did**, at the top of the list: for the launches in view, how often the top third did something compared with the rest. Only with at least 24 launches, and only differences of ten points or more that chance is unlikely to explain.
+- *For every 10,000 views*: likes, saves, replies and quotes, and reposts, each next to the usual. One line marks the usual for all four; whatever goes past it is orange.
+- *Among accounts its size*: every launch from an account its size as a mark along its views, on the same scale for every film, with this one standing out.
+- *How it was run*: one row for each thing the founder decided (news, post, who posted, length, time, thread, big reposts), and how often launches that decided the same beat their size. The small bars show the other options, so a glance says whether it took the better one.
+
+**What spread, and how**, above the list, is the same thing for all launches in view:
+
+- The usual views for each size of account and where the middle half lies. Pressing one narrows everything to that size.
+- For each of those decisions, a bar for every option: the share of launches that took it and got at least twice the usual views. The best one is orange, but only if it's at least ten points ahead of the others and chance would rarely explain it. Otherwise it says there's no clear difference. An option fewer than eight launches took is dashed and never the best. Under 24 launches there are no bars at all.
+- A product can be picked right there, because the question is always *for launches like mine*.
+
+It says what went together, not what caused it.
 
 ## Data
 
 - `launch-numbers.json`: public numbers from X, with the day they were checked. `npm run numbers` refreshes it. It never adds a film.
-- `launch-tags.json`: who posted, the news and the plays, judged from the words of each post. A new film from X needs an entry here before it gets a bar.
+- `launch-tags.json`: who posted, the news and the plays, judged from the words of each post. A new film from X needs an entry here before it gets its bolts.
 - Followers are today's. X doesn't publish what they were on the day.
 - A film from a maker's portfolio, YouTube or a startup's site points at its launch post with `launchPostUrl`, matched by comparing the pictures of both films. Where only the maker's or an investor's post is known, its numbers are shown and labelled, and nothing is compared with them.
 - Never estimated: a film nobody posted in public shows no numbers.

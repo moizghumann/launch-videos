@@ -1,7 +1,8 @@
-import { bar, make, one } from './dom.js'
+import { bolts, make, one } from './dom.js'
 import { norm } from './film.js'
 import { GROUPS, lift, MEANING, NAMES, ORDERS, RATES } from './launch.js'
 
+const LEGEND = [[2, false, '100K views'], [3, false, '1M'], [4, false, '10M'], [1, true, 'Ten or more for each follower']]
 const RANKS = { views: ({ numbers }) => numbers?.views, beat: ({ launch }) => launch && lift(launch, norm()), saved: ({ launch }) => launch && RATES.saved(launch) }
 
 // What the films are narrowed down by, and their order. Everything chosen has to be true of a film,
@@ -46,6 +47,14 @@ export class Filters {
     this.changed()
   }
 
+  // In one group only this, or nothing.
+  choose(key, mark) {
+    for (const other of Object.keys(this.picksOf(key))) this.picked.delete(other)
+    if (mark) this.picked.add(mark)
+    this.last = mark
+    this.changed()
+  }
+
   only(mark) {
     this.clear()
     this.picked.add(mark)
@@ -63,6 +72,15 @@ export class Filters {
   test(film, but = []) {
     for (const mark of this.picked) if (!but.includes(mark) && !film.marks.has(mark)) return false
     return true
+  }
+
+  picksOf(key) { return this.groups.find(group => group.key === key).picks }
+
+  // For the playbook: the size and the types chosen and, from a list of films, those that would match with any size.
+  choice(films) {
+    const [sizes, types] = ['size', 'type'].map(key => Object.keys(this.picksOf(key)))
+    const chosen = marks => marks.filter(mark => this.picked.has(mark))
+    return { size: chosen(sizes)[0], types: chosen(types), films: films.filter(film => this.test(film, sizes)) }
   }
 
   // From a list of films, those that match, in the order that was asked for.
@@ -148,7 +166,7 @@ export class Filters {
     const { key, hint } = this.groups.find(group => group.key === this.tab)
     const chosen = this.picked.has(this.last) && this.groupOf.get(this.last).key === key && MEANING[this.last]
     if (chosen || key !== 'result') this.el.hint.textContent = chosen || hint
-    else this.el.hint.replaceChildren(bar(3, false), ' Longer is more views. ', bar(3, true), ' Orange went far past its own followers.')
+    else this.el.hint.replaceChildren(...LEGEND.map(([power, spread, text]) => make('span', '', bolts(power, spread), text)))
     this.el.hint.hidden = !this.el.hint.textContent
   }
 

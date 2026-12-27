@@ -1,5 +1,5 @@
 import raw from 'virtual:films'
-import { ASIDES, cells, marksOf, reach, short, spread, times, unpack, unpackAside, usual } from './launch.js'
+import { ASIDES, level, marksOf, reach, short, spread, times, unpack, unpackAside, usual } from './launch.js'
 
 // How the sheet of small pictures is divided, the addresses of its bands, and a tiny blurred copy.
 export const { grid, sheet, blur } = raw
@@ -29,7 +29,7 @@ class Film {
     this.numbers = this.launch ?? this.aside
     if (this.numbers) {
       const { views, likes } = this.numbers
-      this.power = views ? cells(views) : 0
+      this.power = views ? level(views) : 0
       this.count = [short(views || likes), views ? 'views' : 'likes']
     }
   }

@@ -1,4 +1,4 @@
-import { cells, lift, marksOf, moment, NAMES, pack, packAside, postedAt, reach, short, spread, times, usual } from '../app/launch.js'
+import { level, lift, marksOf, moment, NAMES, pack, packAside, postedAt, reach, short, spread, times, usual } from '../app/launch.js'
 import { playback } from './playback-source.mjs'
 
 const EMOJI = /\p{Emoji_Presentation}|\p{Emoji_Modifier}|[\u2190-\u21ff\u2700-\u27bf\u2b00-\u2bff\ufe0f\u200d]/gu
@@ -134,7 +134,7 @@ function facts({ launch, founder, how, post }, norm) {
   const marks = marksOf({ ...launch, plays: [...launch.plays, ...(founder ? ['Founder-led'] : [])] }, norm)
   return {
     views, likes, reposts, quotes, replies, saves, followersNow: followers, viewsPerFollower: Number(reach(launch).toPrecision(3)), timesUsualForSize: Number(lift(launch, norm).toPrecision(2)),
-    power: cells(views), pastItsAudience: spread(launch), postedBy: person ? 'person' : 'company', posted: `${day} ${hour}:00 Pacific`, postsInThread: posts, largeAccountsThatShared: large,
+    power: level(views), pastItsAudience: spread(launch), postedBy: person ? 'person' : 'company', posted: `${day} ${hour}:00 Pacific`, postsInThread: posts, largeAccountsThatShared: large,
     ...(how.hn && { hackerNews: { points: how.hn[1], url: 'https://news.ycombinator.com/item?id=' + how.hn[0] } }),
     marks: marks.map(mark => NAMES[mark]), ...(post && { post }), checked: how.checked,
   }
@@ -149,7 +149,7 @@ export function machinePages(films) {
   const norm = usual(films.flatMap(film => film.launch ?? []))
   const list = films.map(({ id, number, name, note, by, url, seconds, ...film }) => ({ id, number, name, note, by, types: typesOf(film).split(', '), date: when(film), seconds, url, page: '/videos/' + id, launch: facts(film, norm), otherNumbers: film.aside && others(film) }))
   return {
-    'films.json': JSON.stringify({ name: 'Launch Videos', description: about(films.length), launches: 'Public numbers from X on the day in "checked". Followers are from that day too, not launch day. "otherNumbers" are of a post that isn’t the launch: a maker’s, an investor’s or YouTube’s. They say nothing about how the launch went.', count: films.length, films: list }, null, 2),
+    'films.json': JSON.stringify({ name: 'Launch Videos', description: about(films.length), launches: 'Public numbers from X on the day in "checked". Followers are from that day too, not launch day. "timesUsualForSize" is its views next to the middle launch here from accounts its size. "power" goes from 1 to 4, one more at 100K, 1M and 10M views. "otherNumbers" are of a post that isn’t the launch: a maker’s or an investor’s. They say nothing about how the launch went.', count: films.length, films: list }, null, 2),
     'llms.txt': `# Launch Videos\n\n> ${about(films.length)}\n\n## Films\n\n` + list.map(film => `- [${film.name}](${film.url}) (${film.number}, by ${film.by}): ${film.note} Type: ${film.types.join(', ')}. ${film.date}.${spoken(film.launch)} Page: ${film.page}`).join('\n') + '\n',
     'ai.html': `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Launch Videos, for machines</title><meta name="theme-color" content="#11100f"><style>
 body{margin:0 auto;max-width:720px;padding:32px 20px 96px;background:#11100f;color:#f2efe8;font:16px/1.6 -apple-system,BlinkMacSystemFont,Inter,sans-serif;color-scheme:dark}

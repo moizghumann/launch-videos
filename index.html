@@ -70,14 +70,14 @@
 
       <section class="films" id="films" aria-labelledby="films-title" tabindex="-1">
         <h2 class="unseen" id="films-title">The films</h2>
-        <section class="common" aria-labelledby="common-title" data-common hidden>
-          <div class="common__lead"><h3 id="common-title">What spread, and how</h3><p data-common-count></p></div>
-          <div class="common__body">
-            <dl class="common__stats" data-common-stats></dl>
-            <p class="common__key" data-common-key>What the <span class="common__best">best third</span> did more often than <span class="common__rest">the rest</span></p>
-            <ul class="common__rows" role="list" data-common-rows></ul>
-            <p data-common-none hidden></p>
-            <p class="common__small">Best is furthest past what’s usual for its number of followers. It shows what went together, not what caused it. These films were picked by hand, so most launches get less.</p>
+        <section class="playbook" aria-labelledby="playbook-title" data-playbook hidden>
+          <div class="playbook__lead"><h3 id="playbook-title">What spread, and how</h3><p data-playbook-count></p></div>
+          <div class="playbook__board">
+            <p class="playbook__say" id="sizes-say">Usual views by followers. Pick your size.</p>
+            <div class="sizes" role="group" aria-labelledby="sizes-say" data-sizes></div>
+            <div class="playbook__say playbook__say--pick"><p data-playbook-say></p><label class="order"><span class="unseen">Product</span><select data-playbook-type></select><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 6.5 3 3 3-3"/></svg></label></div>
+            <ul class="choices" role="list" data-choices></ul>
+            <p class="playbook__small">This shows what went together, not what caused it: a launch that’s taking off also gets more reposts. These films were picked by hand, so most launches get fewer views.</p>
           </div>
         </section>
         <ol class="films__best" role="list" data-best hidden></ol>
@@ -147,7 +147,7 @@
             <button class="tray__clear" type="button" data-types-clear>Clear</button>
             <label class="order"><span class="unseen">Order</span><select data-order></select><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 6.5 3 3 3-3"/></svg></label>
           </div>
-          <button class="tray__see" type="button" data-see-common>What the best did</button>
+          <button class="tray__see" type="button" data-see-playbook>What spread, and how<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6.5 5 3 3-3 3"/></svg></button>
         </div>
         <form class="search" role="search" action="/" data-search-form>
           <label class="search__label" for="search">

@@ -1,8 +1,8 @@
-import { bar, count, idle, make, one, root } from './dom.js'
+import { bolts, count, idle, make, one, root } from './dom.js'
 import { grid, norm, sheet } from './film.js'
 import { clamp } from './motion.js'
-import { Common } from './common.js'
 import { lift, RATES, times } from './launch.js'
+import { Playbook } from './playbook.js'
 import { marked } from './search.js'
 
 const monthName = new Intl.DateTimeFormat('en', { month: 'long', year: 'numeric', timeZone: 'UTC' })
@@ -33,7 +33,7 @@ const MEASURES = {
 export class List {
   el = one('#films')
   best = one('[data-best]')
-  common = new Common()
+  playbook = new Playbook()
   parts = [] // Runs of rows in sight of the filters: { films, rows }.
   spare = []
   filled = new Set()
@@ -45,7 +45,7 @@ export class List {
 
   constructor(films) {
     this.films = films
-    this.next = { order: films.map(film => film.index) }
+    this.next = { order: films.map(film => film.index), choice: { types: [], films } }
     addEventListener('resize', () => { this.map = null })
     addEventListener('scroll', () => { this.y = scrollY }, { passive: true })
     new ResizeObserver(() => { this.map = null }).observe(one('.page'))
@@ -78,9 +78,9 @@ export class List {
   }
 
   // `hits` come from a search. `ranked` films are in an order of their own, so the months go.
-  // Without that the months stay, minus the films left out.
-  show(order, { hits, ranked, measure } = {}) {
-    this.next = { order, hits, ranked, measure }
+  // Without that the months stay, minus the films left out. `choice` is for the playbook.
+  show(order, { hits, ranked, measure, choice }) {
+    this.next = { order, hits, ranked, measure, choice }
     // In the gallery nobody sees the rows, so they can wait until there's time.
     if (root.dataset.view === 'list' || !root.dataset.scene) this.settle()
     else {
@@ -94,7 +94,7 @@ export class List {
     clearTimeout(this.later)
     if (!this.next) return
     this.build()
-    const { order, hits, ranked } = this.next
+    const { order, hits, ranked, choice } = this.next
     this.measure = MEASURES[this.next.measure]
     this.next = this.map = null
     const kept = new Set(order)
@@ -104,7 +104,7 @@ export class List {
       if (film.row.hidden !== out) film.row.hidden = out
       film.hits = found.get(film.index)
     }
-    this.common.show(order.map(film => this.films[film]))
+    this.playbook.show(order.map(film => this.films[film]), choice)
     this.best.hidden = !ranked
     if (ranked) this.best.append(...order.map(film => this.films[film].row))
     for (const { rows, films, section, total } of this.groups) {
@@ -215,7 +215,7 @@ export class List {
     film.body.measure = this.measure
     if (!film.numbers) return pulse.replaceChildren()
     const [count, of] = film.count
-    pulse.replaceChildren(bar(film.power, film.spread), make('span', 'row__views', count, of === 'views' ? make('span', 'unseen', ' views') : ' ' + of), ' ', make('span', 'row__reach', film.whose ?? this.measure?.(film) ?? film.reach + ' followers'))
+    pulse.replaceChildren(bolts(film.power, film.spread), make('span', 'row__views', count, of === 'views' ? make('span', 'unseen', ' views') : ' ' + of), ' ', make('span', 'row__reach', film.whose ?? this.measure?.(film) ?? film.reach + ' followers'))
   }
 
   undress(film) {

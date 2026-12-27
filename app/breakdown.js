@@ -1,24 +1,17 @@
-import { bar, make, one } from './dom.js'
-import { breakdown, norm } from './film.js'
-import { GROUPS, length, lift, marksOf, MEANING, NAMES, postedAt, RATES, short, times, wait } from './launch.js'
+import { bolts, icon, make, one } from './dom.js'
+import { breakdown, launches, norm } from './film.js'
+import { along, GROUPS, length, lift, marksOf, MEANING, NAMES, odds, percent, postedAt, RATES, short, spread, standing, times } from './launch.js'
 
-const posted = new Intl.DateTimeFormat('en', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'America/Los_Angeles' })
-const dayOnly = new Intl.DateTimeFormat('en', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
-const REACTIONS = { liked: 'Liked', saved: 'Saved', talked: 'Replied or quoted', shared: 'Reposted' }
+const dayIn = timeZone => new Intl.DateTimeFormat('en', { month: 'long', day: 'numeric', year: 'numeric', timeZone })
+const [posted, checked] = [dayIn('America/Los_Angeles'), dayIn('UTC')]
+const clock = new Intl.DateTimeFormat('en', { weekday: 'short', hour: 'numeric', minute: '2-digit', timeZone: 'America/Los_Angeles' })
+const REACTIONS = { liked: ['like', 'Likes'], saved: ['save', 'Saves'], talked: ['reply', 'Replies, quotes'], shared: ['repost', 'Reposts'] }
+const TOTALS = { likes: 'like', saves: 'save', replies: 'reply', reposts: 'repost' }
+const RUN = { news: 'News', said: 'Post', by: 'Posted by', length: 'Length', time: 'Time', thread: 'Thread', large: 'Big reposts' }
 const SIZES = Object.keys(GROUPS[1].picks)
 const MOST = 2.5 // Times the usual, at the end of a line.
 const QUIET = 7 // Likes for ten thousand views. Fewer than this on a lot of views is unusual.
 
-const link = (text, href) => {
-  const a = make('a', '', text)
-  Object.assign(a, { href, target: '_blank', rel: 'noopener' })
-  return a
-}
-const account = handle => link('@' + handle, 'https://x.com/' + handle)
-function table() {
-  const facts = make('dl', 'told__facts')
-  return { facts, fact: (name, ...value) => facts.append(make('div', '', make('dt', '', name), make('dd', '', ...value))) }
-}
 const ASIDE = {
   maker: 'On the post of whoever made this film. Nobody could find the film in a launch post, so how the launch went isn’t known.',
   backer: 'On an investor’s post about the launch. The startup’s own couldn’t be found, so this isn’t compared with other launches.',
@@ -30,6 +23,13 @@ const CUT = {
   other: 'The post used another film for the same launch, so these are the launch’s numbers, not this film’s.',
 }
 const plural = (n, word) => n + ' ' + word + (n === 1 ? '' : 's')
+const order = n => n + (['th', 'st', 'nd', 'rd'][n % 100 > 10 && n % 100 < 14 ? 0 : n % 10] ?? 'th')
+const soon = seconds => (seconds < 60 ? seconds + 's' : seconds < 3600 ? Math.round(seconds / 60) + 'm' : seconds < 86400 ? Math.round(seconds / 3600) + 'h' : Math.round(seconds / 86400) + 'd')
+const say = text => make('p', 'told__say', text)
+const link = (text, href) => Object.assign(make('a', '', text), { href, target: '_blank', rel: 'noopener' })
+const account = handle => link('@' + handle, 'https://x.com/' + handle)
+const list = (className, ...items) => Object.assign(make('ul', className, ...items), { role: 'list' })
+const part = (className, name, aside, ...inside) => make('section', 'told__part ' + className, make('div', 'told__name', make('h4', '', name), make('p', '', aside)), ...inside)
 
 // How it compares with what's usual here for as many followers.
 export function verdict(launch, usual) {
@@ -59,76 +59,115 @@ export class Breakdown {
 
   draw() {
     const { film, how } = this
-    if (!film.launch) return this.aside()
-    const { launch } = film
+    const { launch, aside } = film
+    if (!launch) {
+      const text = aside ? ASIDE[aside.kind] : 'Nobody seems to have posted this launch where views are counted in public.'
+      this.el.replaceChildren(this.head(aside, text), make('div', 'told__foot', ...(aside ? [this.source(film.posted ? 'X' : 'YouTube')] : [])))
+      return
+    }
     const usual = norm()
-    const head = make('div', 'told__head',
-      make('h3', 'told__title', bar(film.power, film.spread), ' ' + film.count.join(' ')),
-      make('p', 'told__say', `${film.reach.slice(0, -1)} ${film.reach === '1×' ? 'view' : 'views'} for each of its ${short(launch.followers)} followers. ${verdict(launch, usual)}`.replace(/^u/, 'U')))
-    if (CUT[how?.cut]) head.append(make('p', 'told__say', CUT[how.cut]))
-    if (launch.views >= 5e5 && RATES.liked(launch) < QUIET) head.append(make('p', 'told__say', 'It was seen far more than it was liked. Ads can do that, and so can a very wide audience. Public numbers can’t tell which.'))
-
-    const rates = make('ul', 'told__rates')
-    rates.role = 'list'
-    for (const [kind, name] of Object.entries(REACTIONS)) {
-      const rate = RATES[kind](launch)
-      const by = rate / (usual[kind] || 1)
-      const line = make('i', by >= 1.25 ? 'told__line told__line--more' : 'told__line')
-      line.style.setProperty('--by', Math.min(1, by / MOST).toFixed(3))
-      rates.append(make('li', '', make('span', '', name), line, make('span', 'told__rate', rate < 9.95 ? rate.toFixed(1) : String(Math.round(rate))), make('span', 'told__by', times(by), make('span', 'unseen', ' the usual'))))
-    }
-    const reactions = make('section', 'told__part', make('h4', '', 'For every 10,000 views'), rates, make('p', 'told__small', 'The mark is what’s usual here.'))
-
-    const { facts, fact } = table()
-    const [handle, post] = film.posted
-    if (how?.open) fact('Opened with', '“' + how.open.replace(/^["“]|["”]$/g, '') + '”')
-    fact('Posted', posted.format(postedAt(post)) + ' Pacific')
-    fact('By', account(handle), launch.person ? ', a person’s own account' : ', the company’s account')
-    if (launch.posts > 1) fact('Followed by', plural(launch.posts - 1, 'more post') + (how?.next !== undefined ? `, ${launch.posts > 2 ? 'the first ' : ''}${wait(how.next)} later` : ''))
-    if (launch.large) {
-      const { by = [], names = launch.large, pages = 0, seen } = how ?? {}
-      const others = names - by.length
-      const more = [others > 0 && `${by.length ? others + ' more' : plural(others, 'account')} over 100K followers`, pages > 0 && plural(pages, 'quote, meme or sports page')].filter(Boolean)
-      const known = by.flatMap(([handle, followers], i) => [i ? ', ' : '', account(handle), ' ' + short(followers)])
-      fact('Reposted by', ...known, (known.length && more.length ? ', and ' : '') + more.join(', and '), seen ? ` (from the latest ${seen} reposts)` : '')
-    }
-    if (how?.named) fact('Tagged', `${plural(how.named, 'account')} in the post. ${how.thanked ? how.thanked + ' of them reposted it.' : 'None of them reposted it.'}`)
-    if (how?.hn) fact('Hacker News', link(short(how.hn[1]) + ' points', 'https://news.ycombinator.com/item?id=' + how.hn[0]))
-    if (launch.seconds) fact('Length', length(launch.seconds))
-    const run = make('section', 'told__part', make('h4', '', 'How it was run'), facts)
-
-    const marks = marksOf(launch, usual)
-    const picks = make('ul', 'told__picks', ...marks.map(mark => {
-      const tag = make('button', 'tag', NAMES[mark] + (SIZES.includes(mark) ? ' followers' : ''))
-      tag.type = 'button'
-      if (MEANING[mark]) tag.title = MEANING[mark]
-      tag.addEventListener('click', () => this.onpick(mark))
-      return make('li', '', tag)
-    }))
-    picks.role = 'list'
-    picks.setAttribute('aria-label', 'Find launches like it')
-    this.el.replaceChildren(head, reactions, run, make('div', 'told__foot', picks, this.source('X', ' Followers are from then too, not launch day.')))
-  }
-
-  source = (place, more = '') => make('p', 'told__small', `Public numbers from ${place}${this.how ? ', checked ' + dayOnly.format(new Date(this.how.checked)) : ''}.${more}`)
-
-  // Numbers that aren't the launch's own: what they are, and whose. Nothing is compared.
-  aside() {
-    const { film } = this
-    const { aside } = film
-    const say = text => make('p', 'told__say', text)
-    if (!aside) return this.el.replaceChildren(make('h3', 'told__title', 'No public numbers'), say('Nobody seems to have posted this launch where views are counted in public.'))
-    const { facts, fact } = table()
-    for (const [name, kind] of [['Likes', 'likes'], ['Saves', 'saves'], ['Reposts', 'reposts'], ['Quotes', 'quotes'], ['Replies', 'replies']]) if (aside[kind]) fact(name, aside[kind].toLocaleString('en'))
-    if (film.posted) {
-      const [handle, post] = film.posted
-      fact('Posted', posted.format(postedAt(post)) + ' Pacific')
-      fact('By', account(handle), ', ' + short(aside.followers) + ' followers')
-    }
+    const reach = `${film.reach.slice(0, -1)} ${film.reach === '1×' ? 'view' : 'views'} for each of its ${short(launch.followers)} followers. `
     this.el.replaceChildren(
-      make('div', 'told__head', make('h3', 'told__title', ...(film.power ? [bar(film.power, false), ' '] : []), film.count.join(' ')), say(ASIDE[aside.kind]), ...(CUT[this.how?.cut] ? [say(CUT[this.how.cut])] : [])),
-      make('section', 'told__part', make('h4', '', 'How it was received'), facts),
-      make('div', 'told__foot', this.source(film.posted ? 'X' : 'YouTube')),
+      this.head(launch, (reach + verdict(launch, usual)).replace(/^u/, 'U'),
+        launch.views >= 5e5 && RATES.liked(launch) < QUIET && 'It was seen far more than it was liked. Ads can do that, and so can a very wide audience. Public numbers can’t tell which.'),
+      make('div', 'told__side', this.rates(launch, usual), this.place(launch)),
+      this.run(launch, usual),
+      ...(launch.large || how?.named || how?.hn ? [this.people(launch, how ?? {})] : []),
+      make('div', 'told__foot', this.alike(marksOf(launch, usual)), this.source('X', ' Followers are from then too, not launch day.')),
     )
   }
+
+  // The number everything else is about, what it means, and the first thing people read.
+  head(numbers, ...text) {
+    const { film, how } = this
+    const title = make('h3', 'told__title', ...(film.power ? [bolts(film.power, film.spread)] : []), numbers ? film.count.join(' ') : 'No public numbers')
+    const totals = Object.entries(TOTALS).filter(([kind]) => numbers?.[kind]).map(([kind, name]) => make('li', '', icon(name), short(numbers[kind]), make('span', 'unseen', ' ' + kind)))
+    const [handle, post] = (numbers && film.posted) || []
+    const by = handle && make('p', 'told__by', account(handle), ', ' + posted.format(postedAt(post)))
+    return make('div', 'told__head',
+      make('div', 'told__top', title, ...(totals.length ? [list('told__totals', ...totals)] : [])),
+      ...[...text, CUT[how?.cut]].filter(Boolean).map(say),
+      ...(how?.open ? [make('blockquote', 'told__open', '“' + how.open.replace(/^["“]|["”]$/g, '').replaceAll('\'', '’') + '”')] : []), ...(by ? [by] : []))
+  }
+
+  // Each way people answered, next to the usual. What's past the usual is orange.
+  rates(launch, usual) {
+    const rows = Object.entries(REACTIONS).map(([kind, [name, label]]) => {
+      const rate = RATES[kind](launch)
+      const by = rate / (usual[kind] || 1)
+      const line = make('i', by > MOST ? 'rates__line rates__line--on' : 'rates__line')
+      line.style.setProperty('--by', Math.min(1, by / MOST).toFixed(3))
+      return make('li', '', icon(name), make('span', '', label), line, make('span', 'rates__rate', rate < 9.95 ? rate.toFixed(1) : String(Math.round(rate))),
+        make('span', by >= 1.95 ? 'rates__by rates__by--more' : 'rates__by', times(by), make('span', 'unseen', ' the usual')))
+    })
+    rows.push(Object.assign(make('li', 'rates__usual', make('span', '', 'usual')), { ariaHidden: 'true' }))
+    return part('', 'For every 10,000 views', 'Next to the usual', list('rates', ...rows))
+  }
+
+  // Every launch from an account its size, each at its views, and this one among them.
+  // The scale is the same for every film. Each step to the right is ten times more.
+  place(launch) {
+    const { views, at } = standing(launch, launches)
+    const put = (element, n) => {
+      element.style.left = (along(n) * 100).toFixed(1) + '%'
+      return element
+    }
+    const marks = views.map((n, i) => put(make('i', i !== at ? '' : spread(launch) ? 'is-it is-far' : 'is-it'), n))
+    const line = make('div', 'field', ...marks, ...[1e3, 1e4, 1e5, 1e6, 1e7].map(n => put(make('span', '', short(n)), n)))
+    line.ariaHidden = 'true'
+    const rank = views.length - at
+    return part('', 'Among accounts its size', `${rank === 1 ? 'Most' : order(rank) + ' most'} seen of ${views.length}`, line)
+  }
+
+  // What was chosen, and how often launches here that chose the same beat their size.
+  run(launch, usual) {
+    const { how } = this
+    const own = {
+      length: () => length(launch.seconds),
+      time: () => clock.format(postedAt(this.film.posted[1])).replace('AM', 'am').replace('PM', 'pm') + ' PT',
+      thread: () => (launch.posts > 1 ? plural(launch.posts, 'post') + (how?.next === undefined ? '' : ', next in ' + soon(how.next)) : 'One post'),
+      large: () => (launch.large ? String(launch.large) : 'None'),
+    }
+    const rows = odds(launches, usual).flatMap(({ key, options, best, clear }) =>
+      options.flatMap((option, i) => (option.has(launch) ? [i] : [])).map((at, nth) => {
+        const { name, share, few, n } = options[at]
+        const spark = make('span', 'spark', ...options.map((option, i) => {
+          const bar = make('i', i === at ? (clear && best === at ? 'is-it is-far' : 'is-it') : '')
+          bar.style.height = Math.min(100, Math.max(8, (option.few ? 0 : option.share) * 165)).toFixed(0) + '%'
+          return bar
+        }))
+        spark.ariaHidden = 'true'
+        return make('li', '', make('span', 'run__name', nth ? '' : RUN[key]), make('span', 'run__own', own[key]?.() ?? name), spark,
+          few ? make('span', 'run__share run__share--few', 'only ' + n) : make('span', 'run__share', percent(share), make('span', 'unseen', ' beat their size')))
+      }))
+    return part('told__run', 'How it was run', 'Beat their size', list('run', ...rows), make('p', 'told__small', 'Out of the launches here that did the same, how many got at least twice the usual views.'))
+  }
+
+  // Who passed it on, from the largest, and who was asked to.
+  people(launch, { by = [], names = launch.large, pages = 0, seen, named, thanked, hn }) {
+    const others = names - by.length
+    const more = [others > 0 && `${by.length ? others + ' more' : plural(others, 'account')} over 100K followers`, pages > 0 && plural(pages, 'quote, meme or sports page')].filter(Boolean).join(', and ')
+    const rest = [
+      named && `Tagged ${plural(named, 'account')} in the post${thanked ? `, and ${thanked} of them reposted it.` : '. None of them reposted it.'}`,
+      hn && [link(plural(hn[1], 'point'), 'https://news.ycombinator.com/item?id=' + hn[0]), ' on Hacker News.'],
+    ].filter(Boolean)
+    const known = by.toSorted((a, b) => b[1] - a[1]).map(([handle, followers]) => make('li', '', account(handle), ' ' + short(followers)))
+    return part('told__wide', launch.large ? 'Who reposted it' : named ? 'Who it tagged' : 'Elsewhere', launch.large && seen ? `From its latest ${seen} reposts` : '',
+      ...(launch.large ? [list('people', ...known, ...(more ? [make('li', '', (by.length ? 'and ' : '') + more)] : []))] : []),
+      ...(rest.length ? [make('p', 'told__more', ...rest.flatMap((text, i) => [i ? ' ' : '', text].flat()))] : []))
+  }
+
+  alike(marks) {
+    const picks = list('told__picks', ...marks.map(mark => {
+      const pick = make('button', 'pick', NAMES[mark] + (SIZES.includes(mark) ? ' followers' : ''))
+      pick.type = 'button'
+      if (MEANING[mark]) pick.title = MEANING[mark]
+      pick.addEventListener('click', () => this.onpick(mark))
+      return make('li', '', pick)
+    }))
+    picks.setAttribute('aria-label', 'Find launches like it')
+    return make('div', '', make('p', 'told__small', 'Find launches like it'), picks)
+  }
+
+  source = (place, more = '') => make('p', 'told__small', `Public numbers from ${place}${this.how ? ', checked ' + checked.format(new Date(this.how.checked)) : ''}.${more}`)
 }
