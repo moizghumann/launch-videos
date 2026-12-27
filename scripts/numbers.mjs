@@ -63,6 +63,20 @@ async function read(id) {
 // Only how it was received: whoever made a film, or put money into it, didn't run its launch.
 const received = ({ views, likes, retweets: reposts, quotes, replies, bookmarks, author }) => ({ views: views ?? 0, likes, reposts, quotes: quotes ?? 0, replies, saves: bookmarks ?? 0, followers: author.followers })
 
+// What YouTube's own page says about a film nobody could find on X. It leaves out likes when a channel hides them.
+export function countsOf(page) {
+  const count = pattern => Number((page.match(pattern)?.[1] ?? '0').replaceAll(',', ''))
+  const views = count(/"originalViewCount":"?(\d+)/)
+  return views ? { views, likes: count(/along with ([\d,]+) other people/) } : null
+}
+async function watch(id) {
+  // YouTube sometimes wants proof that a visitor is human. Then the film keeps the numbers it had.
+  const response = await fetch('https://www.youtube.com/watch?hl=en&v=' + id, { headers: { 'accept-language': 'en' }, redirect: 'manual', signal: AbortSignal.timeout(20_000) })
+  const counts = response.ok && countsOf(await response.text())
+  if (!counts) throw new Error('YouTube didn’t show its numbers')
+  return counts
+}
+
 async function look({ id, linked }, by, hn) {
   const tweet = await read(id)
   if (by === 'studio' || by === 'backer' || !tweet.views) return received(tweet)
@@ -86,13 +100,14 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const [videos, tags, numbers] = [await loadCatalog(), await load('launch-tags.json'), await load('launch-numbers.json')]
   const only = process.argv.slice(2)
   const posted = videos.filter(video => !video.excludedFromCatalog && postOf(video))
-  const waiting = posted.filter(({ id }) => tags[id] && (!only.length || only.includes(id)))
+  const tube = videos.filter(video => !video.excludedFromCatalog && !postOf(video) && video.source === 'youtube')
+  const waiting = [...posted.filter(({ id }) => tags[id]), ...tube].filter(({ id }) => !only.length || only.includes(id))
   const untagged = posted.filter(({ id }) => !tags[id])
   let failed = 0
   // Three at a time: the service is free and shared.
   await Promise.all(Array.from({ length: 3 }, async () => {
     for (let video; (video = waiting.shift());) {
-      try { numbers.posts[video.id] = await look(postOf(video), tags[video.id].by, numbers.posts[video.id]?.hn) } catch (error) {
+      try { numbers.posts[video.id] = postOf(video) ? await look(postOf(video), tags[video.id].by, numbers.posts[video.id]?.hn) : await watch(video.id.slice(3)) } catch (error) {
         failed++
         console.warn(video.title, error.message)
       }

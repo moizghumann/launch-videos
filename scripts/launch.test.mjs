@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises'
 import { test } from 'node:test'
 import { busiest, cells, clock, common, GROUPS, length, lift, marksOf, median, moment, pack, packAside, postedAt, short, spread, times, unpack, unpackAside, usual, wait } from '../app/launch.js'
 import { breakdowns, filmList, machinePages, openingOf, packed, postOf } from './film-list.mjs'
-import { general, launchOf } from './numbers.mjs'
+import { countsOf, general, launchOf } from './numbers.mjs'
 
 const launch = more => ({ views: 1e6, followers: 1e4, likes: 2000, saves: 1000, reposts: 200, quotes: 100, replies: 200, posts: 1, large: 0, seconds: 45, day: 'Tue', hour: 9, person: false, plays: [], news: ['product'], ...more })
 const read = async name => JSON.parse(await readFile(new URL('../' + name, import.meta.url), 'utf8'))
@@ -138,4 +138,11 @@ test('a film can point at the post it was launched with', () => {
   assert.equal(list(tube, undefined, null).aside, undefined)
   const aside = { kind: 'backer', views: 1_234_567, followers: 10, likes: 9, saves: 8, reposts: 7, quotes: 6, replies: 5 }
   assert.deepEqual(unpackAside(packAside(aside)), { ...aside, views: 1_235_000 })
+})
+
+test('reads what YouTube’s page says, and nothing when it won’t say', () => {
+  const page = '{"viewCount":{"videoViewCountRenderer":{"viewCount":{"simpleText":"31,792 views"},"originalViewCount":"31792"}},"label":"like this video along with 1,735 other people"}'
+  assert.deepEqual(countsOf(page), { views: 31792, likes: 1735 })
+  assert.deepEqual(countsOf('"originalViewCount":"92949"'), { views: 92949, likes: 0 })
+  assert.equal(countsOf('Sign in to confirm you’re not a bot'), null)
 })

@@ -40,7 +40,7 @@ npm run numbers -- x-123     # Or only some
 - When the launch post can't be found, use `"by": "studio"` for the maker's own post, or `"by": "backer"` for an investor's, such as Y Combinator's. Those numbers are shown with whose they are, and never count in the filters, the patterns or what's usual.
 - `launches.json` is built from both and only loads when someone opens a film's breakdown.
 
-Followers are counted on the day of the check, not launch day. X shows no view counts for posts from before the end of 2022, so those show likes. A film nobody posted in public has no numbers.
+Followers are counted on the day of the check, not launch day. X shows no view counts for posts from before the end of 2022, so those show likes. A film that's only on YouTube shows its views there; YouTube sometimes refuses to answer, and then the film keeps the numbers it had. A film nobody posted in public has no numbers.
 
 ## Free ingestion
 
