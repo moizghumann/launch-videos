@@ -687,7 +687,8 @@
     "square": false,
     "publishedAt": "2026-12-16T14:43:10.000Z",
     "classification": "reviewed",
-    "posterUrl": "/posters/creator-calmea-launch.jpg"
+    "posterUrl": "/posters/creator-calmea-launch.jpg",
+    "excludedFromCatalog": true
   },
   {
     "id": "yt-6jYgX526zS8",
@@ -2913,7 +2914,8 @@
     "square": false,
     "publishedAt": "2026-11-02T00:05:56.000Z",
     "classification": "reviewed",
-    "posterUrl": "/posters/creator-kanopy-launch.jpg"
+    "posterUrl": "/posters/creator-kanopy-launch.jpg",
+    "excludedFromCatalog": true
   },
   {
     "id": "x-2116198551814623370",
@@ -5757,7 +5759,8 @@
     "square": false,
     "publishedAt": "2026-09-16T07:18:07.000Z",
     "classification": "reviewed",
-    "posterUrl": "/posters/creator-memorable-launch.jpg"
+    "posterUrl": "/posters/creator-memorable-launch.jpg",
+    "excludedFromCatalog": true
   },
   {
     "id": "x-2099889216293335279",
@@ -5882,7 +5885,8 @@
     "square": false,
     "publishedAt": "2026-09-12T02:41:05.000Z",
     "classification": "reviewed",
-    "posterUrl": "/posters/creator-openscaffold-launch.jpg"
+    "posterUrl": "/posters/creator-openscaffold-launch.jpg",
+    "excludedFromCatalog": true
   },
   {
     "id": "x-2098409362041753708",
@@ -6157,7 +6161,8 @@
     "square": false,
     "publishedAt": "2026-09-02T01:33:22.000Z",
     "classification": "reviewed",
-    "posterUrl": "/posters/creator-orca-aerospace-launch.jpg"
+    "posterUrl": "/posters/creator-orca-aerospace-launch.jpg",
+    "excludedFromCatalog": true
   },
   {
     "id": "x-2094849375763886555",
@@ -9728,7 +9733,8 @@
     "square": false,
     "publishedAt": "2026-05-01T23:00:28.000Z",
     "classification": "reviewed",
-    "posterUrl": "/posters/creator-youart-launch.jpg"
+    "posterUrl": "/posters/creator-youart-launch.jpg",
+    "excludedFromCatalog": true
   },
   {
     "id": "x-2050212123997851870",
