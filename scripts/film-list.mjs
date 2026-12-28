@@ -77,7 +77,7 @@ export function filmList(videos, sources = {}, tags = {}, numbers = { posts: {} 
     id: video.id,
     number: 'N°' + String(films.length - i).padStart(3, '0'),
     name: video.title,
-    note: noteFor(video.description ?? '', video.title) || 'By ' + video.author.name + '.',
+    note: video.note ?? (noteFor(video.description ?? '', video.title) || 'By ' + video.author.name + '.'),
     types: video.categories.filter(category => category !== 'Founder-led'),
     founder: video.categories.includes('Founder-led'),
     by: video.author?.name ?? '',

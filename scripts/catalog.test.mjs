@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {normalize,classify,categories,launchEligibility} from './catalog.mjs'
+import { filmList } from './film-list.mjs'
 import {readFile} from 'node:fs/promises'
 
 test('the live catalog contains real, uniquely sourced launch records',async()=>{
@@ -39,6 +40,16 @@ test('every film is named after its product, not with a sentence from its post',
   const sentence = /\b(we|our|is|are|can|world.s|launch videos?)\b/i
   assert.deepEqual(names.filter(name => name.length > 45 || sentence.test(name)), [])
   assert.deepEqual(names.filter((name, i) => names.indexOf(name) !== i), [], 'two films share a name')
+})
+
+// Many posts are by whoever made the film, and talk about that. What a founder needs to read is what the product does.
+test('every description is about the product, not about the video or the money raised', async () => {
+  const rows = JSON.parse(await readFile(new URL('../live-videos.json', import.meta.url), 'utf8'))
+  const video = /\b(launch (video|film)s?|brand film|great video)\b|\bvideos? (we|i)\b|^by /i
+  const money = /\b(raised|seed round|series [a-e]\b|led by|backed by)\b/i
+  assert.deepEqual(filmList(rows).filter(film => video.test(film.note) || money.test(film.note)).map(film => film.name), [])
+  // On a phone's list only the start of it shows, so a line written by hand is short and gets to the point.
+  assert.deepEqual(rows.filter(({ note }) => note !== undefined && !/^[\p{Lu}\d].{18,138}\.$/u.test(note)).map(({ title }) => title), [])
 })
 
 test('normalizer rejects unavailable metadata and non-X media hosts',()=>{

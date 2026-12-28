@@ -19,6 +19,12 @@ test('leaves out what the browser can work out', () => {
   assert.deepEqual(row('creator-one').slice(7), [0, { url: 'https://one.example/launch', file: 'https://one.example/film.mp4' }])
 })
 
+test('a line written for a film wins over the words of its post', () => {
+  const noteOf = more => filmList([video({ id: 'x-1234567890123', source: 'x', sourceUrl: 'https://x.com/maker/status/1234567890123', posterUrl: 'https://pbs.twimg.com/media/abc.jpg', ...more })])[0].note
+  assert.equal(noteOf({ description: 'Launch video we made for Film.', note: 'Keeps your films in one place.' }), 'Keeps your films in one place.')
+  assert.equal(noteOf({ description: 'Keeps your films in one place.' }), 'Keeps your films in one place.')
+})
+
 test('a picture from the project gets a new name when it’s swapped for another, and one at X keeps its own', () => {
   const own = { id: 'x-1', picture: '/posters/x-1.jpg', ratio: 1 }
   assert.equal(nameFor(own, Buffer.from('one')), nameFor(own, Buffer.from('one')))
