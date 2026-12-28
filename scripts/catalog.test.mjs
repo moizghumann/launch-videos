@@ -32,6 +32,15 @@ test('the live catalog contains real, uniquely sourced launch records',async()=>
   }
 })
 
+// Until someone names it, a film is called by the first line of its post.
+test('every film is named after its product, not with a sentence from its post', async () => {
+  const rows = JSON.parse(await readFile(new URL('../live-videos.json', import.meta.url), 'utf8'))
+  const names = rows.filter(video => !video.excludedFromCatalog).map(video => video.title)
+  const sentence = /\b(we|our|is|are|can|world.s|launch videos?)\b/i
+  assert.deepEqual(names.filter(name => name.length > 45 || sentence.test(name)), [])
+  assert.deepEqual(names.filter((name, i) => names.indexOf(name) !== i), [], 'two films share a name')
+})
+
 test('normalizer rejects unavailable metadata and non-X media hosts',()=>{
   assert.equal(normalize({status:'NO_VIDEO'}),null)
   assert.equal(normalize({status:'OK',id:'1234567890123',author:{handle:'example'},media:[{type:'video',imageUrl:'https://example.org/image.jpg',videoUrl:'https://example.org/video.mp4'}]}),null)
