@@ -101,13 +101,15 @@ mark { background: rgb(228 57 16 / .42); color: inherit; border-radius: 2px }
   & .intro { display: none }
   & .films { padding-block-start: 112px }
 }
-/* A round sign of 13 by 13 lights. The lights are the dots of dashed lines, one unit apart, so they're sharp wherever a unit is a whole pixel. */
-.sign { display: block; width: 52px; height: 52px; color: #ffeddc; fill: none; stroke: currentColor; stroke-width: .754; stroke-linecap: round; stroke-dasharray: .01 .99; clip-path: polygon(30.77% 0, 69.23% 0, 69.23% 7.69%, 84.62% 7.69%, 84.62% 15.38%, 92.31% 15.38%, 92.31% 30.77%, 100% 30.77%, 100% 69.23%, 92.31% 69.23%, 92.31% 84.62%, 84.62% 84.62%, 84.62% 92.31%, 69.23% 92.31%, 69.23% 100%, 30.77% 100%, 30.77% 92.31%, 15.38% 92.31%, 15.38% 84.62%, 7.69% 84.62%, 7.69% 69.23%, 0 69.23%, 0 30.77%, 7.69% 30.77%, 7.69% 15.38%, 15.38% 15.38%, 15.38% 7.69%, 30.77% 7.69%) }
+/* A round sign of 13 by 13 lights: the dots of dashed lines, sharp because each one is a whole number of pixels. */
+.sign { --light: 5px; display: block; width: calc(13 * var(--light)); height: calc(13 * var(--light)); color: #ffeddc; fill: none; stroke: currentColor; stroke-width: .754; stroke-linecap: round; stroke-dasharray: .01 .99; clip-path: polygon(30.77% 0, 69.23% 0, 69.23% 7.69%, 84.62% 7.69%, 84.62% 15.38%, 92.31% 15.38%, 92.31% 30.77%, 100% 30.77%, 100% 69.23%, 92.31% 69.23%, 92.31% 84.62%, 84.62% 84.62%, 84.62% 92.31%, 69.23% 92.31%, 69.23% 100%, 30.77% 100%, 30.77% 92.31%, 15.38% 92.31%, 15.38% 84.62%, 7.69% 84.62%, 7.69% 69.23%, 0 69.23%, 0 30.77%, 7.69% 30.77%, 7.69% 15.38%, 15.38% 15.38%, 15.38% 7.69%, 30.77% 7.69%) }
 .sign__off { stroke: rgb(255 225 190 / .09) }
 .sign__red { stroke: #e8502f }
 .sign__amber { stroke: #f28a48 }
 .sign__gold { stroke: #f6b45a }
 @media (forced-colors: active) { .sign { color: CanvasText } }
+@media (width >= 1280px) { .sign { --light: 7px } }
+@media (width >= 1700px) { .sign { --light: 9px } }
 /* It counts 3, 2, 1 while the page opens, then the rocket comes up. All of it is one strip that moves a whole light at a time. */
 @media (prefers-reduced-motion: no-preference) { :root:not([data-counted]) .intro .sign__strip { animation: count 1.8s both } }
 @keyframes count {
@@ -359,11 +361,9 @@ mark { background: rgb(228 57 16 / .42); color: inherit; border-radius: 2px }
   & .row__number { display: block; grid-area: 2 / 2 }
   & .row__name { grid-area: 2 / 1; font-size: 14px; line-height: 20px; letter-spacing: 0; padding: 0 }
 }
-/* The sign's lights are only sharp on whole pixels. An odd size takes one more, so that its middle is one too. */
+/* The sign is an odd number of pixels wide, so it takes one more for its middle to be a whole one too. */
 @supports (translate: 0 round(50%, 1px)) { [data-scene][data-view="gallery"] .intro { translate: -50% round(-50%, 1px) } }
-@media (width < 1194px) { [data-scene][data-view="gallery"] .intro .sign { width: 39px; height: 39px; margin-inline-end: 1px } }
-@media (width >= 1535px) { [data-scene][data-view="gallery"] .intro .sign { width: 65px; height: 65px; margin-inline-end: 1px } }
-@media (width >= 1876px) { [data-scene][data-view="gallery"] .intro .sign { width: 78px; height: 78px; margin: 0 } }
+[data-scene][data-view="gallery"] .intro .sign { margin-inline-end: 1px }
 
 /* ---- The stage: one film up close */
 .stage { position: fixed; z-index: 4; inset: 0; overflow: hidden; visibility: hidden; pointer-events: none; touch-action: none }
@@ -496,8 +496,8 @@ mark { background: rgb(228 57 16 / .42); color: inherit; border-radius: 2px }
 
 .dock :is(.dock__home, .dock__button, .switch__option) { height: 40px; border-radius: 4px; font-weight: 500; transition: color .16s, background .16s, translate .34s var(--out) 30ms }
 .dock__home { display: grid; place-items: center; width: 40px }
-.dock .sign { width: 26px; height: 26px }
-@media (resolution < 1.5dppx) { .dock .sign { stroke-width: 1; stroke-linecap: square } } /* Too few pixels there for round lights. */
+/* Lights this small would blur into grey, so here the rocket is solid, with crisp edges on every screen. */
+.dock .sign { --light: 2px; stroke-width: 1; stroke-linecap: square; shape-rendering: crispEdges; clip-path: none }
 .dock__button { display: flex; align-items: center; gap: 6px; padding: 0 12px; color: rgb(242 239 232 / .76); white-space: nowrap }
 .dock__button[aria-expanded="true"], .dock__button--on { background: rgb(242 239 232 / .1); color: var(--ink) }
 @media (hover: hover) {

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import test from 'node:test'
 
-const page = await readFile(new URL('../index.html', import.meta.url), 'utf8')
+const [page, css] = await Promise.all(['../index.html', '../app/app.css'].map(file => readFile(new URL(file, import.meta.url), 'utf8')))
 const signs = [...page.matchAll(/<svg class="sign"[^>]*>([\s\S]*?)<\/svg>/g)].map(([, drawing]) => drawing)
 
 // Every dot a drawing lights, as "column row colour". A line of dots is written once: where it starts, and how far it goes.
@@ -23,23 +23,38 @@ const picture = drawing => {
   return rows.map(row => row.join('').trimEnd())
 }
 
-test('the sign shows the rocket that was picked for it, above the title and in the dock', () => {
+// The rocket the user picked, light by light.
+const PICKED = [
+  '    .....',
+  '  ....o....',
+  ' ....ooo....',
+  ' ....ooo....',
+  '....oo.oo....',
+  '....ooooo....',
+  '....ooooo....',
+  '...ooooooo...',
+  '...oo.o.oo...',
+  ' ....rrr....',
+  ' ....ara....',
+  '  ....a....',
+  '    ..g..',
+]
+
+test('the sign above the title shows the rocket that was picked for it', () => {
   assert.equal(signs.length, 2)
-  for (const sign of signs) assert.deepEqual(picture(sign), [
-    '    .....',
-    '  ....o....',
-    ' ....ooo....',
-    ' ....ooo....',
-    '....oo.oo....',
-    '....ooooo....',
-    '....ooooo....',
-    '...ooooooo...',
-    '...oo.o.oo...',
-    ' ....rrr....',
-    ' ....ara....',
-    '  ....a....',
-    '    ..g..',
-  ])
+  assert.deepEqual(picture(signs[0]), PICKED)
+})
+
+test('the dock shows the same rocket on its own, without the unlit lights', () => {
+  assert.deepEqual(picture(signs[1]), PICKED.map(row => row.replaceAll('.', ' ').trimEnd()))
+})
+
+// Smaller than five pixels, the lights run together and the rocket turns into a grey smudge.
+// An odd number of pixels keeps the sign sharp in the middle of the screen, where it takes one pixel more to be centred.
+test('the lights above the title are always big enough to see, and sharp', () => {
+  const sizes = [...css.matchAll(/([^{}]*\.sign) \{[^{}]*--light: ([\d.]+)px/g)].filter(([, where]) => !where.includes('.dock')).map(([, , size]) => Number(size))
+  assert.ok(sizes.length > 1, 'it grows with the window')
+  for (const size of sizes) assert.ok(size >= 5 && size % 2 === 1, `${size}px`)
 })
 
 test('it counts 3, 2, 1 before the rocket comes up, above the title only', () => {
