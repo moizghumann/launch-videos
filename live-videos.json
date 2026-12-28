@@ -7073,7 +7073,9 @@
     "height": 1080,
     "square": false,
     "publishedAt": "2026-08-20T19:17:14.000Z",
-    "classification": "reviewed"
+    "classification": "reviewed",
+    "excludedFromCatalog": true,
+    "replacedBy": "x-2082137145507254440"
   },
   {
     "id": "x-2090507613620363544",
@@ -7901,7 +7903,7 @@
     "id": "x-2082137145507254440",
     "source": "x",
     "sourceUrl": "https://x.com/benjitaylor/status/2082137145507254440",
-    "title": "Grok App Builder",
+    "title": "Grok Build Mode",
     "description": "Today we're launching app builder for Grok. It lets you build fully functional apps and publish them instantly, on a unique domain, all from within Grok. Available now on",
     "categories": [
       "Consumer"
