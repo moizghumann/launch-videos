@@ -58,23 +58,23 @@ It all works on your phone.
 
 ## What spread
 
-From 286 launches, with numbers checked on December 26, 2026. A launch **beat its size** when it got at least twice the views that are usual here for an account with about as many followers.
+From 285 launches, with numbers checked on December 26, 2026. A launch **beat its size** when it got at least twice the views that are usual here for an account with about as many followers.
 
 | Your followers | Launches | Usual views | The middle half got |
 | :-- | --: | --: | :-- |
 | Under 10K | 83 | **459K** | 162K to 1.4M |
 | 10K to 100K | 89 | **851K** | 255K to 2.2M |
 | 100K to 1M | 78 | **767K** | 213K to 3.3M |
-| Over 1M | 36 | **9.5M** | 3.2M to 17M |
+| Over 1M | 35 | **9.8M** | 3.1M to 17M |
 
 | The choice | Beat its size most often | Next to |
 | :-- | :-- | :-- |
-| Who posts it | **A person**, 42% of 100 | The company, 27% of 186 |
-| What the news is | **A new company**, 50% of 70 | An update, 17% of 52 |
-| What the post does | **Claims a first**, 53% of 30 | Just announces it, 27% of 174 |
+| Who posts it | **A person**, 42% of 100 | The company, 27% of 185 |
+| What the news is | **A new company**, 50% of 70 | An update, 18% of 51 |
+| What the post does | **Claims a first**, 53% of 30 | Just announces it, 27% of 173 |
 | How long the film is | **2 minutes or more**, 50% of 28 | Under 30 seconds, 23% of 44 |
-| When it goes out | **8 to 10 am Pacific**, 42% of 95 | After noon, 20% of 59 |
-| How long the thread is | **3 to 5 posts**, 42% of 66 | One post, 17% of 60 |
+| When it goes out | **8 to 10 am Pacific**, 42% of 95 | After noon, 21% of 58 |
+| How long the thread is | **3 to 5 posts**, 43% of 65 | One post, 17% of 60 |
 | Reposts by accounts over 100K | **10 or more**, 59% of 64 | None, 10% of 69 |
 
 **If you have under 10K followers**, who posts matters even more here: 52% of the launches from a person's own account beat their size, against 19% of those from a company account.
