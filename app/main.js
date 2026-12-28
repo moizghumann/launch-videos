@@ -6,6 +6,7 @@ import { Filters } from './filters.js'
 import { Flat } from './flat.js'
 import { Gallery } from './gallery.js'
 import { List } from './list.js'
+import { roll } from './roll.js'
 import { indexOf, search } from './search.js'
 import { Stage } from './stage.js'
 
@@ -238,11 +239,11 @@ function filter({ address = true } = {}) {
 
   filters.count(pool)
   const badge = one('[data-filter-count]')
+  roll(badge.firstElementChild, filters.picked.size)
   badge.hidden = !filters.picked.size
-  badge.textContent = filters.picked.size
-  one('[data-found]').textContent = order.length === films.length ? count(films.length) : `${order.length} of ${count(films.length)}`
+  roll(one('[data-found]'), order.length === films.length ? count(films.length) : `${order.length} of ${count(films.length)}`)
   one('[data-types-clear]').classList.toggle('is-on', !filters.plain)
-  one('[data-search-count]').textContent = query ? order.length : ''
+  roll(one('[data-search-count]'), query ? order.length : '')
   fillSearch()
   // A size chosen in the playbook changes what's below it. What's above stays, so nothing jumps.
   root.toggleAttribute('data-titled', still && (root.hasAttribute('data-titled') || !root.hasAttribute('data-narrowed')))
@@ -399,7 +400,7 @@ addEventListener('scroll', () => {
 addEventListener('resize', () => { if (root.dataset.view === 'list' || !drawn) list.fill() })
 for (const type of ['wheel', 'touchmove']) addEventListener(type, () => gallery.hurry(), { passive: true })
 const clock = one('[data-clock]')
-const tell = () => { clock.textContent = new Intl.DateTimeFormat(undefined, { timeStyle: 'short' }).format(new Date()) }
+const tell = () => roll(clock, new Intl.DateTimeFormat(undefined, { timeStyle: 'short' }).format(new Date()))
 tell()
 setInterval(tell, 15000)
 

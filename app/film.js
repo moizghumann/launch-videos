@@ -1,5 +1,6 @@
 import raw from 'virtual:films'
 import { ASIDES, level, marksOf, reach, short, spread, times, unpack, unpackAside, usual } from './launch.js'
+import { cardAt } from './picture.js'
 
 // How the sheet of small pictures is divided, the addresses of its bands, and a tiny blurred copy.
 export const { grid, sheet, blur } = raw
@@ -49,8 +50,7 @@ class Film {
     return { type: 'embed', url: `https://www.youtube-nocookie.com/embed/${this.key}?rel=0&playsinline=1` }
   }
 
-  // Its card, 640 or 960 pixels wide.
-  card(size = 's') { return `/pictures/${size}/${this.id}.webp` }
+  card(size = 's') { return cardAt(this.id, size, this.own?.card) }
 }
 
 export const moved = raw.moved ?? {}
@@ -66,13 +66,12 @@ export function norm() {
   return known
 }
 
-let told = null
-// How a film was launched: who passed it on, how it began. Nothing if that can't be had.
-export async function breakdown(film) {
-  try {
-    told ??= fetch('/launches.json').then(response => response.json())
-    return (await told)[film.id]
-  } catch { told = null }
+let [told, asked] = [null, null]
+// How a film was launched: who passed it on, how it began. Until that's here it's a promise. Nothing if it can't be had.
+export function breakdown(film) {
+  if (told) return told[film.id]
+  asked ??= fetch('/launches.json').then(response => response.json()).then(all => { told = all }).catch(() => { asked = null })
+  return asked.then(() => told?.[film.id])
 }
 
 let list = null

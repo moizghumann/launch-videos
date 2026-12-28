@@ -1,6 +1,7 @@
 import { bolts, make, one } from './dom.js'
 import { norm } from './film.js'
 import { GROUPS, lift, MEANING, NAMES, ORDERS, RATES } from './launch.js'
+import { roll } from './roll.js'
 
 const LEGEND = [[2, false, '100K views'], [3, false, '1M'], [4, false, '10M'], [1, true, 'Ten or more for each follower']]
 const RANKS = { views: ({ numbers }) => numbers?.views, beat: ({ launch }) => launch && lift(launch, norm()), saved: ({ launch }) => launch && RATES.saved(launch) }
@@ -180,7 +181,7 @@ export class Filters {
       const left = films.filter(film => film.marks.has(mark) && this.test(film, rivals)).length
       chip.setAttribute('aria-pressed', String(on))
       chip.disabled = !left && !on
-      chip.lastElementChild.textContent = left
+      roll(chip.lastElementChild, left)
     }
     for (const { key, picks } of this.groups) this.tabs.get(key).toggleAttribute('data-on', Object.keys(picks).some(mark => this.picked.has(mark)))
     this.explain()

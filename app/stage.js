@@ -3,6 +3,7 @@ import { large } from './film.js'
 import { velocity, wheelUnit } from './gallery.js'
 import { clamp, ease, rubber, swiped } from './motion.js'
 import { Player } from './player.js'
+import { roll } from './roll.js'
 
 const WHEEL = 460 // How far the wheel turns for one film.
 const PAUSE = 120 // The wheel has stopped after this many ms.
@@ -25,6 +26,7 @@ export class Stage {
   frame = { x: 0, y: 0, w: 1, h: 1 }
   wing = { x: 0, y: 0, w: 1 }
   film = null
+  turn = null // Puts the film's number on the button.
   open = false
 
   // `follow(reel)` hears where we are, `close()` is asked to leave, `go(index)` to move along.
@@ -91,6 +93,10 @@ export class Stage {
     if (this.film !== centre.film) this.describe(centre.film, reel)
     const aside = reel - Math.round(reel)
     const away = clamp(1 - Math.abs(aside) * 2.4)
+    if (away > 0.3) {
+      this.turn?.()
+      this.turn = null
+    }
     this.parts.forEach((part, i) => {
       const from = 0.52 + i * 0.05
       const shown = ease(from, from + 0.33, u)
@@ -114,6 +120,7 @@ export class Stage {
 
   describe(index, reel) {
     const film = this.films[index]
+    const opened = this.film === null
     this.film = index
     this.player.unload()
     one('[data-name]').textContent = /[.!?…]$/.test(film.name) ? film.name : film.name + '.'
@@ -121,8 +128,12 @@ export class Stage {
     const letters = film.name.length + film.note.length
     one('[data-lead]').dataset.size = letters > 260 ? 's' : letters > 190 ? 'm' : letters > 112 ? 'l' : 'xl'
     this.pulse.hidden = !film.numbers
+    this.turn = null
     if (film.numbers) {
-      one('[data-pulse-views]').replaceChildren(bolts(film.power, film.spread), film.count.join(' '))
+      const [sign, views] = one('[data-pulse-views]').children
+      bolts(film.power, film.spread, sign).hidden = !film.power
+      // It's out of sight halfway between two films, and turns once it's back.
+      this.turn = () => roll(views, film.count.join(' '), opened ? null : views)
       one('[data-pulse-more]').textContent = film.launch ? 'How it spread' : film.whose
     }
     this.visit.classList.toggle('button--pale', Boolean(film.numbers))

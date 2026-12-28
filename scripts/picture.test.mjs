@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { pictureAt } from '../app/picture.js'
+import { cardAt, pictureAt } from '../app/picture.js'
 
 const answer = (type, ok = true) => ({ ok, status: ok ? 200 : 500, headers: new Headers({ 'content-type': type }) })
 
@@ -23,4 +23,9 @@ test('asks once for a picture that’s there, and gives up on one that isn’t',
   assert.equal(asked, 3)
   await assert.rejects(pictureAt('/a.avif', {}, async () => (asked++, answer('text/html', false))))
   assert.equal(asked, 4)
+})
+
+test('a changed picture has a new address, so no browser goes on showing the old one', () => {
+  assert.equal(cardAt('x-1', 's'), '/pictures/s/x-1.webp')
+  assert.equal(cardAt('x-1', 'm', '1a2b3c'), '/pictures/m/x-1.webp?1a2b3c')
 })

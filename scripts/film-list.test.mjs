@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { filmList, largePictures, packed } from './film-list.mjs'
-import { gridFor } from './pictures.mjs'
+import { gridFor, nameFor } from './pictures.mjs'
 
 const video = more => ({ title: 'Film', description: 'A film about things.', categories: ['AI'], author: { name: 'Maker', handle: 'maker' }, publishedAt: '2026-05-04T10:00:00Z', width: 1920, height: 1080, ...more })
 const films = filmList([
@@ -17,6 +17,20 @@ test('leaves out what the browser can work out', () => {
   assert.deepEqual(row('x-1234567890123'), ['x-1234567890123', 'Film', 'A film about things.', 'f01', 'Maker', 'maker', '2026-05-04'])
   assert.deepEqual(row('yt-abcdefghijk').slice(3), ['1', 'Maker', 'maker', '2026', 1])
   assert.deepEqual(row('creator-one').slice(7), [0, { url: 'https://one.example/launch', file: 'https://one.example/film.mp4' }])
+})
+
+test('a picture from the project gets a new name when it’s swapped for another, and one at X keeps its own', () => {
+  const own = { id: 'x-1', picture: '/posters/x-1.jpg', ratio: 1 }
+  assert.equal(nameFor(own, Buffer.from('one')), nameFor(own, Buffer.from('one')))
+  assert.notEqual(nameFor(own, Buffer.from('one')), nameFor(own, Buffer.from('two')))
+  // Every picture already prepared from X stays as it is.
+  assert.equal(nameFor({ id: 'x-1234567890123', picture: 'https://pbs.twimg.com/media/abc?format=jpg&name=large', ratio: 1920 / 1080 }), '1349a7c77d')
+})
+
+test('only films with a picture of their own carry its mark', () => {
+  const row = id => packed(films, {}, { 'creator-one': '1a2b3c' }).films.find(([own]) => own === id)
+  assert.equal(row('creator-one').at(-1).card, '1a2b3c')
+  assert.equal(row('x-1234567890123').length, 7)
 })
 
 test('lists the large pictures in the same order', () => {

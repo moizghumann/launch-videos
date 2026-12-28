@@ -15,6 +15,10 @@ const BAND = 3 // The sheet comes in bands of this many rows, so no single one i
 const CARDS = { s: [640, 360, 62], m: [960, 540, 64] }
 
 const hash = value => createHash('sha256').update(JSON.stringify(value)).digest('hex').slice(0, 10)
+// What a film's cards are saved as. A picture from the project can be swapped for a better one
+// at the same address, so there what's in it counts too.
+export const nameFor = ({ id, picture, ratio }, content) =>
+  hash([VERSION, id, picture, ratio, ...(content ? [createHash('sha256').update(content).digest('hex')] : [])])
 const exists = url => access(url).then(() => true, () => false)
 
 // How the sheet is divided. The number of columns rarely changes, so that adding a film leaves most bands as they were.
@@ -67,10 +71,13 @@ async function sheet(tiles, columns, rows, [w, h]) {
 }
 
 // `films` are { id, ratio, picture }, newest first. On the sheet the oldest comes first.
-// Returns how the sheet is divided, its bands as files, the blurred sheet as a data address, and where each card is.
+// Returns how the sheet is divided, its bands as files, the blurred sheet as a data address, where each card is,
+// and a mark of what's in the pictures that can change.
 export async function pictures(films, log = console.log) {
   await mkdir(cache, { recursive: true })
-  const names = new Map(films.map(film => [film.id, hash([VERSION, film.id, film.picture, film.ratio])]))
+  const own = new Map(await Promise.all(films.filter(({ picture }) => picture.startsWith('/'))
+    .map(async ({ id, picture }) => [id, await original(picture).catch(() => null)])))
+  const names = new Map(films.map(film => [film.id, nameFor(film, own.get(film.id))]))
   const place = (id, kind) => new URL(names.get(id) + '-' + kind, cache)
   const queue = [...films]
   const missing = new Set()
@@ -114,6 +121,7 @@ export async function pictures(films, log = console.log) {
     grid,
     bands,
     blur: 'data:image/webp;base64,' + (await readFile(blurred)).toString('base64'),
+    marks: Object.fromEntries([...own.keys()].map(id => [id, names.get(id).slice(0, 6)])),
     cards: Object.keys(CARDS).flatMap(size => films.filter(({ id }) => !missing.has(id)).map(({ id }) => ({ name: `${size}/${id}.webp`, file: place(id, size + '.webp') }))),
   }
 }

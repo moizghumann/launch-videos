@@ -1,6 +1,7 @@
-import { bolts, icon, make, one } from './dom.js'
+import { all, bolts, icon, make, one } from './dom.js'
 import { breakdown, launches, norm } from './film.js'
 import { along, GROUPS, length, lift, marksOf, MEANING, NAMES, odds, percent, postedAt, RATES, short, spread, standing, times } from './launch.js'
+import { roll } from './roll.js'
 
 const dayIn = timeZone => new Intl.DateTimeFormat('en', { month: 'long', day: 'numeric', year: 'numeric', timeZone })
 const [posted, checked] = [dayIn('America/Los_Angeles'), dayIn('UTC')]
@@ -28,8 +29,14 @@ const soon = seconds => (seconds < 60 ? seconds + 's' : seconds < 3600 ? Math.ro
 const say = text => make('p', 'told__say', text)
 const link = (text, href) => Object.assign(make('a', '', text), { href, target: '_blank', rel: 'noopener' })
 const account = handle => link('@' + handle, 'https://x.com/' + handle)
+// A number that turns to the next film's. The name says which one that is.
+const stat = (name, text, className = '') => {
+  const element = make('span', className, String(text))
+  element.dataset.stat = name
+  return element
+}
 const list = (className, ...items) => Object.assign(make('ul', className, ...items), { role: 'list' })
-const part = (className, name, aside, ...inside) => make('section', 'told__part ' + className, make('div', 'told__name', make('h4', '', name), make('p', '', aside)), ...inside)
+const part = (className, name, aside, ...inside) => make('section', 'told__part ' + className, make('div', 'told__name', make('h4', '', name), make('p', '', ...[aside].flat())), ...inside)
 
 // How it compares with what's usual here for as many followers.
 export function verdict(launch, usual) {
@@ -43,18 +50,36 @@ export function verdict(launch, usual) {
 export class Breakdown {
   el = one('[data-breakdown]')
 
-  constructor(onpick) { this.onpick = onpick }
+  constructor(onpick) {
+    this.onpick = onpick
+    this.el.addEventListener('scroll', () => { this.scrolled = this.el.scrollTop > 0 }, { passive: true })
+  }
 
-  async show(film) {
+  show(film) {
     if (this.film === film) return
     this.film = film
-    this.how = null
+    const how = film.numbers && breakdown(film)
+    const coming = how instanceof Promise
+    this.how = coming ? null : how
     this.draw()
-    this.el.scrollTop = 0
-    const how = film.numbers && (await breakdown(film))
-    if (!how || this.film !== film) return
-    this.how = how
-    this.draw()
+    // Setting it lays the page out at once, so only if there's a need.
+    if (this.scrolled) this.el.scrollTop = 0
+    if (coming) how.then(how => {
+      if (!how || this.film !== film) return
+      this.how = how
+      this.draw()
+    })
+  }
+
+  // Puts the parts in, and turns the numbers from those of the film that was there.
+  fill(...parts) {
+    const stats = () => all('[data-stat]', this.el)
+    const before = new Map(stats().map(element => [element.dataset.stat, element]))
+    this.el.replaceChildren(...parts)
+    for (const element of stats()) {
+      const last = before.get(element.dataset.stat)
+      if (last) roll(element, element.textContent, last)
+    }
   }
 
   draw() {
@@ -62,12 +87,12 @@ export class Breakdown {
     const { launch, aside } = film
     if (!launch) {
       const text = aside ? ASIDE[aside.kind] : 'Nobody seems to have posted this launch where views are counted in public.'
-      this.el.replaceChildren(this.head(aside, text), make('div', 'told__foot', ...(aside ? [this.source(film.posted ? 'X' : 'YouTube')] : [])))
+      this.fill(this.head(aside, text), make('div', 'told__foot', ...(aside ? [this.source(film.posted ? 'X' : 'YouTube')] : [])))
       return
     }
     const usual = norm()
     const reach = `${film.reach.slice(0, -1)} ${film.reach === '1×' ? 'view' : 'views'} for each of its ${short(launch.followers)} followers. `
-    this.el.replaceChildren(
+    this.fill(
       this.head(launch, (reach + verdict(launch, usual)).replace(/^u/, 'U'),
         launch.views >= 5e5 && RATES.liked(launch) < QUIET && 'It was seen far more than it was liked. Ads can do that, and so can a very wide audience. Public numbers can’t tell which.'),
       make('div', 'told__side', this.rates(launch, usual), this.place(launch)),
@@ -80,8 +105,8 @@ export class Breakdown {
   // The number everything else is about, what it means, and the first thing people read.
   head(numbers, ...text) {
     const { film, how } = this
-    const title = make('h3', 'told__title', ...(film.power ? [bolts(film.power, film.spread)] : []), numbers ? film.count.join(' ') : 'No public numbers')
-    const totals = Object.entries(TOTALS).filter(([kind]) => numbers?.[kind]).map(([kind, name]) => make('li', '', icon(name), short(numbers[kind]), make('span', 'unseen', ' ' + kind)))
+    const title = make('h3', 'told__title', ...(film.power ? [bolts(film.power, film.spread)] : []), numbers ? stat('views', film.count.join(' ')) : 'No public numbers')
+    const totals = Object.entries(TOTALS).filter(([kind]) => numbers?.[kind]).map(([kind, name]) => make('li', '', icon(name), stat(kind, short(numbers[kind])), make('span', 'unseen', ' ' + kind)))
     const [handle, post] = (numbers && film.posted) || []
     const by = handle && make('p', 'told__by', account(handle), ', ' + posted.format(postedAt(post)))
     return make('div', 'told__head',
@@ -97,8 +122,8 @@ export class Breakdown {
       const by = rate / (usual[kind] || 1)
       const line = make('i', by > MOST ? 'rates__line rates__line--on' : 'rates__line')
       line.style.setProperty('--by', Math.min(1, by / MOST).toFixed(3))
-      return make('li', '', icon(name), make('span', '', label), line, make('span', 'rates__rate', rate < 9.95 ? rate.toFixed(1) : String(Math.round(rate))),
-        make('span', by >= 1.95 ? 'rates__by rates__by--more' : 'rates__by', times(by), make('span', 'unseen', ' the usual')))
+      return make('li', '', icon(name), make('span', '', label), line, stat(kind + '-rate', rate < 9.95 ? rate.toFixed(1) : Math.round(rate), 'rates__rate'),
+        make('span', by >= 1.95 ? 'rates__by rates__by--more' : 'rates__by', stat(kind + '-by', times(by)), make('span', 'unseen', ' the usual')))
     })
     rows.push(Object.assign(make('li', 'rates__usual', make('span', '', 'usual')), { ariaHidden: 'true' }))
     return part('', 'For every 10,000 views', 'Next to the usual', list('rates', ...rows))
@@ -116,19 +141,24 @@ export class Breakdown {
     const line = make('div', 'field', ...marks, ...[1e3, 1e4, 1e5, 1e6, 1e7].map(n => put(make('span', '', short(n)), n)))
     line.ariaHidden = 'true'
     const rank = views.length - at
-    return part('', 'Among accounts its size', `${rank === 1 ? 'Most' : order(rank) + ' most'} seen of ${views.length}`, line)
+    const of = stat('ranked', views.length)
+    return part('', 'Among accounts its size', rank === 1 ? ['Most seen of ', of] : [stat('rank', order(rank)), ' most seen of ', of], line)
   }
 
   // What was chosen, and how often launches here that chose the same beat their size.
   run(launch, usual) {
     const { how } = this
     const own = {
-      length: () => length(launch.seconds),
-      time: () => clock.format(postedAt(this.film.posted[1])).replace('AM', 'am').replace('PM', 'pm') + ' PT',
-      thread: () => (launch.posts > 1 ? plural(launch.posts, 'post') + (how?.next === undefined ? '' : ', next in ' + soon(how.next)) : 'One post'),
-      large: () => (launch.large ? String(launch.large) : 'None'),
+      length: () => [stat('length', length(launch.seconds))],
+      time: () => {
+        const [day, ...time] = clock.format(postedAt(this.film.posted[1])).replace('AM', 'am').replace('PM', 'pm').split(' ')
+        return [day + ' ', stat('time', time.join(' ') + ' PT')]
+      },
+      thread: () => [stat('thread', launch.posts > 1 ? plural(launch.posts, 'post') + (how?.next === undefined ? '' : ', next in ' + soon(how.next)) : 'One post')],
+      large: () => [stat('large', launch.large || 'None')],
     }
-    const rows = odds(launches, usual).flatMap(({ key, options, best, clear }) =>
+    this.odds ??= odds(launches, usual) // The same for every film.
+    const rows = this.odds.flatMap(({ key, options, best, clear }) =>
       options.flatMap((option, i) => (option.has(launch) ? [i] : [])).map((at, nth) => {
         const { name, share, few, n } = options[at]
         const spark = make('span', 'spark', ...options.map((option, i) => {
@@ -137,8 +167,8 @@ export class Breakdown {
           return bar
         }))
         spark.ariaHidden = 'true'
-        return make('li', '', make('span', 'run__name', nth ? '' : RUN[key]), make('span', 'run__own', own[key]?.() ?? name), spark,
-          few ? make('span', 'run__share run__share--few', 'only ' + n) : make('span', 'run__share', percent(share), make('span', 'unseen', ' beat their size')))
+        return make('li', '', make('span', 'run__name', nth ? '' : RUN[key]), make('span', 'run__own', ...(own[key]?.() ?? [name])), spark,
+          few ? make('span', 'run__share run__share--few', stat(key + nth + '-few', 'only ' + n)) : make('span', 'run__share', stat(key + nth + '-share', percent(share)), make('span', 'unseen', ' beat their size')))
       }))
     return part('told__run', 'How it was run', 'Beat their size', list('run', ...rows), make('p', 'told__small', 'Out of the launches here that did the same, how many got at least twice the usual views.'))
   }
@@ -152,7 +182,7 @@ export class Breakdown {
       hn && [link(plural(hn[1], 'point'), 'https://news.ycombinator.com/item?id=' + hn[0]), ' on Hacker News.'],
     ].filter(Boolean)
     const known = by.toSorted((a, b) => b[1] - a[1]).map(([handle, followers]) => make('li', '', account(handle), ' ' + short(followers)))
-    return part('told__wide', launch.large ? 'Who reposted it' : named ? 'Who it tagged' : 'Elsewhere', launch.large && seen ? `From its latest ${seen} reposts` : '',
+    return part('told__wide', launch.large ? 'Who reposted it' : named ? 'Who it tagged' : 'Elsewhere', launch.large && seen ? stat('seen', `From its latest ${seen} reposts`) : '',
       ...(launch.large ? [list('people', ...known, ...(more ? [make('li', '', (by.length ? 'and ' : '') + more)] : []))] : []),
       ...(rest.length ? [make('p', 'told__more', ...rest.flatMap((text, i) => [i ? ' ' : '', text].flat()))] : []))
   }

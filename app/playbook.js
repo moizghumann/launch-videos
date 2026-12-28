@@ -1,12 +1,30 @@
 import { bolts, make, one } from './dom.js'
 import { films, launches, norm } from './film.js'
 import { along, CHOICES, GROUPS, LEAST, level, odds, percent, short, sizeOf } from './launch.js'
+import { roll } from './roll.js'
 
 const SIZES = Object.entries(GROUPS[1].picks)
 const narrow = matchMedia('(width < 760px)')
 const many = n => n + (n === 1 ? ' launch' : ' launches')
-// A few launches don't make a share.
-const said = ({ n, share, few }) => (few ? [make('span', '', n ? 'only ' + n : 'none')] : [percent(share), make('span', '', ' of ' + n)])
+
+// How many of them went far, as in "42% of 36". A few launches don't make a share.
+// Its parts stay where they are, so only the numbers change.
+class Tally {
+  parts = [make('span', 'tally__share'), make('span', 'of'), make('span', 'of tally__n')]
+  constructor(tag, className) { this.el = make(tag, className + ' tally', ...this.parts) }
+
+  say(option, still) {
+    const { n, share, few } = option ?? { n: 0 }
+    const [first, word, last] = this.parts
+    const count = String(n || '')
+    const between = !option ? '' : !few ? ' of ' : n ? 'only ' : 'none'
+    // What's before the count makes way when that gets longer, unless it says something else now.
+    const beside = word.textContent === between ? [first, word] : []
+    word.textContent = between
+    roll(first, option && !few ? percent(share) : '', still ? null : first)
+    roll(last, count, still ? null : last, beside)
+  }
+}
 
 // Above the list: what a launch usually gets with as many followers, and which ways of running one went with twice that.
 // It's made once. After that only its numbers change, so the bars move to where they belong.
@@ -25,14 +43,14 @@ export class Playbook {
     this.el.hidden = all.length < 3
     if (this.el.hidden) return
     this.build()
-    one('[data-playbook-count]').textContent = many(own.length) + ' with public numbers'
+    roll(one('[data-playbook-count]'), 'Based on ' + many(own.length))
     // Two types at once, or one with too few launches, can only be chosen in the filters.
     this.other.textContent = this.other.value = types.join(' and ')
     this.type.value = this.other.value
     for (const [i, { button, count }] of this.sizes.entries()) {
       const n = all.filter(launch => sizeOf(launch.followers) === i).length
       const on = SIZES[i][0] === size
-      count.textContent = many(n)
+      roll(count, many(n))
       button.setAttribute('aria-pressed', String(on))
       button.disabled = !n && !on
     }
@@ -67,16 +85,17 @@ export class Playbook {
 
     this.choices = CHOICES.map(({ key, name, options }) => {
       const title = make('button', 'choice__name', name)
-      const [answer, share, bars] = [make('p', 'choice__answer'), make('p', 'choice__share'), make('ol', 'bars')]
-      const el = make('li', options[0].tick ? 'choice' : 'choice choice--rows', make('h4', '', title), answer, share, bars)
+      const [answer, share, bars] = [make('p', 'choice__answer'), new Tally('p', 'choice__share'), make('ol', 'bars')]
+      const el = make('li', options[0].tick ? 'choice' : 'choice choice--rows', make('h4', '', title), answer, share.el, bars)
       title.type = 'button'
       title.addEventListener('click', () => {
         el.toggleAttribute('data-open')
         fold()
       })
       const parts = options.map(({ name, tick }, i) => {
-        const value = make('span', 'bars__value')
-        const bar = make('button', 'bars__bar', make('i'), make('span', 'bars__name', tick ? make('span', 'unseen', name + ' ') : name), value)
+        const value = new Tally('span', 'bars__value')
+        value.el.append(make('span', 'unseen', ' launches'))
+        const bar = make('button', 'bars__bar', make('i'), make('span', 'bars__name', tick ? make('span', 'unseen', name + ' ') : name), value.el)
         if (tick) bar.children[1].append(Object.assign(make('span', '', tick), { ariaHidden: 'true' }))
         bar.type = 'button'
         for (const type of ['pointerenter', 'focus', 'click']) bar.addEventListener(type, () => this.read(choice, i))
@@ -120,14 +139,15 @@ export class Playbook {
     for (const choice of this.choices) {
       const { options, best, clear } = found.find(({ key }) => key === choice.key)
       Object.assign(choice, { options, best: clear ? best : -1 })
+      const rows = choice.el.matches('.choice--rows')
       const order = options.map((option, i) => i).sort((a, b) => options[a].few - options[b].few || options[b].share - options[a].share)
       for (const [i, { bar, value, item }] of choice.parts.entries()) {
         const { n, share, few } = options[i]
         bar.style.setProperty('--share', Math.min(1, share / top).toFixed(3))
         bar.toggleAttribute('data-top', i === choice.best)
         bar.toggleAttribute('data-few', few)
-        value.replaceChildren(...said(options[i]), make('span', 'unseen', ' launches'))
-        if (choice.el.matches('.choice--rows')) item.style.order = order.indexOf(i)
+        value.say(options[i], !rows) // Under standing bars nobody sees it.
+        if (rows) item.style.order = order.indexOf(i)
       }
       this.read(choice)
     }
@@ -144,6 +164,6 @@ export class Playbook {
     }
     answer.textContent = option?.name ?? 'No clear difference'
     answer.toggleAttribute('data-even', !option)
-    share.replaceChildren(...(option ? said(option) : []))
+    share.say(option)
   }
 }

@@ -3,6 +3,7 @@ import { grid, norm, sheet } from './film.js'
 import { clamp } from './motion.js'
 import { lift, RATES, times } from './launch.js'
 import { Playbook } from './playbook.js'
+import { roll } from './roll.js'
 import { marked } from './search.js'
 
 const monthName = new Intl.DateTimeFormat('en', { month: 'long', year: 'numeric', timeZone: 'UTC' })
@@ -107,10 +108,12 @@ export class List {
     this.playbook.show(order.map(film => this.films[film]), choice)
     this.best.hidden = !ranked
     if (ranked) this.best.append(...order.map(film => this.films[film].row))
+    let near = 3 // Further down nobody sees a count turn.
     for (const { rows, films, section, total } of this.groups) {
       const left = films.filter(film => kept.has(film.index)).length
-      section.hidden = Boolean(ranked) || !left
-      total.textContent = count(left)
+      const out = Boolean(ranked) || !left
+      roll(total, count(left), out || near-- <= 0 ? null : total)
+      section.hidden = out
       rows.style.setProperty('--rows', left)
       if (!ranked && rows.childElementCount !== films.length) rows.append(...films.map(film => film.row))
     }

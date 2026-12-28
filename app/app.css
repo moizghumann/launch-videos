@@ -171,7 +171,8 @@ mark { background: rgb(228 57 16 / .42); color: inherit; border-radius: 2px }
 .choice__answer { font-size: 17px; font-weight: 500; line-height: 24px; letter-spacing: -.014em }
 .choice__answer[data-even] { color: var(--faint); font-weight: 400 }
 .choice__share { align-self: end; padding-block-end: 1px; font-variant-numeric: tabular-nums; line-height: 22px; white-space: nowrap }
-:is(.choice__share, .bars__value) span { color: var(--faint) }
+.tally .of { color: var(--faint) }
+.tally > :not(.unseen, :empty) { display: inline-block; white-space: pre }
 .bars { grid-column: 1 / -1; align-self: end; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 60px); gap: 5px; margin-block-start: 14px }
 .bars__bar { display: grid; grid-template: 88px 16px / minmax(0, 1fr); align-items: end; gap: 6px; width: 100%; color: var(--faint); font-size: 12px; line-height: 16px; font-variant-numeric: tabular-nums; white-space: nowrap; cursor: default }
 .bars__bar i { height: calc(var(--share) * 100%); min-height: 4px; border-radius: 6px; background: rgb(242 239 232 / .08); box-shadow: inset 0 0 0 1px rgb(242 239 232 / .1); transition: height .5s var(--out), width .5s var(--out), background .16s }
@@ -223,7 +224,7 @@ mark { background: rgb(228 57 16 / .42); color: inherit; border-radius: 2px }
     & h4 { grid-area: 1 / 1 }
     & .choice__answer { grid-area: 2 / 1 }
     & .choice__share { grid-area: 1 / 3 / 3 / 4; align-self: center; text-align: end; font-size: 15px }
-    & .choice__share span { display: none }
+    & .choice__share .of { display: none }
     & .bars { grid-area: 1 / 2 / 3 / 3; align-self: center; grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 5px; gap: 2px; height: 28px; margin: 0 }
     & .bars__bar { grid-template: 28px / 5px; gap: 0; height: 28px }
     & .bars__bar i { grid-area: 1 / 1; width: 100%; min-width: 0; height: calc(var(--share) * 100%); border-radius: 1.5px; background: rgb(242 239 232 / .2); box-shadow: none; outline: 0 }
@@ -244,6 +245,7 @@ mark { background: rgb(228 57 16 / .42); color: inherit; border-radius: 2px }
   .month { display: block }
   .month:not([hidden]) ~ .month { margin-block-start: 56px }
   .month__title { position: static; flex-direction: row; justify-content: space-between; padding-block: 0 14px }
+  .month__count { --lean: 1 }
   .films__best { margin-inline-start: 0 }
 }
 @media (width < 1024px) {
@@ -603,6 +605,7 @@ mark { background: rgb(228 57 16 / .42); color: inherit; border-radius: 2px }
   [data-choosing] .dock__bar--stage .ruler { flex: 1 }
   .told { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding: 20px 20px 14px }
   .told :is(.told__head, .told__wide, .told__foot) { grid-column: 1 / 3 }
+  .told__totals { --lean: 1 }
   .told .told__side { padding-inline-end: 20px }
   .told .told__run { padding-inline-start: 20px; border-inline-start: 1px solid var(--hair) }
 }
@@ -643,6 +646,20 @@ mark { background: rgb(228 57 16 / .42); color: inherit; border-radius: 2px }
 }
 @keyframes search-in { 0% { opacity: 0; translate: 28px } }
 @media (width < 360px) { .dock__home { display: none } }
+
+/* ---- Numbers that turn to what they've become (app/roll.js). These are only there while one does. */
+.reel { position: relative; display: inline-block; vertical-align: top; overflow: visible clip; white-space: pre; -webkit-mask: linear-gradient(#0000, #000 18%, #000 82%, #0000); mask: linear-gradient(#0000, #000 18%, #000 82%, #0000); mask-clip: no-clip }
+.reel > span { position: relative; display: block }
+.reel > span::before { content: attr(data-over); content: attr(data-over) / ""; position: absolute; bottom: 100%; left: 0 }
+.reel > span::after { content: attr(data-under); content: attr(data-under) / ""; position: absolute; top: 100%; left: 0 }
+/* These are held at their right, so they grow to the left. */
+:is(.tally__share, .tally__n, .size__count, .rates, .run__share, .told__name, .search__count, .footer__clock) { --lean: 1 }
+.dock__badge { --lean: .5 }
+:is(.tally, .month__count, .told__title, .told__name, [data-playbook-count]) { font-variant-numeric: tabular-nums }
+/* A digit that goes takes no room. */
+.reel--gone { position: absolute }
+.reel--gone > span::before { content: attr(data-was); content: attr(data-was) / ""; position: static }
+.reel--along { overflow: visible; -webkit-mask: none; mask: none }
 
 /* ---- Notes */
 .none { position: fixed; z-index: 3; inset: 50% auto auto 50%; display: grid; justify-items: center; gap: 16px; width: min(420px, 100vw - 32px); transform: translate(-50%, -60%); text-align: center; color: var(--muted) }

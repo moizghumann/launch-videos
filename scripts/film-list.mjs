@@ -96,7 +96,8 @@ export function filmList(videos, sources = {}, tags = {}, numbers = { posts: {} 
 }
 
 // The list as the browser gets it: nothing it can work out by itself. app/film.js reads it.
-export function packed(films, moved = {}) {
+// `marks` are of the pictures that can change.
+export function packed(films, moved = {}, marks = {}) {
   const types = [...new Set(films.flatMap(film => film.types))]
   return {
     types,
@@ -108,6 +109,7 @@ export function packed(films, moved = {}) {
       if (film.play.type === 'native') own.file = film.play.url
       if (film.post) own.post = film.post.replace(/^https:\/\/x\.com\/(\w+)\/status\//, '$1/')
       if (film.studio) own.studio = 1
+      if (marks[film.id]) own.card = marks[film.id]
       if (film.launch) own.launch = pack(film.launch)
       if (film.aside) own.aside = packAside(film.aside)
       const row = [film.id, film.name, film.note, (film.founder ? 'f' : '') + film.types.map(type => types.indexOf(type)).join(''), film.by, film.handle, day, Math.abs(film.ratio - 16 / 9) < 0.02 ? 0 : Number(film.ratio.toFixed(4)), own]

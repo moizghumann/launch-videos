@@ -12,8 +12,8 @@ export const make = (tag, className, ...inside) => {
   return element
 }
 // One bolt for every ten times more views, orange if it went far past its own followers.
-export function bolts(power, spread) {
-  const row = make('i', spread ? 'bolts bolts--spread' : 'bolts')
+export function bolts(power, spread, row = make('i')) {
+  row.className = spread ? 'bolts bolts--spread' : 'bolts'
   row.style.setProperty('--n', power)
   return row
 }

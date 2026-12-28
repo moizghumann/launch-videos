@@ -21,10 +21,10 @@ const films = {
   async load(id) {
     if (id !== VIRTUAL) return
     const list = await loadFilms()
-    const { grid, bands, blur } = await pictures(list)
+    const { grid, bands, blur, marks } = await pictures(list)
     // A film that was in the catalog twice keeps the address of the copy that's gone.
     const moved = Object.fromEntries((await json('./live-videos.json')).filter(video => video.replacedBy).map(video => [video.id, video.replacedBy]))
-    const data = { ...packed(list, moved), grid, blur, sheet: bands.map(({ name }) => '/pictures/' + name) }
+    const data = { ...packed(list, moved, marks), grid, blur, sheet: bands.map(({ name }) => '/pictures/' + name) }
     // Browsers read JSON much faster than the same thing as code.
     return `export default JSON.parse(${JSON.stringify(JSON.stringify(data))})`
   },
