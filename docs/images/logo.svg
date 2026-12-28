@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="124" height="112" viewBox="0 0 124 112" fill="none">
+  <defs><linearGradient id="dial" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f2603c"/><stop offset="1" stop-color="#e43910"/></linearGradient></defs>
+  <g>
+    <circle cx="34" cy="26" r="23" fill="#1b1917" stroke="#3a3633" stroke-width="2"/>
+    <circle cx="34" cy="13.5" r="5.5" fill="#0c0b0a"/><circle cx="23.2" cy="32.2" r="5.5" fill="#0c0b0a"/><circle cx="44.8" cy="32.2" r="5.5" fill="#0c0b0a"/>
+    <circle cx="34" cy="26" r="3" fill="#6f6a63"/>
+  </g>
+  <g>
+    <circle cx="78" cy="31" r="18" fill="#1b1917" stroke="#3a3633" stroke-width="2"/>
+    <circle cx="78" cy="21.5" r="4.2" fill="#0c0b0a"/><circle cx="69.8" cy="35.8" r="4.2" fill="#0c0b0a"/><circle cx="86.2" cy="35.8" r="4.2" fill="#0c0b0a"/>
+    <circle cx="78" cy="31" r="2.5" fill="#6f6a63"/>
+  </g>
+  <path d="M94 74l23-11.5v41L94 92z" fill="#23211f" stroke="#34312e" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="8" y="51" width="87" height="58" rx="10" fill="#1b1917" stroke="#3a3633" stroke-width="2"/>
+  <rect x="16" y="59" width="71" height="42" rx="6" fill="#0c0b0a" stroke="#2c2926" stroke-width="2"/>
+  <circle cx="36" cy="80" r="12" fill="url(#dial)" stroke="#b42c0b" stroke-width="1.5"/>
+  <path d="M32.8 74.6v10.8l8.8-5.4z" fill="#0c0b0a"/>
+  <rect x="55" y="71" width="25" height="6" rx="3" fill="#f2efe8"/>
+  <rect x="55" y="83" width="14" height="6" rx="3" fill="#6f6a63"/>
+  <rect x="73" y="83" width="7" height="6" rx="3" fill="#6f6a63"/>
+</svg>
