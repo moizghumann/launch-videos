@@ -55,7 +55,6 @@ export class Gallery {
   pointed = 0
   dimmed = 0
   out = new Set()
-  angle = 0
 
   constructor(films, canvas, view, list) {
     this.films = films
@@ -67,7 +66,7 @@ export class Gallery {
     this.wallEl = one('[data-wall]')
     this.intro = one('[data-intro]')
     this.page = one('.page')
-    this.hand = one('[data-hand]')
+    this.flames = document.querySelectorAll('.sign__lick')
     this.ring = document.createElement('span')
     this.ring.className = 'wall__ring'
     this.ring.hidden = true
@@ -219,7 +218,7 @@ export class Gallery {
     this.placeTitle(camera)
     this.placeRing()
     this.dimPage(camera)
-    this.turnReel(elapsed)
+    this.burn()
     if (camera) {
       const centre = cards.find(card => card.centre)
       const height = mix(camera.from.w * camera.z, camera.frame.w, camera.line) * RATIO
@@ -780,7 +779,7 @@ export class Gallery {
     const out = opacity < 0.004 || Math.abs(dx) > this.wall.width || Math.abs(dy) > this.wall.height
     if (out && style.visibility) return
     style.visibility = out ? 'hidden' : ''
-    style.transform = `translate(-50%, -50%) translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0) scale(${spot.w.toFixed(4)})`
+    style.transform = `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0) scale(${spot.w.toFixed(4)})`
     style.opacity = opacity.toFixed(3)
   }
 
@@ -792,12 +791,14 @@ export class Gallery {
     Object.assign(this.ring.style, { width: w + 'px', height: h + 'px', transform: `translate3d(${box.x - w / 2}px, ${box.y - h / 2}px, 0)` })
   }
 
-  // The reel in the dock winds as you travel.
-  turnReel(elapsed) {
+  // The rockets' flames flicker as you travel. Every flicker ends with the flame full, so it's full whenever you stop.
+  burn() {
     const { wall } = this
     const far = this.view === 'gallery' ? Math.hypot(wall.x.value / wall.stepX, wall.y.value / wall.stepY) : this.list.y / 96
-    this.angle += (-30 * far - this.angle) * chase(elapsed || 16, 90)
-    this.hand.style.transform = `rotate(${this.angle.toFixed(1)}deg)`
+    const beat = Math.floor(far * 4)
+    if (beat === this.beat || this.flicker?.playState === 'running') return
+    this.beat = beat
+    for (const flame of this.flames) this.flicker = flame.animate({ strokeOpacity: [0, 0, 1, 1], offset: [0, 0.5, 0.5, 1] }, 150)
   }
 
   // Someone scrolls the list while films are still landing.
@@ -811,7 +812,7 @@ export class Gallery {
   }
 
   scrolled() {
-    if (this.view === 'list' && !this.raf) this.turnReel(16)
+    if (this.view === 'list' && !this.raf) this.burn()
   }
 
   uncover() {

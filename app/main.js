@@ -324,7 +324,17 @@ one('[data-see-playbook]').addEventListener('click', () => {
   requestAnimationFrame(() => scrollTo({ top: Math.max(0, top()), behavior: drawn ? 'smooth' : 'auto' }))
 })
 one('[data-none-clear]').addEventListener('click', clearFilters)
+// On the way back to the start, the rocket you pressed takes off, and one comes up above the title as you arrive.
+const [above, pressed] = document.querySelectorAll('.sign__strip')
+above.addEventListener('animationend', () => { root.dataset.counted = 'true' }, { once: true })
+const row = (y, steps, offset) => ({ transform: `translateY(${y}px)`, easing: `steps(${steps})`, offset })
+function lift() {
+  if (!drawn) return
+  pressed.animate([row(0, 1), row(-1, 4, 0.08), row(-5, 8, 0.2), row(-13, 1, 0.36), row(13, 8, 0.36), row(5, 4, 0.64), row(1, 1, 0.87), row(0, 1)], 860)
+  above.animate([row(13, 8), row(5, 4, 0.43), row(1, 1, 0.8), row(0, 1)], { duration: 540, delay: 360, fill: 'backwards' })
+}
 function home() {
+  lift()
   clearFilters()
   if (gallery.view === 'list') scrollTo({ top: 0, behavior: drawn ? 'smooth' : 'auto' })
   else gallery.goHome()
