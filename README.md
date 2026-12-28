@@ -1,6 +1,11 @@
 <div align="center">
 
-<a href="https://launch.moiz.fyi"><img src="docs/images/logo.svg" width="112" alt="Launch Videos logo: a small film camera"></a>
+<a href="https://launch.moiz.fyi">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/logo-on-dark.svg">
+    <img src="docs/images/logo.svg" width="220" alt="Launch Videos logo">
+  </picture>
+</a>
 
 <h1>Launch Videos</h1>
 

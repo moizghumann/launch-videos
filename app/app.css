@@ -73,13 +73,15 @@ mark { background: rgb(228 57 16 / .42); color: inherit; border-radius: 2px }
 @media (forced-colors: active) { .bolts { forced-color-adjust: none; background: CanvasText } }
 
 /* ---- Top */
-.top { position: fixed; z-index: 6; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding: max(20px, env(safe-area-inset-top)) var(--side) 20px; pointer-events: none }
+.top { position: fixed; z-index: 6; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: max(20px, env(safe-area-inset-top)) var(--side) 20px; pointer-events: none }
 .top::before { content: ""; position: absolute; z-index: -1; inset: 0 0 -28px; background: linear-gradient(rgb(17 16 15 / .94) 10%, rgb(17 16 15 / .62) 52%, transparent); transition: opacity .24s }
 [data-stage="open"] .top::before { opacity: 0 }
 .top > * { pointer-events: auto }
-.mark { display: grid; font-weight: 500; line-height: 16px; letter-spacing: -.01em; text-decoration: none }
+.mark { position: relative; min-width: 0; color: #ffeddc }
+.mark::after { content: ""; position: absolute; inset: -14px -12px } /* A bigger target for a thumb. */
+.mark svg { display: block; max-width: 100%; height: auto } /* Gives way to the switch on the narrowest screens. */
 @media (width < 600px) { .top { padding-block: max(16px, env(safe-area-inset-top)) 16px } }
-.version { display: flex; padding: 3px; border-radius: 999px; font-size: 14px; line-height: 20px }
+.version { flex: none; display: flex; padding: 3px; border-radius: 999px; font-size: 14px; line-height: 20px }
 .version__option { padding: 4px 12px; border-radius: 999px; color: var(--muted); text-decoration: none; transition: color .2s }
 .version__option[aria-current] { background: rgb(242 239 232 / .12); color: var(--ink) }
 

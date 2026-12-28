@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
 import { test } from 'node:test'
-import { filmList, largePictures, packed } from './film-list.mjs'
+import { filmList, largePictures, machinePages, packed } from './film-list.mjs'
 import { gridFor, nameFor } from './pictures.mjs'
 
 const video = more => ({ title: 'Film', description: 'A film about things.', categories: ['AI'], author: { name: 'Maker', handle: 'maker' }, publishedAt: '2026-05-04T10:00:00Z', width: 1920, height: 1080, ...more })
@@ -52,4 +53,10 @@ test('divides the sheet into bands that fit any graphics chip', () => {
   }
   assert.equal(gridFor(300).columns, gridFor(500).columns)
   assert.throws(() => gridFor(1e5))
+})
+
+test('the page for machines has the same tab icon as the site', async () => {
+  const icon = /<link rel="icon"[^>]*>/
+  const [site] = (await readFile(new URL('../index.html', import.meta.url), 'utf8')).match(icon)
+  assert.equal(machinePages([])['ai.html'].match(icon)?.[0], site)
 })
