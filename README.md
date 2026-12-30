@@ -7,8 +7,6 @@
   </picture>
 </a>
 
-<h1>Launch Videos</h1>
-
 **See how other startups launched, how far it went, and how they ran it.**
 
 Hundreds of launch films from startups, studios and a few giants, most with the public numbers of their launch post on X.<br>
